@@ -28,7 +28,8 @@ Faults (--fault; seed = fault draw and data order):
 Methods (--method):
     none     do nothing; also reports 2x settling (settle2x is its own method name for
              the table, evaluated in the same run)
-    twin     digital twin: measure every block's realised matrix with N probes, fit
+    twin     digital twin: measure every block's realised matrix with N probes (averaged
+             up to one training window's photon budget under shot noise), fit
              per-phase offsets and modulator gains to it (vmapped Adam on the mesh
              model), reprogram commanded = target - offsets; fixed afterwards
     static   static rank-8 patch: rank-8 truncated SVD of (target - measured) per tensor,
@@ -702,8 +703,17 @@ def main(argv=None):
     if args.method in ("none", "twin", "static"):
         sram, chip_updates, patch = {"total": 0}, 0, None
         cmd = cmd0
+        # Calibration probes (N unit inputs per block) average repeats up to the photon
+        # budget of one training window, so the calibration and the training methods
+        # spend the same photons.
+        cal_uses = int(sum(p["s"].size * N for p in cmd0.values()))
+        det_cal = None
+        if det is not None:
+            rep = max(1.0, total * rail_uses_step / cal_uses)
+            det_cal = {**det, "photons": det["photons"] * rep}
+            rec["calib_repeats"] = rep
         if args.method == "twin":
-            Bm = measure_blocks(cmd0, flt0, meta, N, k_twin, det)
+            Bm = measure_blocks(cmd0, flt0, meta, N, k_twin, det_cal)
             off, mis = fit_offsets(cmd0, Bm, N, steps=args.twin_steps)
             cmd = {n: {"tu": cmd0[n]["tu"] - off[n]["tu"], "tv": cmd0[n]["tv"] - off[n]["tv"],
                        "s": jnp.clip(cmd0[n]["s"] / (1 + off[n]["s"]), -1, 1)} for n in cmd0}
@@ -713,9 +723,9 @@ def main(argv=None):
             sram["total"] = sum(sram.values())
             chip_updates = n_settings(cmd0)
             rec["twin_misfit"] = mis
-            rec["calib_rail_uses"] = int(sum(p["s"].size * N for p in cmd0.values()))
+            rec["calib_rail_uses"] = cal_uses
         if args.method == "static":
-            Bm = measure_blocks(cmd0, flt0, meta, N, k_twin, det)
+            Bm = measure_blocks(cmd0, flt0, meta, N, k_twin, det_cal)
             Wm = {n: meta[n][2] * VM.from_blocks(Bm[n].reshape(meta[n][1] + (N, N)), meta[n][0])
                   for n in Bm}
             patch = svd_patch({n: W_t[n] - Wm[n] for n in W_t}, args.rank)
@@ -723,7 +733,7 @@ def main(argv=None):
                         measured_copy_peak=_nbytes(Wm))
             sram["total"] = sum(sram.values())
             sram["resident"] = sram["patch_fp32"]
-            rec["calib_rail_uses"] = int(sum(p["s"].size * N for p in cmd0.values()))
+            rec["calib_rail_uses"] = cal_uses
         W0 = add_patch(realise(cmd, flt0, meta, N), patch)
         rec["t0"] = measure(params, W0)
         if args.method == "none":

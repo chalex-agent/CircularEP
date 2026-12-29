@@ -6,7 +6,8 @@ recovery = (healed - faulted) / (healthy - faulted) on test, the share of settle
 samples, SRAM bytes, photons (rail uses x photons per rail per tick) and chip / digital
 updates. "faulted" is the do-nothing accuracy of the same seed at the end of the window
 (for drift, after the drift; otherwise at the fault). settle2x is read from the
-do-nothing run.
+do-nothing run; static_t0 is the static patch right after its calibration, static the
+same patch after the window's ongoing drift (1e-3 rad/step).
 
 Verdicts (runbook, fixed before results):
     drop     do nothing lowers validation accuracy by >= 3 points, else the fault is
@@ -27,7 +28,7 @@ from collections import defaultdict
 
 import numpy as np
 
-FAIR = ("settle2x", "twin", "static", "fairpatch", "insitu", "b2", "burst")
+FAIR = ("settle2x", "twin", "static", "static_t0", "fairpatch", "insitu", "b2", "burst")
 
 
 def load(prefix="cifar/mp-"):
@@ -54,6 +55,11 @@ def rows(recs):
         out[(fault, method, seed)] = dict(base, test=fin["test"]["acc"], val=fin["val"]["acc"],
                                           settled=fin["test"]["settled"],
                                           settled_val=fin["val"]["settled"])
+        if method == "static":
+            t0 = r["t0"]
+            out[(fault, "static_t0", seed)] = dict(base, test=t0["test"]["acc"], val=t0["val"]["acc"],
+                                                   settled=t0["test"]["settled"],
+                                                   settled_val=t0["val"]["settled"])
         if method == "none":
             s2 = r.get("settle2x_final") or r["settle2x_t0"]
             out[(fault, "settle2x", seed)] = dict(base, test=s2["test"]["acc"],
