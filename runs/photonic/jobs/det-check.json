@@ -1,0 +1,24 @@
+[
+ [
+  [
+   "det-xtalk05-a",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --calib --seed 0 --N 16 --fault xtalk --severity 0.05 --method none"
+  ],
+  [
+   "det-xtalk05-b",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --calib --seed 0 --N 16 --fault xtalk --severity 0.05 --method none"
+  ],
+  [
+   "det-drift-a",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --calib --seed 0 --N 16 --fault drift --drift_rate 0.001 --method none"
+  ],
+  [
+   "det-drift-b",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --calib --seed 0 --N 16 --fault drift --drift_rate 0.001 --method none"
+  ]
+ ]
+]
