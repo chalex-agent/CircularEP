@@ -28,10 +28,10 @@
     {
       "step": 3,
       "name": "Healthy models",
-      "status": "doing",
+      "status": "done",
       "thread": "https://ampcode.com/threads/T-9cf94728-55bd-4b9b-85cc-5feefc5fa161",
-      "spend_usd": 0.0,
-      "summary": "Running on L40S (Modal app ap-HHg3JMahBw8kKrZPVQld74, commit 4092e31): unmodified anchor at highest, chip-off anchor, flawed-chip model, 60 epochs each"
+      "spend_usd": 7.23,
+      "summary": "L40S, commit 4092e31, seed 0, app ap-HHg3JMahBw8kKrZPVQld74. Anchor: unmodified (highest) 92.49% final / 92.59% best vs chip-off 92.28% / 92.29%: within 0.3 (0.21 final, 0.30 best). Flawed chip (3 bit, mm 0.3, br 0, noise 0.01): 91.07% final, 91.18% best; checkpoint chip-healing volume runs/step3-flawed-4092e31/cifar10_s0_chip_mm0.3_br0_q3_n0.01_c0_ckpt.pkl (+_best.pkl). Convergence gate r<1e-3 on the flawed model: 100% at Anderson-40 default, 100% at sweep-40 and sweep-300 (chip-off: 99.37% / 99.89%). The ~30% failing figure is from the Sudoku model, not CIFAR. Spend $7.23 (estimated from billed rate; $2.57 billed so far)"
     },
     {
       "step": 4,
