@@ -50,8 +50,11 @@ RES_TOL = 1e-3                      # settling criterion (recursive.evaluate)
 
 # The shortened recipe shared by the dense and the mesh model (the paper recipe takes
 # ~7 h per run on an H100). Keys not listed keep recursive.pipeline.DEFAULTS.
-SHORT = dict(epochs=20, ep_size=8000, T_free=200, T_free_warm=40, T_nudg=250,
-             n_sup_min=2, n_sup_max=8, prune_sched="", eval_stages=8, report_every=2,
+# Fixed before any mesh result: 12 epochs (~45 min on an L40S), so the primary metric is
+# per-cell accuracy at the last stage (a short-trained model solves few whole boards);
+# board accuracy is reported alongside.
+SHORT = dict(epochs=12, ep_size=8000, T_free=200, T_free_warm=40, T_nudg=250,
+             n_sup_min=2, n_sup_max=8, prune_sched="", eval_stages=8, report_every=3,
              n_valid=2000)
 
 SHAPES = {}
@@ -208,7 +211,7 @@ def load(path):
 
 def train(cfg, mode, data, outdir, log=print):
     """The recursive deep-supervision loop (recursive.pipeline.train) in either mode, on
-    the training rows only; the checkpoint is banked on validation board accuracy."""
+    the training rows only; the checkpoint is banked on validation cell accuracy."""
     assert_precision()
     configure(cfg)
     os.makedirs(outdir, exist_ok=True)
@@ -262,11 +265,11 @@ def train(cfg, mode, data, outdir, log=print):
                        s_ep=round(time.time() - te, 1),
                        t_wall=round(time.time() - t0, 1))
             hist.append(row)
-            if ev["board"] > bank:
-                bank = ev["board"]
+            if ev["cell"] > bank:
+                bank = ev["cell"]
                 save(os.path.join(outdir, "best.pkl"), ev_p, cfg, mode, ep=ep + 1, val=ev)
             log(f"[{mode}] {json.dumps(row)}")
-    out = dict(mode=mode, cfg=cfg, hist=hist, best_val_board=bank, n_params=count(params, mode),
+    out = dict(mode=mode, cfg=cfg, hist=hist, best_val_cell=bank, n_params=count(params, mode),
                wall_s=time.time() - t0, s_train_per_epoch=s_trains)
     with open(os.path.join(outdir, "log.json"), "w") as f:
         json.dump(out, f, indent=1)
