@@ -9,11 +9,13 @@
   "calibration_round1_and_do_nothing": "ap-iDp5h1PRMnhQsShkpTbPeM",
   "calibration_round2": "ap-PMgkN2qH7PvIRk1JD7JWgr",
   "calibration_round3": "ap-UBlMb5XX7U3ArkP2ODFo2c",
-  "main": "ap-ADxv1nxI5unLJCVU9voKo6"
+  "main": "ap-ADxv1nxI5unLJCVU9voKo6",
+  "seed_check": "ap-wBFCvl24z57U65J2vM5VFA"
  },
  "commits": {
   "calibration_and_do_nothing": "b7fc4b7cca68d1865a45e623ecf24518b7eea5e2",
-  "main": "82a751d2ef2d1360397f6be030f097628bed81c1"
+  "main": "82a751d2ef2d1360397f6be030f097628bed81c1",
+  "seed_check": "f843549a071a45b4122f5faefee302b8b9dffabf"
  },
  "calibration": {
   "rule": "focal 20% conv1, 1 epoch (703 steps) per candidate, 5 candidates per method, scored on the 5k validation images held out of the training set; digital lr of B1/B2/patch = Mode A's chosen lr",
@@ -2252,6 +2254,226 @@
  },
  "gate": {
   "rule": "go if Mode B wins back >= half of the focal drop, and beats the patch there or is within 2 points with fewer pulses + SRAM bytes",
-  "verdict": "stop"
+  "verdict": "stop",
+  "three_seed": {
+   "B2_half": true,
+   "B2_vs_patch": false,
+   "gap_points": 2.6799999999999935,
+   "verdict": "stop"
+  }
+ },
+ "seed_check": {
+  "rule": "focal 20% conv1, damage seeds 0/1/2, settings fixed from the seed-0 tuning (no new tuning); Step 5 rule on the 3-seed mean of B2 and the patch",
+  "per_seed": {
+   "0": {
+    "healthy": 0.9106,
+    "damaged": 0.749,
+    "drop": 0.16159999999999997,
+    "settle2x": 0.749,
+    "damaged_conv": 1.0,
+    "A": {
+     "acc": 0.8886,
+     "rec": 0.8638613861386137,
+     "pulses": 3291496.0,
+     "sram": 18635600,
+     "cost": 21927096.0,
+     "conv": 1.0,
+     "stopped": null,
+     "rec_1_10": [
+      0.4801980198019803,
+      0.7574257425742573
+     ],
+     "key": "step5-focal-A-82a751d"
+    },
+    "B2": {
+     "acc": 0.8474,
+     "rec": 0.6089108910891093,
+     "pulses": 1449355.0,
+     "sram": 37516,
+     "cost": 1486871.0,
+     "conv": 1.0,
+     "stopped": null,
+     "rec_1_10": [
+      0.2648514851485146,
+      0.5173267326732675
+     ],
+     "key": "step5-focal-B2-82a751d"
+    },
+    "patch": {
+     "acc": 0.8739,
+     "rec": 0.7728960396039606,
+     "pulses": 0.0,
+     "sram": 738416,
+     "cost": 738416.0,
+     "conv": 0.9993,
+     "stopped": null,
+     "rec_1_10": [
+      0.47462871287128716,
+      0.7023514851485153
+     ],
+     "key": "step5-focal-patch-82a751d"
+    }
+   },
+   "1": {
+    "healthy": 0.9106,
+    "damaged": 0.7816,
+    "drop": 0.129,
+    "settle2x": 0.7816,
+    "damaged_conv": 1.0,
+    "A": {
+     "acc": 0.8858,
+     "rec": 0.8077519379844966,
+     "pulses": 3232650.0,
+     "sram": 18635600,
+     "cost": 21868250.0,
+     "conv": 0.9997,
+     "stopped": null,
+     "rec_1_10": [
+      0.3728682170542638,
+      0.6899224806201556
+     ],
+     "key": "step5-focal-d1-A-f843549"
+    },
+    "B2": {
+     "acc": 0.8473,
+     "rec": 0.5093023255813961,
+     "pulses": 1450155.0,
+     "sram": 37516,
+     "cost": 1487671.0,
+     "conv": 1.0,
+     "stopped": null,
+     "rec_1_10": [
+      0.17674418604651196,
+      0.42868217054263574
+     ],
+     "key": "step5-focal-d1-B2-f843549"
+    },
+    "patch": {
+     "acc": 0.8737,
+     "rec": 0.7139534883720936,
+     "pulses": 0.0,
+     "sram": 738416,
+     "cost": 738416.0,
+     "conv": 0.9998,
+     "stopped": null,
+     "rec_1_10": [
+      0.3635658914728686,
+      0.6100775193798449
+     ],
+     "key": "step5-focal-d1-patch-f843549"
+    }
+   },
+   "2": {
+    "healthy": 0.9106,
+    "damaged": 0.7418,
+    "drop": 0.16879999999999995,
+    "settle2x": 0.7418,
+    "damaged_conv": 1.0,
+    "A": {
+     "acc": 0.8874,
+     "rec": 0.8625592417061612,
+     "pulses": 3312453.0,
+     "sram": 18635600,
+     "cost": 21948053.0,
+     "conv": 0.9999,
+     "stopped": null,
+     "rec_1_10": [
+      0.5278436018957345,
+      0.7411137440758295
+     ],
+     "key": "step5-focal-d2-A-f843549"
+    },
+    "B2": {
+     "acc": 0.8482,
+     "rec": 0.6303317535545022,
+     "pulses": 1483367.0,
+     "sram": 37516,
+     "cost": 1520883.0,
+     "conv": 1.0,
+     "stopped": null,
+     "rec_1_10": [
+      0.2511848341232228,
+      0.5562796208530806
+     ],
+     "key": "step5-focal-d2-B2-f843549"
+    },
+    "patch": {
+     "acc": 0.8757,
+     "rec": 0.7932464454976307,
+     "pulses": 0.0,
+     "sram": 738416,
+     "cost": 738416.0,
+     "conv": 0.9989,
+     "stopped": null,
+     "rec_1_10": [
+      0.514218009478673,
+      0.7031990521327018
+     ],
+     "key": "step5-focal-d2-patch-f843549"
+    }
+   }
+  },
+  "mean": {
+   "A": {
+    "acc": 0.8872666666666666,
+    "rec": 0.8447241886097571,
+    "pulses": 3278866.3333333335,
+    "sram": 18635600.0,
+    "cost": 21914466.333333332,
+    "conv": 0.9998666666666667
+   },
+   "B2": {
+    "acc": 0.8476333333333333,
+    "rec": 0.5828483234083359,
+    "pulses": 1460959.0,
+    "sram": 37516.0,
+    "cost": 1498475.0,
+    "conv": 1.0
+   },
+   "patch": {
+    "acc": 0.8744333333333333,
+    "rec": 0.760031991157895,
+    "pulses": 0.0,
+    "sram": 738416.0,
+    "cost": 738416.0,
+    "conv": 0.9993333333333333
+   },
+   "drop": 0.15313333333333332,
+   "damaged": 0.7574666666666667
+  },
+  "sd": {
+   "A": {
+    "acc": 0.0014047538337136544,
+    "rec": 0.03202552704099577,
+    "pulses": 41373.434258390174,
+    "sram": 0.0,
+    "cost": 41373.43425839017,
+    "conv": 0.00015275252316517785
+   },
+   "B2": {
+    "acc": 0.0004932882862315704,
+    "rec": 0.06458694670334318,
+    "pulses": 19410.019268408778,
+    "sram": 0.0,
+    "cost": 19410.019268408778,
+    "conv": 0.0
+   },
+   "patch": {
+    "acc": 0.0011015141094572268,
+    "rec": 0.0411819871939797,
+    "pulses": 0.0,
+    "sram": 0.0,
+    "cost": 0.0,
+    "conv": 0.0004509249752822972
+   },
+   "drop": 0.021207860178088032,
+   "damaged": 0.021207860178088032
+  },
+  "gate": {
+   "B2_half": true,
+   "B2_vs_patch": false,
+   "gap_points": 2.6799999999999935,
+   "verdict": "stop"
+  }
  }
 }
