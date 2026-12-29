@@ -73,8 +73,13 @@ def configure(cfg):
     SHAPES.update(Wt1=(M.P, M.D_T), Wt2=(M.D_T, M.P), Wc1=(C, M.D_C), Wc2=(M.D_C, C))
 
 
+EXTRA = dict(phase_lr_scale=1.0)    # mesh-only key: the phases' learning-rate multiplier
+
+
 def make_cfg(over=None, seed=0):
-    return PL.merge_cfg({**PL.DEFAULTS, **SHORT, **(over or {}), "seed": seed})
+    over = over or {}
+    cfg = PL.merge_cfg({**PL.DEFAULTS, **SHORT, **over, "seed": seed})
+    return {**cfg, **{k: over.get(k, v) for k, v in EXTRA.items()}}
 
 
 def load_data(data_dir):
@@ -167,6 +172,10 @@ def _train_step(params, opt_state, x, y_lab, y_carry, z_warm, key, *, opt, cold,
     for scale, leaves in ((c["tok_lr_scale"], M.TOK_LEAVES), (c["chan_lr_scale"], M.CHAN_LEAVES)):
         for k in leaves:
             thn[k] = jax.tree_util.tree_map(lambda o, n: o + scale * (n - o), th[k], thn[k])
+    if mode == "mesh" and c["phase_lr_scale"] != 1.0:
+        for k in MIX:
+            thn[k] = {**thn[k], **{q: th[k][q] + c["phase_lr_scale"] * (thn[k][q] - th[k][q])
+                                   for q in ("tu", "tv")}}
     new = cap_params({**new, "theta": thn}, mode, c["cap"])
     logs["gnorm_theta"] = optax.global_norm(grads["theta"])
     return new, opt_state, y_new, z_free, logs
