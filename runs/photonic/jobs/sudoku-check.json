@@ -1,0 +1,59 @@
+[
+ [
+  [
+   "check-fab-s0",
+   "sudoku_heal",
+   "--ckpt /vol/runs/sudoku/healthy-mesh-plr4-s0/best.pkl --fault fab --methods none --tune --seed 0"
+  ],
+  [
+   "check-xtalk5-s0",
+   "sudoku_heal",
+   "--ckpt /vol/runs/sudoku/healthy-mesh-plr4-s0/best.pkl --fault xtalk5 --methods none --tune --seed 0"
+  ],
+  [
+   "check-xtalk10-s0",
+   "sudoku_heal",
+   "--ckpt /vol/runs/sudoku/healthy-mesh-plr4-s0/best.pkl --fault xtalk10 --methods none --tune --seed 0"
+  ],
+  [
+   "check-xtalk20-s0",
+   "sudoku_heal",
+   "--ckpt /vol/runs/sudoku/healthy-mesh-plr4-s0/best.pkl --fault xtalk20 --methods none --tune --seed 0"
+  ],
+  [
+   "check-dead15-s0",
+   "sudoku_heal",
+   "--ckpt /vol/runs/sudoku/healthy-mesh-plr4-s0/best.pkl --fault dead15 --methods none --tune --seed 0"
+  ],
+  [
+   "check-dead25-s0",
+   "sudoku_heal",
+   "--ckpt /vol/runs/sudoku/healthy-mesh-plr4-s0/best.pkl --fault dead25 --methods none --tune --seed 0"
+  ],
+  [
+   "check-drift0.0035-s0",
+   "sudoku_heal",
+   "--ckpt /vol/runs/sudoku/healthy-mesh-plr4-s0/best.pkl --fault drift --drift_rate 0.0035 --methods none --tune --seed 0"
+  ],
+  [
+   "check-drift0.007-s0",
+   "sudoku_heal",
+   "--ckpt /vol/runs/sudoku/healthy-mesh-plr4-s0/best.pkl --fault drift --drift_rate 0.007 --methods none --tune --seed 0"
+  ],
+  [
+   "check-shot10-s0",
+   "sudoku_heal",
+   "--ckpt /vol/runs/sudoku/healthy-mesh-plr4-s0/best.pkl --fault shot --ppr 10 --methods none --tune --seed 0"
+  ],
+  [
+   "check-shot30-s0",
+   "sudoku_heal",
+   "--ckpt /vol/runs/sudoku/healthy-mesh-plr4-s0/best.pkl --fault shot --ppr 30 --methods none --tune --seed 0"
+  ],
+  [
+   "check-shot100-s0",
+   "sudoku_heal",
+   "--ckpt /vol/runs/sudoku/healthy-mesh-plr4-s0/best.pkl --fault shot --ppr 100 --methods none --tune --seed 0"
+  ]
+ ]
+]
