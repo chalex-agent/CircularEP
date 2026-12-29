@@ -1,0 +1,2 @@
+[[["dense-smoke", "vision_train", "--smoke"],
+  ["dense-s0-e60", "vision_train", "--seed 0 --epochs 60 --report_every 5"]]]
