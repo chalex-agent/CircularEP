@@ -1,0 +1,1010 @@
+[
+ [
+  [
+   "mp-fab-none-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault fab --severity 0.05 --method none"
+  ],
+  [
+   "mp-fab-twin-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault fab --severity 0.05 --method twin"
+  ],
+  [
+   "mp-fab-static-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault fab --severity 0.05 --method static --drift_rate 0.001"
+  ],
+  [
+   "mp-fab-fairpatch-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault fab --severity 0.05 --method fairpatch --patch_lr 1e-4"
+  ],
+  [
+   "mp-fab-oracle-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault fab --severity 0.05 --method oracle --patch_lr 1e-4"
+  ],
+  [
+   "mp-fab-insitu-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault fab --severity 0.05 --method insitu --rate 3e-5"
+  ],
+  [
+   "mp-fab-b2-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault fab --severity 0.05 --method b2 --rate 3e-5 --leak 0.1"
+  ],
+  [
+   "mp-fab-burst-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault fab --severity 0.05 --method burst --rate 3e-5 --leak 0.1 --burst_gain 5"
+  ]
+ ],
+ [
+  [
+   "mp-drift-none-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault drift --drift_rate 0.001 --method none"
+  ],
+  [
+   "mp-drift-twin-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault drift --drift_rate 0.001 --method twin"
+  ],
+  [
+   "mp-drift-static-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault drift --drift_rate 0.001 --method static --drift_rate 0.001"
+  ],
+  [
+   "mp-drift-fairpatch-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault drift --drift_rate 0.001 --method fairpatch --patch_lr 1e-4"
+  ],
+  [
+   "mp-drift-oracle-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault drift --drift_rate 0.001 --method oracle --patch_lr 1e-4"
+  ],
+  [
+   "mp-drift-insitu-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault drift --drift_rate 0.001 --method insitu --rate 3e-5"
+  ],
+  [
+   "mp-drift-b2-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault drift --drift_rate 0.001 --method b2 --rate 3e-5 --leak 0.1"
+  ],
+  [
+   "mp-drift-burst-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault drift --drift_rate 0.001 --method burst --rate 3e-5 --leak 0.1 --burst_gain 5"
+  ]
+ ],
+ [
+  [
+   "mp-xtalk05-none-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault xtalk --severity 0.05 --method none"
+  ],
+  [
+   "mp-xtalk05-twin-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault xtalk --severity 0.05 --method twin"
+  ],
+  [
+   "mp-xtalk05-static-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault xtalk --severity 0.05 --method static --drift_rate 0.001"
+  ],
+  [
+   "mp-xtalk05-fairpatch-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault xtalk --severity 0.05 --method fairpatch --patch_lr 1e-4"
+  ],
+  [
+   "mp-xtalk05-oracle-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault xtalk --severity 0.05 --method oracle --patch_lr 1e-4"
+  ],
+  [
+   "mp-xtalk05-insitu-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault xtalk --severity 0.05 --method insitu --rate 3e-5"
+  ],
+  [
+   "mp-xtalk05-b2-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault xtalk --severity 0.05 --method b2 --rate 3e-5 --leak 0.1"
+  ],
+  [
+   "mp-xtalk05-burst-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault xtalk --severity 0.05 --method burst --rate 3e-5 --leak 0.1 --burst_gain 5"
+  ]
+ ],
+ [
+  [
+   "mp-xtalk10-none-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault xtalk --severity 0.10 --method none"
+  ],
+  [
+   "mp-xtalk10-twin-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault xtalk --severity 0.10 --method twin"
+  ],
+  [
+   "mp-xtalk10-static-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault xtalk --severity 0.10 --method static --drift_rate 0.001"
+  ],
+  [
+   "mp-xtalk10-fairpatch-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault xtalk --severity 0.10 --method fairpatch --patch_lr 1e-4"
+  ],
+  [
+   "mp-xtalk10-oracle-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault xtalk --severity 0.10 --method oracle --patch_lr 1e-4"
+  ],
+  [
+   "mp-xtalk10-insitu-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault xtalk --severity 0.10 --method insitu --rate 3e-5"
+  ],
+  [
+   "mp-xtalk10-b2-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault xtalk --severity 0.10 --method b2 --rate 3e-5 --leak 0.1"
+  ],
+  [
+   "mp-xtalk10-burst-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault xtalk --severity 0.10 --method burst --rate 3e-5 --leak 0.1 --burst_gain 5"
+  ]
+ ],
+ [
+  [
+   "mp-xtalk20-none-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault xtalk --severity 0.20 --method none"
+  ],
+  [
+   "mp-xtalk20-twin-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault xtalk --severity 0.20 --method twin"
+  ],
+  [
+   "mp-xtalk20-static-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault xtalk --severity 0.20 --method static --drift_rate 0.001"
+  ],
+  [
+   "mp-xtalk20-fairpatch-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault xtalk --severity 0.20 --method fairpatch --patch_lr 1e-4"
+  ],
+  [
+   "mp-xtalk20-oracle-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault xtalk --severity 0.20 --method oracle --patch_lr 1e-4"
+  ],
+  [
+   "mp-xtalk20-insitu-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault xtalk --severity 0.20 --method insitu --rate 3e-5"
+  ],
+  [
+   "mp-xtalk20-b2-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault xtalk --severity 0.20 --method b2 --rate 3e-5 --leak 0.1"
+  ],
+  [
+   "mp-xtalk20-burst-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault xtalk --severity 0.20 --method burst --rate 3e-5 --leak 0.1 --burst_gain 5"
+  ]
+ ],
+ [
+  [
+   "mp-dead15-none-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault dead --severity 0.15 --layer conv1 --method none"
+  ],
+  [
+   "mp-dead15-twin-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault dead --severity 0.15 --layer conv1 --method twin"
+  ],
+  [
+   "mp-dead15-static-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault dead --severity 0.15 --layer conv1 --method static --drift_rate 0.001"
+  ],
+  [
+   "mp-dead15-fairpatch-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault dead --severity 0.15 --layer conv1 --method fairpatch --patch_lr 1e-4"
+  ],
+  [
+   "mp-dead15-oracle-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault dead --severity 0.15 --layer conv1 --method oracle --patch_lr 1e-4"
+  ],
+  [
+   "mp-dead15-insitu-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault dead --severity 0.15 --layer conv1 --method insitu --rate 3e-5"
+  ],
+  [
+   "mp-dead15-b2-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault dead --severity 0.15 --layer conv1 --method b2 --rate 3e-5 --leak 0.1"
+  ],
+  [
+   "mp-dead15-burst-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault dead --severity 0.15 --layer conv1 --method burst --rate 3e-5 --leak 0.1 --burst_gain 5"
+  ]
+ ],
+ [
+  [
+   "mp-dead25-none-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault dead --severity 0.25 --layer conv1 --method none"
+  ],
+  [
+   "mp-dead25-twin-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault dead --severity 0.25 --layer conv1 --method twin"
+  ],
+  [
+   "mp-dead25-static-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault dead --severity 0.25 --layer conv1 --method static --drift_rate 0.001"
+  ],
+  [
+   "mp-dead25-fairpatch-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault dead --severity 0.25 --layer conv1 --method fairpatch --patch_lr 1e-4"
+  ],
+  [
+   "mp-dead25-oracle-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault dead --severity 0.25 --layer conv1 --method oracle --patch_lr 1e-4"
+  ],
+  [
+   "mp-dead25-insitu-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault dead --severity 0.25 --layer conv1 --method insitu --rate 3e-5"
+  ],
+  [
+   "mp-dead25-b2-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault dead --severity 0.25 --layer conv1 --method b2 --rate 3e-5 --leak 0.1"
+  ],
+  [
+   "mp-dead25-burst-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault dead --severity 0.25 --layer conv1 --method burst --rate 3e-5 --leak 0.1 --burst_gain 5"
+  ]
+ ],
+ [
+  [
+   "mp-shot-none-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault shot --photons 10 --sat 3 --method none"
+  ],
+  [
+   "mp-shot-twin-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault shot --photons 10 --sat 3 --method twin"
+  ],
+  [
+   "mp-shot-static-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault shot --photons 10 --sat 3 --method static --drift_rate 0.001"
+  ],
+  [
+   "mp-shot-fairpatch-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault shot --photons 10 --sat 3 --method fairpatch --patch_lr 1e-4"
+  ],
+  [
+   "mp-shot-oracle-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault shot --photons 10 --sat 3 --method oracle --patch_lr 1e-4"
+  ],
+  [
+   "mp-shot-insitu-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault shot --photons 10 --sat 3 --method insitu --rate 3e-5"
+  ],
+  [
+   "mp-shot-b2-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault shot --photons 10 --sat 3 --method b2 --rate 3e-5 --leak 0.1"
+  ],
+  [
+   "mp-shot-burst-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault shot --photons 10 --sat 3 --method burst --rate 3e-5 --leak 0.1 --burst_gain 5"
+  ]
+ ],
+ [
+  [
+   "mp-fab-none-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault fab --severity 0.05 --method none"
+  ],
+  [
+   "mp-fab-twin-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault fab --severity 0.05 --method twin"
+  ],
+  [
+   "mp-fab-static-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault fab --severity 0.05 --method static --drift_rate 0.001"
+  ],
+  [
+   "mp-fab-fairpatch-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault fab --severity 0.05 --method fairpatch --patch_lr 1e-4"
+  ],
+  [
+   "mp-fab-oracle-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault fab --severity 0.05 --method oracle --patch_lr 1e-4"
+  ],
+  [
+   "mp-fab-insitu-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault fab --severity 0.05 --method insitu --rate 3e-5"
+  ],
+  [
+   "mp-fab-b2-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault fab --severity 0.05 --method b2 --rate 3e-5 --leak 0.1"
+  ],
+  [
+   "mp-fab-burst-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault fab --severity 0.05 --method burst --rate 3e-5 --leak 0.1 --burst_gain 5"
+  ]
+ ],
+ [
+  [
+   "mp-drift-none-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault drift --drift_rate 0.001 --method none"
+  ],
+  [
+   "mp-drift-twin-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault drift --drift_rate 0.001 --method twin"
+  ],
+  [
+   "mp-drift-static-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault drift --drift_rate 0.001 --method static --drift_rate 0.001"
+  ],
+  [
+   "mp-drift-fairpatch-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault drift --drift_rate 0.001 --method fairpatch --patch_lr 1e-4"
+  ],
+  [
+   "mp-drift-oracle-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault drift --drift_rate 0.001 --method oracle --patch_lr 1e-4"
+  ],
+  [
+   "mp-drift-insitu-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault drift --drift_rate 0.001 --method insitu --rate 3e-5"
+  ],
+  [
+   "mp-drift-b2-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault drift --drift_rate 0.001 --method b2 --rate 3e-5 --leak 0.1"
+  ],
+  [
+   "mp-drift-burst-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault drift --drift_rate 0.001 --method burst --rate 3e-5 --leak 0.1 --burst_gain 5"
+  ]
+ ],
+ [
+  [
+   "mp-xtalk05-none-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault xtalk --severity 0.05 --method none"
+  ],
+  [
+   "mp-xtalk05-twin-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault xtalk --severity 0.05 --method twin"
+  ],
+  [
+   "mp-xtalk05-static-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault xtalk --severity 0.05 --method static --drift_rate 0.001"
+  ],
+  [
+   "mp-xtalk05-fairpatch-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault xtalk --severity 0.05 --method fairpatch --patch_lr 1e-4"
+  ],
+  [
+   "mp-xtalk05-oracle-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault xtalk --severity 0.05 --method oracle --patch_lr 1e-4"
+  ],
+  [
+   "mp-xtalk05-insitu-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault xtalk --severity 0.05 --method insitu --rate 3e-5"
+  ],
+  [
+   "mp-xtalk05-b2-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault xtalk --severity 0.05 --method b2 --rate 3e-5 --leak 0.1"
+  ],
+  [
+   "mp-xtalk05-burst-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault xtalk --severity 0.05 --method burst --rate 3e-5 --leak 0.1 --burst_gain 5"
+  ]
+ ],
+ [
+  [
+   "mp-xtalk10-none-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault xtalk --severity 0.10 --method none"
+  ],
+  [
+   "mp-xtalk10-twin-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault xtalk --severity 0.10 --method twin"
+  ],
+  [
+   "mp-xtalk10-static-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault xtalk --severity 0.10 --method static --drift_rate 0.001"
+  ],
+  [
+   "mp-xtalk10-fairpatch-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault xtalk --severity 0.10 --method fairpatch --patch_lr 1e-4"
+  ],
+  [
+   "mp-xtalk10-oracle-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault xtalk --severity 0.10 --method oracle --patch_lr 1e-4"
+  ],
+  [
+   "mp-xtalk10-insitu-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault xtalk --severity 0.10 --method insitu --rate 3e-5"
+  ],
+  [
+   "mp-xtalk10-b2-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault xtalk --severity 0.10 --method b2 --rate 3e-5 --leak 0.1"
+  ],
+  [
+   "mp-xtalk10-burst-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault xtalk --severity 0.10 --method burst --rate 3e-5 --leak 0.1 --burst_gain 5"
+  ]
+ ],
+ [
+  [
+   "mp-xtalk20-none-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault xtalk --severity 0.20 --method none"
+  ],
+  [
+   "mp-xtalk20-twin-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault xtalk --severity 0.20 --method twin"
+  ],
+  [
+   "mp-xtalk20-static-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault xtalk --severity 0.20 --method static --drift_rate 0.001"
+  ],
+  [
+   "mp-xtalk20-fairpatch-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault xtalk --severity 0.20 --method fairpatch --patch_lr 1e-4"
+  ],
+  [
+   "mp-xtalk20-oracle-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault xtalk --severity 0.20 --method oracle --patch_lr 1e-4"
+  ],
+  [
+   "mp-xtalk20-insitu-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault xtalk --severity 0.20 --method insitu --rate 3e-5"
+  ],
+  [
+   "mp-xtalk20-b2-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault xtalk --severity 0.20 --method b2 --rate 3e-5 --leak 0.1"
+  ],
+  [
+   "mp-xtalk20-burst-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault xtalk --severity 0.20 --method burst --rate 3e-5 --leak 0.1 --burst_gain 5"
+  ]
+ ],
+ [
+  [
+   "mp-dead15-none-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault dead --severity 0.15 --layer conv1 --method none"
+  ],
+  [
+   "mp-dead15-twin-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault dead --severity 0.15 --layer conv1 --method twin"
+  ],
+  [
+   "mp-dead15-static-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault dead --severity 0.15 --layer conv1 --method static --drift_rate 0.001"
+  ],
+  [
+   "mp-dead15-fairpatch-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault dead --severity 0.15 --layer conv1 --method fairpatch --patch_lr 1e-4"
+  ],
+  [
+   "mp-dead15-oracle-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault dead --severity 0.15 --layer conv1 --method oracle --patch_lr 1e-4"
+  ],
+  [
+   "mp-dead15-insitu-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault dead --severity 0.15 --layer conv1 --method insitu --rate 3e-5"
+  ],
+  [
+   "mp-dead15-b2-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault dead --severity 0.15 --layer conv1 --method b2 --rate 3e-5 --leak 0.1"
+  ],
+  [
+   "mp-dead15-burst-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault dead --severity 0.15 --layer conv1 --method burst --rate 3e-5 --leak 0.1 --burst_gain 5"
+  ]
+ ],
+ [
+  [
+   "mp-dead25-none-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault dead --severity 0.25 --layer conv1 --method none"
+  ],
+  [
+   "mp-dead25-twin-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault dead --severity 0.25 --layer conv1 --method twin"
+  ],
+  [
+   "mp-dead25-static-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault dead --severity 0.25 --layer conv1 --method static --drift_rate 0.001"
+  ],
+  [
+   "mp-dead25-fairpatch-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault dead --severity 0.25 --layer conv1 --method fairpatch --patch_lr 1e-4"
+  ],
+  [
+   "mp-dead25-oracle-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault dead --severity 0.25 --layer conv1 --method oracle --patch_lr 1e-4"
+  ],
+  [
+   "mp-dead25-insitu-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault dead --severity 0.25 --layer conv1 --method insitu --rate 3e-5"
+  ],
+  [
+   "mp-dead25-b2-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault dead --severity 0.25 --layer conv1 --method b2 --rate 3e-5 --leak 0.1"
+  ],
+  [
+   "mp-dead25-burst-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault dead --severity 0.25 --layer conv1 --method burst --rate 3e-5 --leak 0.1 --burst_gain 5"
+  ]
+ ],
+ [
+  [
+   "mp-shot-none-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault shot --photons 10 --sat 3 --method none"
+  ],
+  [
+   "mp-shot-twin-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault shot --photons 10 --sat 3 --method twin"
+  ],
+  [
+   "mp-shot-static-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault shot --photons 10 --sat 3 --method static --drift_rate 0.001"
+  ],
+  [
+   "mp-shot-fairpatch-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault shot --photons 10 --sat 3 --method fairpatch --patch_lr 1e-4"
+  ],
+  [
+   "mp-shot-oracle-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault shot --photons 10 --sat 3 --method oracle --patch_lr 1e-4"
+  ],
+  [
+   "mp-shot-insitu-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault shot --photons 10 --sat 3 --method insitu --rate 3e-5"
+  ],
+  [
+   "mp-shot-b2-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault shot --photons 10 --sat 3 --method b2 --rate 3e-5 --leak 0.1"
+  ],
+  [
+   "mp-shot-burst-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault shot --photons 10 --sat 3 --method burst --rate 3e-5 --leak 0.1 --burst_gain 5"
+  ]
+ ],
+ [
+  [
+   "mp-fab-none-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault fab --severity 0.05 --method none"
+  ],
+  [
+   "mp-fab-twin-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault fab --severity 0.05 --method twin"
+  ],
+  [
+   "mp-fab-static-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault fab --severity 0.05 --method static --drift_rate 0.001"
+  ],
+  [
+   "mp-fab-fairpatch-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault fab --severity 0.05 --method fairpatch --patch_lr 1e-4"
+  ],
+  [
+   "mp-fab-oracle-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault fab --severity 0.05 --method oracle --patch_lr 1e-4"
+  ],
+  [
+   "mp-fab-insitu-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault fab --severity 0.05 --method insitu --rate 3e-5"
+  ],
+  [
+   "mp-fab-b2-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault fab --severity 0.05 --method b2 --rate 3e-5 --leak 0.1"
+  ],
+  [
+   "mp-fab-burst-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault fab --severity 0.05 --method burst --rate 3e-5 --leak 0.1 --burst_gain 5"
+  ]
+ ],
+ [
+  [
+   "mp-drift-none-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault drift --drift_rate 0.001 --method none"
+  ],
+  [
+   "mp-drift-twin-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault drift --drift_rate 0.001 --method twin"
+  ],
+  [
+   "mp-drift-static-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault drift --drift_rate 0.001 --method static --drift_rate 0.001"
+  ],
+  [
+   "mp-drift-fairpatch-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault drift --drift_rate 0.001 --method fairpatch --patch_lr 1e-4"
+  ],
+  [
+   "mp-drift-oracle-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault drift --drift_rate 0.001 --method oracle --patch_lr 1e-4"
+  ],
+  [
+   "mp-drift-insitu-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault drift --drift_rate 0.001 --method insitu --rate 3e-5"
+  ],
+  [
+   "mp-drift-b2-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault drift --drift_rate 0.001 --method b2 --rate 3e-5 --leak 0.1"
+  ],
+  [
+   "mp-drift-burst-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault drift --drift_rate 0.001 --method burst --rate 3e-5 --leak 0.1 --burst_gain 5"
+  ]
+ ],
+ [
+  [
+   "mp-xtalk05-none-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault xtalk --severity 0.05 --method none"
+  ],
+  [
+   "mp-xtalk05-twin-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault xtalk --severity 0.05 --method twin"
+  ],
+  [
+   "mp-xtalk05-static-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault xtalk --severity 0.05 --method static --drift_rate 0.001"
+  ],
+  [
+   "mp-xtalk05-fairpatch-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault xtalk --severity 0.05 --method fairpatch --patch_lr 1e-4"
+  ],
+  [
+   "mp-xtalk05-oracle-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault xtalk --severity 0.05 --method oracle --patch_lr 1e-4"
+  ],
+  [
+   "mp-xtalk05-insitu-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault xtalk --severity 0.05 --method insitu --rate 3e-5"
+  ],
+  [
+   "mp-xtalk05-b2-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault xtalk --severity 0.05 --method b2 --rate 3e-5 --leak 0.1"
+  ],
+  [
+   "mp-xtalk05-burst-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault xtalk --severity 0.05 --method burst --rate 3e-5 --leak 0.1 --burst_gain 5"
+  ]
+ ],
+ [
+  [
+   "mp-xtalk10-none-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault xtalk --severity 0.10 --method none"
+  ],
+  [
+   "mp-xtalk10-twin-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault xtalk --severity 0.10 --method twin"
+  ],
+  [
+   "mp-xtalk10-static-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault xtalk --severity 0.10 --method static --drift_rate 0.001"
+  ],
+  [
+   "mp-xtalk10-fairpatch-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault xtalk --severity 0.10 --method fairpatch --patch_lr 1e-4"
+  ],
+  [
+   "mp-xtalk10-oracle-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault xtalk --severity 0.10 --method oracle --patch_lr 1e-4"
+  ],
+  [
+   "mp-xtalk10-insitu-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault xtalk --severity 0.10 --method insitu --rate 3e-5"
+  ],
+  [
+   "mp-xtalk10-b2-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault xtalk --severity 0.10 --method b2 --rate 3e-5 --leak 0.1"
+  ],
+  [
+   "mp-xtalk10-burst-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault xtalk --severity 0.10 --method burst --rate 3e-5 --leak 0.1 --burst_gain 5"
+  ]
+ ],
+ [
+  [
+   "mp-xtalk20-none-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault xtalk --severity 0.20 --method none"
+  ],
+  [
+   "mp-xtalk20-twin-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault xtalk --severity 0.20 --method twin"
+  ],
+  [
+   "mp-xtalk20-static-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault xtalk --severity 0.20 --method static --drift_rate 0.001"
+  ],
+  [
+   "mp-xtalk20-fairpatch-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault xtalk --severity 0.20 --method fairpatch --patch_lr 1e-4"
+  ],
+  [
+   "mp-xtalk20-oracle-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault xtalk --severity 0.20 --method oracle --patch_lr 1e-4"
+  ],
+  [
+   "mp-xtalk20-insitu-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault xtalk --severity 0.20 --method insitu --rate 3e-5"
+  ],
+  [
+   "mp-xtalk20-b2-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault xtalk --severity 0.20 --method b2 --rate 3e-5 --leak 0.1"
+  ],
+  [
+   "mp-xtalk20-burst-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault xtalk --severity 0.20 --method burst --rate 3e-5 --leak 0.1 --burst_gain 5"
+  ]
+ ],
+ [
+  [
+   "mp-dead15-none-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault dead --severity 0.15 --layer conv1 --method none"
+  ],
+  [
+   "mp-dead15-twin-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault dead --severity 0.15 --layer conv1 --method twin"
+  ],
+  [
+   "mp-dead15-static-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault dead --severity 0.15 --layer conv1 --method static --drift_rate 0.001"
+  ],
+  [
+   "mp-dead15-fairpatch-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault dead --severity 0.15 --layer conv1 --method fairpatch --patch_lr 1e-4"
+  ],
+  [
+   "mp-dead15-oracle-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault dead --severity 0.15 --layer conv1 --method oracle --patch_lr 1e-4"
+  ],
+  [
+   "mp-dead15-insitu-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault dead --severity 0.15 --layer conv1 --method insitu --rate 3e-5"
+  ],
+  [
+   "mp-dead15-b2-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault dead --severity 0.15 --layer conv1 --method b2 --rate 3e-5 --leak 0.1"
+  ],
+  [
+   "mp-dead15-burst-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault dead --severity 0.15 --layer conv1 --method burst --rate 3e-5 --leak 0.1 --burst_gain 5"
+  ]
+ ],
+ [
+  [
+   "mp-dead25-none-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault dead --severity 0.25 --layer conv1 --method none"
+  ],
+  [
+   "mp-dead25-twin-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault dead --severity 0.25 --layer conv1 --method twin"
+  ],
+  [
+   "mp-dead25-static-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault dead --severity 0.25 --layer conv1 --method static --drift_rate 0.001"
+  ],
+  [
+   "mp-dead25-fairpatch-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault dead --severity 0.25 --layer conv1 --method fairpatch --patch_lr 1e-4"
+  ],
+  [
+   "mp-dead25-oracle-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault dead --severity 0.25 --layer conv1 --method oracle --patch_lr 1e-4"
+  ],
+  [
+   "mp-dead25-insitu-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault dead --severity 0.25 --layer conv1 --method insitu --rate 3e-5"
+  ],
+  [
+   "mp-dead25-b2-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault dead --severity 0.25 --layer conv1 --method b2 --rate 3e-5 --leak 0.1"
+  ],
+  [
+   "mp-dead25-burst-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault dead --severity 0.25 --layer conv1 --method burst --rate 3e-5 --leak 0.1 --burst_gain 5"
+  ]
+ ],
+ [
+  [
+   "mp-shot-none-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault shot --photons 10 --sat 3 --method none"
+  ],
+  [
+   "mp-shot-twin-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault shot --photons 10 --sat 3 --method twin"
+  ],
+  [
+   "mp-shot-static-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault shot --photons 10 --sat 3 --method static --drift_rate 0.001"
+  ],
+  [
+   "mp-shot-fairpatch-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault shot --photons 10 --sat 3 --method fairpatch --patch_lr 1e-4"
+  ],
+  [
+   "mp-shot-oracle-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault shot --photons 10 --sat 3 --method oracle --patch_lr 1e-4"
+  ],
+  [
+   "mp-shot-insitu-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault shot --photons 10 --sat 3 --method insitu --rate 3e-5"
+  ],
+  [
+   "mp-shot-b2-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault shot --photons 10 --sat 3 --method b2 --rate 3e-5 --leak 0.1"
+  ],
+  [
+   "mp-shot-burst-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault shot --photons 10 --sat 3 --method burst --rate 3e-5 --leak 0.1 --burst_gain 5"
+  ]
+ ]
+]

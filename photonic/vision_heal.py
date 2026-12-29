@@ -199,6 +199,17 @@ def program(params, N):
     return cmd, meta
 
 
+def save_program(ckpt, N, path):
+    """Program the chip once from a checkpoint and save {"N", "cmd", "meta"}."""
+    with open(ckpt, "rb") as fh:
+        params = _tmap(jnp.asarray, pickle.load(fh)["params"])
+    cmd, meta = program(params, N)
+    with open(path, "wb") as fh:
+        pickle.dump({"N": N, "cmd": _tmap(np.asarray, cmd), "meta": meta}, fh)
+    return float(sum(np.abs(np.asarray(q["tu"])).sum() + np.abs(np.asarray(q["tv"])).sum()
+                     for q in cmd.values()))
+
+
 def realise(cmd, flt, meta, N):
     """name -> realised tensor build(effective(cmd, fault)) (flt None: healthy)."""
     out = {}
@@ -588,6 +599,9 @@ def make_step(method, c, meta, N, det, T, opt, gains=None, leak=None, rate=0.0, 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--ckpt", required=True)
+    ap.add_argument("--program", default=None,
+                    help="saved programming (save_program): every run loads the same chip "
+                         "settings; else program() here")
     ap.add_argument("--fault", required=True, choices=FAULTS)
     ap.add_argument("--method", required=True, choices=METHODS)
     ap.add_argument("--seed", type=int, default=0)
@@ -626,8 +640,17 @@ def main(argv=None):
     spe = Xtr.shape[0] // bs
     total = int(round(args.epochs * spe))
 
-    cmd0, meta = program(params, N)
+    if args.program:
+        with open(args.program, "rb") as fh:
+            saved = pickle.load(fh)
+        assert saved["N"] == N, (saved["N"], N)
+        cmd0 = _tmap(jnp.asarray, saved["cmd"])
+        meta = {n: (tuple(a), tuple(b), float(g)) for n, (a, b, g) in saved["meta"].items()}
+    else:
+        cmd0, meta = program(params, N)
     W_t = realise(cmd0, None, meta, N)
+    prog_err = {n: float(jnp.max(jnp.abs(W_t[n] - w))) for n, w in VM.tensors(params).items()}
+    assert max(prog_err.values()) < 1e-4, prog_err
     key = jax.random.PRNGKey(1000 + args.seed)
     k_fault, k_data, k_eval, k_det, k_twin = jax.random.split(key, 5)
     flt0 = make_faults(cmd0, N, args.fault, args.severity, args.layer, k_fault)
@@ -658,7 +681,8 @@ def main(argv=None):
     rec = dict(args=vars(args), matmul_precision=prec, N=N, sweeps=T, steps_per_epoch=spe,
                budget_steps=total, n_settings=n_settings(cmd0),
                mesh_cost={n: VM.mesh_cost(s, N) for n, (s, _, _) in meta.items()},
-               det=det, commit=None, split=PT.SPLIT)
+               det=det, commit=None, split=PT.SPLIT, program=args.program,
+               prog_max_err=prog_err)
     rec["healthy"] = measure(params, W_t, evals=ev_clean)
     W_f = realise(cmd0, flt0, meta, N)
     rec["checksum"] = {n: float(jnp.sum(jnp.abs(w))) for n, w in W_f.items()}
