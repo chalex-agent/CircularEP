@@ -7,15 +7,15 @@
       "status": "doing",
       "thread": "https://ampcode.com/threads/T-01a2c233-e122-734d-9317-45909c858fd7",
       "spend_usd": 0.0,
-      "summary": "Modal pair = user alexandre-7111, workspace rel-int. chalex-agent: no read on rel-int/ScalingPCtoLLMs, read-only on rel-int/CircularEP (cannot push the branch)"
+      "summary": "Modal pair = user alexandre-7111, workspace rel-int. chalex-agent: no read on rel-int/ScalingPCtoLLMs, read-only on rel-int/CircularEP (branch lives on the fork chalex-agent/CircularEP)"
     },
     {
       "step": 1,
       "name": "Port the chip simulator",
-      "status": "blocked",
+      "status": "done",
       "thread": "https://ampcode.com/threads/T-01a2c237-da21-74c9-9ea8-026efc4558e4",
       "spend_usd": 0.3,
-      "summary": "chip/ ported; flaws off bitwise equal to unmodified code; poisoned chip breaks all 4 phases; 5-epoch L4 smoke with flaws on: 81.5%. Committed locally, not pushed: chalex-agent cannot write to rel-int/CircularEP"
+      "summary": "chip/ ported; flaws off bitwise equal to unmodified code; poisoned chip breaks all 4 phases; 5-epoch L4 smoke with flaws on: 81.5% test acc"
     },
     {
       "step": 2,
@@ -65,5 +65,6 @@
       "spend_usd": 0.0,
       "summary": ""
     }
-  ]
+  ],
+  "branch": "chip-healing on the fork chalex-agent/CircularEP (https://github.com/chalex-agent/CircularEP/tree/chip-healing); chalex-agent has read-only access to rel-int/CircularEP"
 }
