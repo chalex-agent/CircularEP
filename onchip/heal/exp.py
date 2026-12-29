@@ -342,9 +342,10 @@ def main(stage):
                  for q in PHOTONS_1A]
         run_stage(stage, jobs, _timed_rescue, "1A-tune")
     elif stage == "smooth1a":
-        jobs = [(t, 0, q, "in-situ EP", dict(best(
-            "tune1a", t, q, "in-situ EP", key="q"), smooth=lam), "val")
-            for t in TASKS for q in PHOTONS_1A for lam in SMOOTH]
+        # the leak and the rate together: smoothing needs its own rate
+        jobs = [(t, 0, q, "in-situ EP", dict(rate=lr, smooth=lam), "val")
+                for t in TASKS for q in PHOTONS_1A for lam in SMOOTH
+                for lr in RATES_1A]
         run_stage("tune1a", jobs, _timed_rescue, "1A-tune")
     elif stage == "final1a":
         jobs = []
