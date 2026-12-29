@@ -36,10 +36,10 @@
     {
       "step": 4,
       "name": "Damage, write counter, true on-chip mode",
-      "status": "todo",
-      "thread": null,
+      "status": "doing",
+      "thread": "https://ampcode.com/threads/T-01a2c26d-1f56-71ee-a6c4-4c254f6c0b98",
       "spend_usd": 0.0,
-      "summary": ""
+      "summary": "CPU part done: damage switches (stuck0, stuckmax, focal, drift), pulse and SRAM counters, Mode B1 and B2 with a local penalty instead of project_spectral; 16 CPU tests pass. Waiting for the step 3 flawed-chip checkpoint for the 2-epoch L40S smoke runs"
     },
     {
       "step": 5,
