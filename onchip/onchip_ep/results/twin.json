@@ -1,0 +1,170 @@
+[
+ {
+  "function": "sinusoidal",
+  "cell": "SimpleCell",
+  "seed": 42,
+  "mse": 1e-06,
+  "correlation": 1.0
+ },
+ {
+  "function": "sinusoidal",
+  "cell": "SimpleCell",
+  "seed": 43,
+  "mse": 1e-06,
+  "correlation": 1.0
+ },
+ {
+  "function": "sinusoidal",
+  "cell": "SimpleCell",
+  "seed": 44,
+  "mse": 0.0,
+  "correlation": 1.0
+ },
+ {
+  "function": "sinusoidal",
+  "cell": "AOCCell",
+  "seed": 42,
+  "mse": 2.4e-05,
+  "correlation": 1.0
+ },
+ {
+  "function": "sinusoidal",
+  "cell": "AOCCell",
+  "seed": 43,
+  "mse": 0.000323,
+  "correlation": 0.9997
+ },
+ {
+  "function": "sinusoidal",
+  "cell": "AOCCell",
+  "seed": 44,
+  "mse": 5.6e-05,
+  "correlation": 0.9999
+ },
+ {
+  "function": "polynomial",
+  "cell": "SimpleCell",
+  "seed": 42,
+  "mse": 1.1e-05,
+  "correlation": 0.9999
+ },
+ {
+  "function": "polynomial",
+  "cell": "SimpleCell",
+  "seed": 43,
+  "mse": 5.4e-05,
+  "correlation": 0.9996
+ },
+ {
+  "function": "polynomial",
+  "cell": "SimpleCell",
+  "seed": 44,
+  "mse": 0.000101,
+  "correlation": 0.9993
+ },
+ {
+  "function": "polynomial",
+  "cell": "AOCCell",
+  "seed": 42,
+  "mse": 0.002195,
+  "correlation": 0.9837
+ },
+ {
+  "function": "polynomial",
+  "cell": "AOCCell",
+  "seed": 43,
+  "mse": 0.001602,
+  "correlation": 0.9888
+ },
+ {
+  "function": "polynomial",
+  "cell": "AOCCell",
+  "seed": 44,
+  "mse": 0.001894,
+  "correlation": 0.9868
+ },
+ {
+  "function": "sinusoidal2",
+  "cell": "SimpleCell",
+  "seed": 42,
+  "mse": 0.019862,
+  "correlation": 0.9598
+ },
+ {
+  "function": "sinusoidal2",
+  "cell": "SimpleCell",
+  "seed": 43,
+  "mse": 0.001495,
+  "correlation": 0.9971
+ },
+ {
+  "function": "sinusoidal2",
+  "cell": "SimpleCell",
+  "seed": 44,
+  "mse": 0.019038,
+  "correlation": 0.9619
+ },
+ {
+  "function": "sinusoidal2",
+  "cell": "AOCCell",
+  "seed": 42,
+  "mse": 0.076074,
+  "correlation": 0.839
+ },
+ {
+  "function": "sinusoidal2",
+  "cell": "AOCCell",
+  "seed": 43,
+  "mse": 0.072357,
+  "correlation": 0.8544
+ },
+ {
+  "function": "sinusoidal2",
+  "cell": "AOCCell",
+  "seed": 44,
+  "mse": 0.103551,
+  "correlation": 0.7862
+ },
+ {
+  "function": "gaussian",
+  "cell": "SimpleCell",
+  "seed": 42,
+  "mse": 3e-06,
+  "correlation": 1.0
+ },
+ {
+  "function": "gaussian",
+  "cell": "SimpleCell",
+  "seed": 43,
+  "mse": 5e-06,
+  "correlation": 1.0
+ },
+ {
+  "function": "gaussian",
+  "cell": "SimpleCell",
+  "seed": 44,
+  "mse": 7e-06,
+  "correlation": 1.0
+ },
+ {
+  "function": "gaussian",
+  "cell": "AOCCell",
+  "seed": 42,
+  "mse": 0.001796,
+  "correlation": 0.9982
+ },
+ {
+  "function": "gaussian",
+  "cell": "AOCCell",
+  "seed": 43,
+  "mse": 0.003173,
+  "correlation": 0.9968
+ },
+ {
+  "function": "gaussian",
+  "cell": "AOCCell",
+  "seed": 44,
+  "mse": 0.000349,
+  "correlation": 0.9996
+ }
+]

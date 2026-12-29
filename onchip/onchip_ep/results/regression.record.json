@@ -1,0 +1,470 @@
+{
+ "benchmark": "regression",
+ "source_commit": "b756ae1e50dd3f518cba42ce97aa0d15c6a3b8d1",
+ "source_sha256": "3d04df7387dd789a89af5058fdf4358d344bc269b52b7772a9f1722ff3fe9ffe",
+ "config_sha256": "22e9a050834b99e47bc799dde51732d2f1b9ec576367a13129e1dc0d011e7a12",
+ "config": {
+  "benchmark": "regression",
+  "constants": {
+   "chips": {
+    "UNITS": 3,
+    "LOOP": 0.8,
+    "PARAMETERS": 10,
+    "RAILS": 6,
+    "ORDER": [
+     0,
+     2,
+     4,
+     6,
+     1,
+     3,
+     5,
+     7
+    ],
+    "LIGHTS": {
+     "classical": "Coherent((1.0, 1.0, 1.0, 1.0, 1.0, 1.0))",
+     "quantum": "Fock((1, 1, 1, 1, 1, 1))"
+    },
+    "CHIPS": [
+     [
+      false,
+      "classical"
+     ],
+     [
+      false,
+      "quantum"
+     ],
+     [
+      true,
+      "classical"
+     ],
+     [
+      true,
+      "quantum"
+     ]
+    ]
+   },
+   "memory": {
+    "GAIN": 2.0,
+    "LEAK": 0.5,
+    "LOOP": 0.95,
+    "DEPTH": 30,
+    "MODES": {
+     "open": {
+      "loop": 0.0
+     },
+     "within a step": {
+      "delayed": false
+     },
+     "delayed a step": {}
+    },
+    "JOBS": [
+     [
+      2,
+      3,
+      1,
+      "open",
+      0
+     ],
+     [
+      2,
+      3,
+      1,
+      "open",
+      1
+     ],
+     [
+      2,
+      3,
+      1,
+      "within a step",
+      0
+     ],
+     [
+      2,
+      3,
+      1,
+      "within a step",
+      1
+     ],
+     [
+      2,
+      3,
+      1,
+      "delayed a step",
+      0
+     ],
+     [
+      2,
+      3,
+      1,
+      "delayed a step",
+      1
+     ],
+     [
+      2,
+      6,
+      3,
+      "open",
+      0
+     ],
+     [
+      2,
+      6,
+      3,
+      "open",
+      1
+     ],
+     [
+      2,
+      6,
+      3,
+      "within a step",
+      0
+     ],
+     [
+      2,
+      6,
+      3,
+      "within a step",
+      1
+     ],
+     [
+      2,
+      6,
+      3,
+      "delayed a step",
+      0
+     ],
+     [
+      2,
+      6,
+      3,
+      "delayed a step",
+      1
+     ],
+     [
+      10,
+      3,
+      1,
+      "open",
+      0
+     ],
+     [
+      10,
+      3,
+      1,
+      "open",
+      1
+     ],
+     [
+      10,
+      3,
+      1,
+      "within a step",
+      0
+     ],
+     [
+      10,
+      3,
+      1,
+      "within a step",
+      1
+     ],
+     [
+      10,
+      3,
+      1,
+      "delayed a step",
+      0
+     ],
+     [
+      10,
+      3,
+      1,
+      "delayed a step",
+      1
+     ],
+     [
+      10,
+      6,
+      3,
+      "open",
+      0
+     ],
+     [
+      10,
+      6,
+      3,
+      "open",
+      1
+     ],
+     [
+      10,
+      6,
+      3,
+      "within a step",
+      0
+     ],
+     [
+      10,
+      6,
+      3,
+      "within a step",
+      1
+     ],
+     [
+      10,
+      6,
+      3,
+      "delayed a step",
+      0
+     ],
+     [
+      10,
+      6,
+      3,
+      "delayed a step",
+      1
+     ]
+    ]
+   },
+   "noise": {
+    "LIGHTS": {
+     "classical": "Coherent((1.0, 1.0, 1.0, 1.0, 1.0, 1.0))",
+     "quantum": "Fock((1, 1, 1, 1, 1, 1))"
+    },
+    "PARAMETERS": 10,
+    "SETTINGS": {
+     "gain": 2.0,
+     "leak": 0.5,
+     "ratio": 5,
+     "output": 2
+    },
+    "X": 0.5,
+    "TARGET": -0.6,
+    "THETA": [
+     0.29108850619643634,
+     0.1809360141291611,
+     0.11229205718085841,
+     0.10495829065855873,
+     0.34398107176008175,
+     0.3738266731833165,
+     0.28199073273015396,
+     0.3188489682951996,
+     0.2630874974396269,
+     0.3805217271363305
+    ],
+    "SAMPLING": {
+     "ticks": 600,
+     "burn_in": 50,
+     "shots": 1
+    },
+    "NOISES": {
+     "shot noise only": {},
+     "fewer photons: 0.2 a rail and tick": {
+      "light": 0.2
+     },
+     "detector efficiency 0.5": {
+      "efficiency": 0.5
+     },
+     "dark counts: 0.2 a detector and tick": {
+      "dark": 0.2
+     },
+     "electronic noise: 0.2": {
+      "noise": 0.2
+     },
+     "partially distinguishable photons: p = 0.5": {
+      "indistinguishability": 0.5
+     },
+     "all together": {
+      "efficiency": 0.7,
+      "dark": 0.05,
+      "noise": 0.05,
+      "indistinguishability": 0.9
+     }
+    }
+   },
+   "regression": {
+    "LEAK": 0.5,
+    "GAIN": 1.0,
+    "FUNCTIONS": {
+     "sinusoidal": "\"sinusoidal\": lambda x: x * np.cos(x) / .6,",
+     "polynomial": "\"polynomial\": lambda x: ((x - .3) * (x + .15) * (x - .7) * (x + .5)\n                             * (x + .7) - .17) / .45,",
+     "sinusoidal2": "\"sinusoidal2\": lambda x: np.sqrt(np.abs(x)) * np.sin(3 * np.pi * x),",
+     "gaussian": "\"gaussian\": lambda x: 2 * (np.exp(-x ** 2 / (2 * .25 ** 2)) - .5),"
+    },
+    "JOBS": [
+     [
+      "sinusoidal",
+      0
+     ],
+     [
+      "sinusoidal",
+      1
+     ],
+     [
+      "sinusoidal",
+      2
+     ],
+     [
+      "polynomial",
+      0
+     ],
+     [
+      "polynomial",
+      1
+     ],
+     [
+      "polynomial",
+      2
+     ],
+     [
+      "sinusoidal2",
+      0
+     ],
+     [
+      "sinusoidal2",
+      1
+     ],
+     [
+      "sinusoidal2",
+      2
+     ],
+     [
+      "gaussian",
+      0
+     ],
+     [
+      "gaussian",
+      1
+     ],
+     [
+      "gaussian",
+      2
+     ]
+    ]
+   },
+   "run": {
+    "CHIPS": [
+     [
+      false,
+      "classical"
+     ],
+     [
+      false,
+      "quantum"
+     ],
+     [
+      true,
+      "classical"
+     ],
+     [
+      true,
+      "quantum"
+     ]
+    ],
+    "PARAMETERS": 10,
+    "NOISES": {
+     "shot noise only": {},
+     "fewer photons: 0.2 a rail and tick": {
+      "light": 0.2
+     },
+     "detector efficiency 0.5": {
+      "efficiency": 0.5
+     },
+     "dark counts: 0.2 a detector and tick": {
+      "dark": 0.2
+     },
+     "electronic noise: 0.2": {
+      "noise": 0.2
+     },
+     "partially distinguishable photons: p = 0.5": {
+      "indistinguishability": 0.5
+     },
+     "all together": {
+      "efficiency": 0.7,
+      "dark": 0.05,
+      "noise": 0.05,
+      "indistinguishability": 0.9
+     }
+    },
+    "TASKS": {
+     "linear": "\"linear\": lambda x: .5 * x,",
+     "step": "\"step\": lambda x: .5 * np.tanh(6 * (x - .3)),",
+     "bump": "\"bump\": lambda x: .9 * x ** 2 - .5,",
+     "wave": "\"wave\": lambda x: .5 * np.sin(np.pi * x),"
+    },
+    "ERRORS": [
+     6.150766787412872e-05,
+     0.014937276875423495,
+     -0.013706892768110879,
+     -0.04452959193786371,
+     -0.02273353925858613,
+     -0.04958232774982312,
+     0.0030071801298719243,
+     0.06701076227772668,
+     -0.024610325927566484,
+     -0.031023744990997023
+    ],
+    "STEPS": 60,
+    "RATE": 0.05,
+    "DEVICE": {
+     "ticks": 60,
+     "burn_in": 20,
+     "shots": 1
+    }
+   },
+   "training": {
+    "PARAMETERS": 10,
+    "UNITS": 3,
+    "XS": [
+     -1.0,
+     -0.75,
+     -0.5,
+     -0.25,
+     0.0,
+     0.25,
+     0.5,
+     0.75,
+     1.0
+    ],
+    "TASKS": {
+     "linear": "\"linear\": lambda x: .5 * x,",
+     "step": "\"step\": lambda x: .5 * np.tanh(6 * (x - .3)),",
+     "bump": "\"bump\": lambda x: .9 * x ** 2 - .5,",
+     "wave": "\"wave\": lambda x: .5 * np.sin(np.pi * x),"
+    },
+    "PROJECTION": [
+     2.0,
+     -2.0,
+     1.0
+    ],
+    "SETTINGS": {
+     "gain": 2.0,
+     "leak": 0.5,
+     "ratio": 5,
+     "output": 2
+    }
+   },
+   "twin": {
+    "FUNCTIONS": {
+     "sinusoidal": "\"sinusoidal\": lambda x: x * np.cos(x) / .6,",
+     "polynomial": "\"polynomial\": lambda x: ((x - .3) * (x + .15) * (x - .7) * (x + .5)\n                             * (x + .7) - .17) / .45,",
+     "sinusoidal2": "\"sinusoidal2\": lambda x: np.sqrt(np.abs(x)) * np.sin(3 * np.pi * x),",
+     "gaussian": "\"gaussian\": lambda x: 2 * (np.exp(-x ** 2 / (2 * .25 ** 2)) - .5),"
+    },
+    "SEEDS": [
+     42,
+     43,
+     44
+    ]
+   }
+  }
+ },
+ "seeds": "seeds in JOBS (0, 1, 2), for the initialisation, the batches and the test points",
+ "optyx": "632efad51325eb117cd12055e23bddf621808fbd",
+ "modal_run_id": null,
+ "executed_on": "local CPU in a Claude Code cloud session; no Modal run ID: the run predates the wiki's Modal rule, and Modal was unreachable from that session",
+ "recovered": "this record was written afterwards from the source at source_commit, the commit that committed the result"
+}
