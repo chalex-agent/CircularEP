@@ -38,7 +38,9 @@ def numbers(benchmark, rows):
                 cosine(g, e), float(np.linalg.norm(e) / np.linalg.norm(g)))
         return out
     if benchmark in ("training", "budget"):
-        return {(r["loop"], r["light"], r["task"], r["ticks"]):
+        # the mean-dynamics runs ignore the ticks; `run ideal` stored None
+        return {(r["loop"], r["light"], r["task"],
+                 r["ticks"] if r["light"] else None):
                 (r["history"][0], r["history"][-1]) for r in rows}
     if benchmark == "mismatch":
         return {(r["loop"], r["task"], r["mode"]):

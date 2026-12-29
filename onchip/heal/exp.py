@@ -319,6 +319,11 @@ def main(stage):
                  dict(best("tune1b", t, k, "in-situ EP"), smooth=lam), "val")
                 for t in TASKS for k in MAIN for lam in SMOOTH]
         run_stage("tune1b", jobs, _timed_heal, "1B-tune")
+    elif stage == "joint1b":  # smoothing needs its own, lower rate
+        jobs = [(t, 0, k, MAIN[k], "in-situ EP", dict(rate=lr, smooth=lam),
+                 "val") for t in TASKS for k in MAIN for lam in SMOOTH
+                for lr in (3e-4, 1e-3, 3e-3)]
+        run_stage("tune1b", jobs, _timed_heal, "1B-tune")
     elif stage == "final1b":
         jobs = []
         for t in TASKS:
