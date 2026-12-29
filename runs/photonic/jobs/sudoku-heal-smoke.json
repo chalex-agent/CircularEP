@@ -1,0 +1,2 @@
+[[["heal-smoke-fab", "sudoku_heal", "--ckpt /vol/runs/sudoku/timing-mesh-2/best.pkl --fault fab --methods none,settle2x,twin,patch,oracle,insitu,b2,burst --updates 40 --tune --seed 0"],
+  ["heal-smoke-shot", "sudoku_heal", "--ckpt /vol/runs/sudoku/timing-mesh-2/best.pkl --fault shot --methods none,b2 --updates 20 --tune --seed 0"]]]

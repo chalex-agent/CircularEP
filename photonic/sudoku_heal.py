@@ -362,13 +362,13 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt", required=True)
     ap.add_argument("--fault", choices=FAULTS, required=True)
-    ap.add_argument("--method", choices=METHODS, required=True)
+    ap.add_argument("--methods", required=True,
+                    help="comma list of method specs name[:lr[:alpha]], e.g. none,b2:0.01:0.1")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--data_dir", default=SD.RRN_DIR)
     ap.add_argument("--updates", type=int, default=400)
     ap.add_argument("--bs", type=int, default=64)
     ap.add_argument("--loops", type=int, default=4, help="deep-supervision loops per batch")
-    ap.add_argument("--lr", type=float, default=None, help="method learning rate")
     ap.add_argument("--alpha", type=float, default=0.1, help="B2 smoothing")
     ap.add_argument("--max_step", type=float, default=0.02, help="in-situ elementwise step clip")
     ap.add_argument("--burst_mult", type=float, default=5.0)
@@ -380,7 +380,7 @@ def main(argv=None):
     ap.add_argument("--ppr", type=float, default=30.0)
     ap.add_argument("--sat_mult", type=float, default=2.0)
     ap.add_argument("--tune", action="store_true", help="validation only, no test")
-    ap.add_argument("--n_eval", type=int, default=2000)
+    ap.add_argument("--n_eval", type=int, default=1000)
     a = ap.parse_args(argv)
     PS.assert_precision()
     t0 = time.time()
@@ -395,7 +395,7 @@ def main(argv=None):
     th_dig = PS.realise(th_h, "mesh")            # digital leaves + healthy dense W
     key = jax.random.PRNGKey(1000 + a.seed)
     k_fault, k_drift, k_data, k_eval, k_ini = jax.random.split(key, 5)
-    rng = np.random.default_rng(a.seed)
+    rng = np.random.default_rng(a.seed)          # calibration batch only
     augment = jax.jit(functools.partial(SD.augment_batch, N=cfg["N"]))
     ct = tuple(sorted(c.items()))
 
@@ -431,17 +431,15 @@ def main(argv=None):
                         jax.random.fold_in(k_eval, 0 if split == "val" else 1), mult=mult)
 
     splits = ["val"] if a.tune else ["val", "test"]
-    out = dict(fault=a.fault, method=a.method, seed=a.seed, args=vars(a), ckpt=a.ckpt,
-               rms=rms, err_healthy=err_healthy.tolist(), err_fault=err_fault.tolist(),
+    out = dict(fault=a.fault, seed=a.seed, args=vars(a), ckpt=a.ckpt, rms=rms,
+               err_healthy=err_healthy.tolist(), err_fault=err_fault.tolist(),
                rel_spike=(err_fault / err_healthy).tolist(), ckpt_val=meta.get("val"))
     out["healthy"] = {s: evaluate(th_dig, psi, hw_h | dict(sat=None, rms=None, ppr=None),
                                   *((PVA, SVA) if s == "val" else (PTE, STE)), c, det_off,
                                   k_eval) for s in splits}
 
-    # ---- the drift path, shared by every method of this seed ----
-    n_up = a.updates if a.method not in ("none", "settle2x", "twin") or a.fault == "drift" else 0
-
     def drift(f, step):
+        """The drift path: the same random walk for every method of this seed."""
         if a.fault != "drift":
             return f
         kk = jax.random.fold_in(k_drift, step)
@@ -454,105 +452,133 @@ def main(argv=None):
         for t in range(a.updates):
             f_end = drift(f_end, t)
     out["faulted"] = {s: ev(th_h, f_end, None, s) for s in splits}
-    if a.method == "none":
-        out["healed"] = out["faulted"]
-    elif a.method == "settle2x":
-        out["healed"] = {s: ev(th_h, f_end, None, s, mult=2) for s in splits}
-
-    counters = dict(updates=0, sweeps=0, calib_detections=0)   # sweeps: sample-sweeps
     det_per_sweep = sum(PS.SHAPES[k][1] * r for k, r in
                         zip(MIX, (int(cfg["C"]), int(cfg["C"]), M.P, M.P)))
-    sweeps_per_update = lambda cold: (c["T_free"] if cold else c["T_free_warm"]) * a.bs \
-        + c["T_nudg"] * 2 * a.bs + 2 * a.bs
-    log = []
-
-    if a.method in ("patch", "static_patch", "oracle", "insitu", "b2", "burst", "twin"):
-        theta = dict(th_h)
-        faults = faults0
-        patch = None
-        if a.method in ("patch", "static_patch", "oracle"):
-            kA = jax.random.split(jax.random.fold_in(key, 77), len(MIX))
-            patch = dict(A={k: jnp.zeros((PS.SHAPES[k][0], a.rank)) for k in MIX},
-                         B={k: jax.random.normal(kk, (PS.SHAPES[k][1], a.rank)) / math.sqrt(a.rank)
-                            for k, kk in zip(MIX, kA)})
-            lr = a.lr or 1e-3
-            opt = optax.adam(lr)
-            ost = opt.init(patch)
-        elif a.method in ("insitu", "b2", "burst"):
-            lr = a.lr or 1e-2
-            smooth = {k: jax.tree_util.tree_map(jnp.zeros_like, th_h[k]) for k in MIX}
-        b_layer = None
-        if a.method == "burst":
-            b_layer = burst_layer(err_fault, err_healthy)
-            out["burst"] = dict(layer=MIX[b_layer], mult=a.burst_mult, anneal_updates=0.02 * n_up)
-        if a.method == "twin":
-            theta = _twin_calibrate(th_h, theta, faults, a, hw_extra, counters, key, 0)
-        y_c = z_w = None
-        step = 0
-        while step < n_up:
-            idx = rng.choice(PTR.shape[0], a.bs, replace=False)
-            px, sx = augment(jax.random.fold_in(k_data, step), jnp.asarray(PTR[idx]),
-                             jnp.asarray(STR[idx]))
-            y_c = jnp.zeros((a.bs, M.P, int(cfg["C"])))
-            z_w = M.init_state(th_dig, y_c)
-            for n in range(a.loops):
-                if step >= n_up:
-                    break
-                faults = drift(faults, step)
-                if a.method == "twin":
-                    if step > 0 and step % a.twin_every == 0:
-                        theta = _twin_calibrate(th_h, theta, faults, a, hw_extra, counters,
-                                                key, step)
-                    step += 1
-                    continue
-                train_patch = patch is not None and not (
-                    a.method == "static_patch" and step >= a.static_frac * n_up)
-                hw = dict(W=chip_W(theta, faults),
-                          A=None if patch is None else patch["A"],
-                          B=None if patch is None else patch["B"], **hw_extra)
-                ks = jax.random.fold_in(k_data, 10_000 + step)
-                G, z_w, x_inj, y_c, lg = _stage_jit(th_dig, psi, hw, px, sx - 1, y_c, z_w, ks,
-                                                    cold=(n == 0), ct=ct, det=det)
-                counters["sweeps"] += sweeps_per_update(n == 0)
-                if a.method in ("patch", "static_patch") and train_patch:
-                    g = dict(A=G["A"], B=G["B"])
-                    u, ost = opt.update(g, ost, patch)
-                    patch = optax.apply_updates(patch, u)
-                elif a.method == "oracle":
-                    g = _oracle_jit(th_dig, psi, hw, x_inj, z_w, sx - 1, det=det)
-                    u, ost = opt.update(dict(A=g["A"], B=g["B"]), ost, patch)
-                    patch = optax.apply_updates(patch, u)
-                elif a.method in ("insitu", "b2", "burst"):
-                    gp = _phase_grads(theta, faults, G["W"])
-                    if a.method in ("b2", "burst"):
-                        smooth = jax.tree_util.tree_map(lambda m_, g_: (1 - a.alpha) * m_ + a.alpha * g_,
-                                                        smooth, gp)
-                        gp = smooth
-                    mult = burst_multipliers(b_layer, step, n_up, a.burst_mult) \
-                        if a.method == "burst" else np.ones(len(MIX), np.float32)
-                    if a.method == "burst":
-                        log.append(dict(step=step, mult=mult.tolist()))
-                    theta = _apply_phase(theta, gp, lr, a.max_step, mult, cfg["cap"])
-                counters["updates"] += 1
-                step += 1
-            if step and (step % 100 == 0 or step >= n_up):
-                log.append(dict(step=step, loss=float(lg["loss"])) if a.method != "twin" else
-                           dict(step=step))
-        out["healed"] = {s: ev(theta, faults, patch, s) for s in splits}
-
-    out["counters"] = counters | dict(
-        detections=counters["sweeps"] * det_per_sweep + counters["calib_detections"])
-    out["counters"]["photons"] = (out["counters"]["detections"] * a.ppr
-                                  if a.fault == "shot" else None)
     state_dim = int(flatten_state(z0)[0].shape[1])
-    out["sram_bytes"] = sram(a.method, th_dig, a.bs, a.rank, state_dim)
-    out["log"] = log[-60:] if a.method != "burst" else log
-    for s in splits:
-        h, f, r = out["healthy"][s]["board"], out["faulted"][s]["board"], out["healed"][s]["board"]
-        out[f"recovery_{s}"] = (r - f) / (h - f) if abs(h - f) > 1e-9 else None
-        out[f"drop_{s}"] = h - f
+    out["runs"] = []
+    for spec in a.methods.split(","):
+        name, *hp = spec.split(":")
+        assert name in METHODS, name
+        lr = float(hp[0]) if hp else None
+        alpha = float(hp[1]) if len(hp) > 1 else a.alpha
+        tm = time.time()
+        if name == "none":
+            r = dict(method="none", spec="none", healed=out["faulted"], log=[],
+                     counters=dict(updates=0, sweeps=0, calib_detections=0))
+        else:
+            r = _run_method(name, lr, alpha, a, cfg, c, ct, th_h, th_dig, psi, faults0, f_end,
+                            hw_extra, det, drift, ev, splits, PTR, STR, augment, key, k_data,
+                            err_fault, err_healthy)
+        r["counters"]["detections"] = (r["counters"]["sweeps"] * det_per_sweep
+                                       + r["counters"]["calib_detections"])
+        r["counters"]["photons"] = (r["counters"]["detections"] * a.ppr
+                                    if a.fault == "shot" else None)
+        r["sram_bytes"] = sram(name, th_dig, a.bs, a.rank, state_dim)
+        for sp in splits:
+            for met in ("cell", "board"):
+                h = out["healthy"][sp][met]
+                f = out["faulted"][sp][met]
+                v = r["healed"][sp][met]
+                r[f"recovery_{met}_{sp}"] = (v - f) / (h - f) if abs(h - f) > 1e-9 else None
+        r["wall_s"] = time.time() - tm
+        out["runs"].append(r)
+    for sp in splits:
+        out[f"drop_cell_{sp}"] = out["healthy"][sp]["cell"] - out["faulted"][sp]["cell"]
+    out["summary"] = dict(fault=a.fault, seed=a.seed, drop_cell_val=out["drop_cell_val"],
+                          runs={r["spec"]: dict(cell_val=r["healed"]["val"]["cell"],
+                                                rec_val=r["recovery_cell_val"],
+                                                rec_test=r.get("recovery_cell_test"))
+                                for r in out["runs"]})
     out["wall_s"] = time.time() - t0
     return out
+
+
+def _run_method(name, lr, alpha, a, cfg, c, ct, th_h, th_dig, psi, faults0, f_end, hw_extra,
+                det, drift, ev, splits, PTR, STR, augment, key, k_data, err_fault, err_healthy):
+    """One recovery method on the faulted chip; every method of a run sees the same
+    fault, drift path and batch order."""
+    r = dict(method=name, spec=name + (f":{lr}" if lr is not None else "")
+             + (f":{alpha}" if name in ("b2", "burst") else ""), lr=lr, alpha=alpha)
+    counters = dict(updates=0, sweeps=0, calib_detections=0)   # sweeps: sample-sweeps
+    r["counters"] = counters
+    log = []
+    r["log"] = log
+    if name == "settle2x":
+        r["healed"] = {s: ev(th_h, f_end, None, s, mult=2) for s in splits}
+        return r
+    n_up = a.updates if name != "twin" or a.fault == "drift" else 0
+    sweeps_per_update = lambda cold: (c["T_free"] if cold else c["T_free_warm"]) * a.bs \
+        + c["T_nudg"] * 2 * a.bs + 2 * a.bs
+    rng = np.random.default_rng(a.seed + 1)
+    theta, faults, patch = dict(th_h), faults0, None
+    if name in ("patch", "static_patch", "oracle"):
+        kA = jax.random.split(jax.random.fold_in(key, 77), len(MIX))
+        patch = dict(A={k: jnp.zeros((PS.SHAPES[k][0], a.rank)) for k in MIX},
+                     B={k: jax.random.normal(kk, (PS.SHAPES[k][1], a.rank)) / math.sqrt(a.rank)
+                        for k, kk in zip(MIX, kA)})
+        lr = lr or 1e-3
+        opt = optax.adam(lr)
+        ost = opt.init(patch)
+    elif name in ("insitu", "b2", "burst"):
+        lr = lr or 1e-2
+        smooth = {k: jax.tree_util.tree_map(jnp.zeros_like, th_h[k]) for k in MIX}
+    r["lr"] = lr
+    b_layer = None
+    if name == "burst":
+        b_layer = burst_layer(err_fault, err_healthy)
+        r["burst"] = dict(layer=MIX[b_layer], mult=a.burst_mult, anneal_updates=0.02 * n_up)
+    if name == "twin":
+        theta = _twin_calibrate(th_h, theta, faults, a, hw_extra, counters, key, 0)
+    step, lg = 0, None
+    while step < n_up:
+        idx = rng.choice(PTR.shape[0], a.bs, replace=False)
+        px, sx = augment(jax.random.fold_in(k_data, step), jnp.asarray(PTR[idx]),
+                         jnp.asarray(STR[idx]))
+        y_c = jnp.zeros((a.bs, M.P, int(cfg["C"])))
+        z_w = M.init_state(th_dig, y_c)
+        for n in range(a.loops):
+            if step >= n_up:
+                break
+            faults = drift(faults, step)
+            if name == "twin":
+                if step > 0 and step % a.twin_every == 0:
+                    theta = _twin_calibrate(th_h, theta, faults, a, hw_extra, counters, key, step)
+                step += 1
+                continue
+            frozen = name == "static_patch" and step >= a.static_frac * n_up
+            if frozen:                      # the patch is fixed: only the drift goes on
+                step += 1
+                continue
+            hw = dict(W=chip_W(theta, faults), A=None if patch is None else patch["A"],
+                      B=None if patch is None else patch["B"], **hw_extra)
+            ks = jax.random.fold_in(k_data, 10_000 + step)
+            G, z_w, x_inj, y_c, lg = _stage_jit(th_dig, psi, hw, px, sx - 1, y_c, z_w, ks,
+                                                cold=(n == 0), ct=ct, det=det)
+            counters["sweeps"] += sweeps_per_update(n == 0)
+            if name in ("patch", "static_patch"):
+                u, ost = opt.update(dict(A=G["A"], B=G["B"]), ost, patch)
+                patch = optax.apply_updates(patch, u)
+            elif name == "oracle":
+                g = _oracle_jit(th_dig, psi, hw, x_inj, z_w, sx - 1, det=det)
+                u, ost = opt.update(dict(A=g["A"], B=g["B"]), ost, patch)
+                patch = optax.apply_updates(patch, u)
+            elif name in ("insitu", "b2", "burst"):
+                gp = _phase_grads(theta, faults, G["W"])
+                if name in ("b2", "burst"):
+                    smooth = jax.tree_util.tree_map(lambda m_, g_: (1 - alpha) * m_ + alpha * g_,
+                                                    smooth, gp)
+                    gp = smooth
+                mult = burst_multipliers(b_layer, step, n_up, a.burst_mult) \
+                    if name == "burst" else np.ones(len(MIX), np.float32)
+                if name == "burst" and step < max(1, 0.02 * n_up) + 2:
+                    log.append(dict(step=step, mult=mult.tolist()))
+                theta = _apply_phase(theta, gp, lr, a.max_step, mult, cfg["cap"])
+            counters["updates"] += 1
+            step += 1
+        if lg is not None and (step % 50 == 0 or step >= n_up):
+            log.append(dict(step=step, loss=float(lg["loss"])))
+    r["healed"] = {s: ev(theta, faults, patch, s) for s in splits}
+    return r
 
 
 @functools.partial(jax.jit, static_argnames=("cold", "ct", "det"))
