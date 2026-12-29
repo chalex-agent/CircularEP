@@ -1,0 +1,26 @@
+[
+ [
+  [
+   "tune-insitu-fab-r3e-5",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --calib --seed 0 --N 16 --epochs 2 --fault fab --severity 0.05 --method insitu --rate 3e-5"
+  ],
+  [
+   "tune-insitu-shot-r1e-4",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --calib --seed 0 --N 16 --epochs 2 --fault shot --photons 10 --sat 3 --method insitu --rate 1e-4"
+  ]
+ ],
+ [
+  [
+   "tune-b2-shot-leak0.1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --calib --seed 0 --N 16 --epochs 2 --fault shot --photons 10 --sat 3 --method b2 --rate 1e-4 --leak 0.1"
+  ],
+  [
+   "tune-b2-shot-leak0.3",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --calib --seed 0 --N 16 --epochs 2 --fault shot --photons 10 --sat 3 --method b2 --rate 1e-4 --leak 0.3"
+  ]
+ ]
+]
