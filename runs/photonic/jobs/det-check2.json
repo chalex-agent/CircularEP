@@ -1,0 +1,19 @@
+[
+ [
+  [
+   "det2-xtalk05-calib",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --seed 0 --N 16 --calib --fault xtalk --severity 0.05 --method none"
+  ],
+  [
+   "det2-xtalk05-full",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --seed 0 --N 16 --fault xtalk --severity 0.05 --method none"
+  ],
+  [
+   "det2-xtalk05-full-ep",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --seed 0 --N 16 --epochs 2 --sweeps 40 --fault xtalk --severity 0.05 --method none"
+  ]
+ ]
+]

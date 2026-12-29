@@ -618,6 +618,7 @@ def main(argv=None):
                det=det, commit=None, split=PT.SPLIT)
     rec["healthy"] = measure(params, W_t, evals=ev_clean)
     W_f = realise(cmd0, flt0, meta, N)
+    rec["checksum"] = {n: float(jnp.sum(jnp.abs(w))) for n, w in W_f.items()}
     rec["faulted"] = measure(params, W_f)
     print(f"[heal {args.fault}/{args.method}] healthy={rec['healthy']} faulted={rec['faulted']}",
           flush=True)
