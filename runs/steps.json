@@ -1,0 +1,13 @@
+{
+  "runbook": "https://ampcode.com/artifacts/on-chip-healing-runbook-37f8acde-ee2a-46b6-90f7-59bb41c8231a",
+  "steps": [
+    {"step": 0, "name": "Access and setup", "status": "doing", "thread": "https://ampcode.com/threads/T-01a2c233-e122-734d-9317-45909c858fd7", "spend_usd": 0.0, "summary": "Modal pair authenticates as alexandre-7111 (workspace rel-int); chalex-agent still cannot read rel-int/ScalingPCtoLLMs"},
+    {"step": 1, "name": "Port the chip simulator", "status": "doing", "thread": "https://ampcode.com/threads/T-01a2c237-da21-74c9-9ea8-026efc4558e4", "spend_usd": 0.0, "summary": "Porting proxy/analog_paper.py (ScalingPCtoLLMs@133098c) into chip/"},
+    {"step": 2, "name": "GPU test: L4 or L40S", "status": "todo", "thread": null, "spend_usd": 0.0, "summary": ""},
+    {"step": 3, "name": "Healthy models", "status": "todo", "thread": null, "spend_usd": 0.0, "summary": ""},
+    {"step": 4, "name": "Damage, write counter, true on-chip mode", "status": "todo", "thread": null, "spend_usd": 0.0, "summary": ""},
+    {"step": 5, "name": "Gate: does on-chip healing work at all?", "status": "todo", "thread": null, "spend_usd": 0.0, "summary": ""},
+    {"step": 6, "name": "Stage 1 grid on CIFAR-10", "status": "todo", "thread": null, "spend_usd": 0.0, "summary": ""},
+    {"step": 7, "name": "Write up and hand over", "status": "todo", "thread": null, "spend_usd": 0.0, "summary": ""}
+  ]
+}
