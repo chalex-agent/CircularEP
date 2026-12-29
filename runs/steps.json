@@ -28,10 +28,10 @@
     {
       "step": 3,
       "name": "Healthy models",
-      "status": "todo",
-      "thread": null,
+      "status": "doing",
+      "thread": "https://ampcode.com/threads/T-9cf94728-55bd-4b9b-85cc-5feefc5fa161",
       "spend_usd": 0.0,
-      "summary": ""
+      "summary": "Running on L40S (Modal app ap-HHg3JMahBw8kKrZPVQld74, commit 4092e31): unmodified anchor at highest, chip-off anchor, flawed-chip model, 60 epochs each"
     },
     {
       "step": 4,
