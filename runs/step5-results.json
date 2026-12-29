@@ -10,12 +10,14 @@
   "calibration_round2": "ap-PMgkN2qH7PvIRk1JD7JWgr",
   "calibration_round3": "ap-UBlMb5XX7U3ArkP2ODFo2c",
   "main": "ap-ADxv1nxI5unLJCVU9voKo6",
-  "seed_check": "ap-wBFCvl24z57U65J2vM5VFA"
+  "seed_check": "ap-wBFCvl24z57U65J2vM5VFA",
+  "diagnostics": "ap-WN8we3siQc3Hmtm7eIjpFu"
  },
  "commits": {
   "calibration_and_do_nothing": "b7fc4b7cca68d1865a45e623ecf24518b7eea5e2",
   "main": "82a751d2ef2d1360397f6be030f097628bed81c1",
-  "seed_check": "f843549a071a45b4122f5faefee302b8b9dffabf"
+  "seed_check": "f843549a071a45b4122f5faefee302b8b9dffabf",
+  "diagnostics": "26ea333338bcdb47bca97f70b1587ec507f848e3"
  },
  "calibration": {
   "rule": "focal 20% conv1, 1 epoch (703 steps) per candidate, 5 candidates per method, scored on the 5k validation images held out of the training set; digital lr of B1/B2/patch = Mode A's chosen lr",
@@ -2475,5 +2477,55 @@
    "gap_points": 2.6799999999999935,
    "verdict": "stop"
   }
+ },
+ "memory_accounting": {
+  "note": "Physics-aware patch training backpropagates through the healthy nominal weights; counted here as an fp32 copy of the 1,550,016 crossbar weights (6,200,064 B). Mode A's 18.6 MB already includes its fp32 master copy. 3-seed focal means.",
+  "patch_sram_without_copy": 738416,
+  "patch_sram_with_copy": 6938480,
+  "pulses_plus_bytes": {
+   "B2": 1498475.0,
+   "patch_without_copy": 738416,
+   "patch_with_copy": 6938480,
+   "A": 21914466.333333332
+  },
+  "verdict_changes": false,
+  "why": "B2 becomes cheaper than the patch (1.50M vs 6.94M), but it is 2.68 points behind on accuracy, more than the 2 the rule allows, so the cost clause never applies: stop holds."
+ },
+ "nonconverged_scoring": {
+  "how": "chip.heal evaluation: 40 Anderson iterations of the free phase, then argmax of the readout of whatever state results. No clipping, no gate, no exclusion: unconverged images are scored on their partially settled state; the 1e-3 residual gate is only counted.",
+  "stuckmax_none": {
+   "T40": {
+    "acc": 0.0968,
+    "conv": 0.0186,
+    "acc_conv": 0.0538,
+    "acc_unconv": 0.0976
+   },
+   "T200": {
+    "acc": 0.0952,
+    "conv": 0.4841,
+    "acc_conv": 0.083,
+    "acc_unconv": 0.1066
+   }
+  },
+  "stuckmax_patch_rerun": {
+   "T40": {
+    "acc": 0.253,
+    "conv": 0.1436,
+    "acc_conv": 0.2702,
+    "acc_unconv": 0.2501
+   },
+   "T200": {
+    "acc": 0.2541,
+    "conv": 0.8347,
+    "acc_conv": 0.2606,
+    "acc_unconv": 0.2214
+   }
+  },
+  "finding": "Unconverged images score about as well as converged ones, and settling 5x longer lifts convergence from 14% to 83% without changing accuracy (25.3% -> 25.4%): no method's accuracy depends on scoring unsettled states. Focal runs and every Mode A / Mode B run converge >= 99.9%, so they are unaffected.",
+  "reproducibility": "The stuck-at-max patch run is not reproducible: same seed and settings gave 34.51% (conv 24.7%) originally and 25.30% (conv 14.4%) on rerun, while the damaged chip reproduced exactly (9.68%). Patch training on stuck-at-max is unstable (conv1/conv2 norms climb to 16/20), so GPU nondeterminism moves its result by ~9 points. Its stuck-at-max lead over Mode B (B2 26.0%, burst 31.3%) is not robust. The gate (focal) is unaffected.",
+  "keys": [
+   "step5-diag-stuckmax-none-26ea333",
+   "step5-diag-stuckmax-patch-26ea333"
+  ]
  }
 }
