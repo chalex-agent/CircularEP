@@ -1,0 +1,14 @@
+[
+ [
+  [
+   "tune-oracle-fab-plr1e-5",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --calib --seed 0 --N 16 --epochs 2 --fault fab --severity 0.05 --method oracle --patch_lr 1e-5"
+  ],
+  [
+   "tune-oracle-fab-plr3e-5",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --calib --seed 0 --N 16 --epochs 2 --fault fab --severity 0.05 --method oracle --patch_lr 3e-5"
+  ]
+ ]
+]
