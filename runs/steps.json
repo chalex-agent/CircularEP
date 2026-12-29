@@ -20,10 +20,10 @@
     {
       "step": 2,
       "name": "GPU test: L4 or L40S",
-      "status": "doing",
+      "status": "done",
       "thread": "https://ampcode.com/threads/T-cdf4e227-ee72-4ffb-a1fd-739e89769bb8",
-      "spend_usd": 0.0,
-      "summary": "L4 vs L40S: 1 epoch + 2-epoch recovery, same seed, fp32 highest"
+      "spend_usd": 0.44,
+      "summary": "Chosen GPU: L40S (cheaper per epoch). Steady epoch L4 228 s $0.053, L40S 65 s $0.038; peak 3.78 GB on both; first-step loss bitwise equal (2.3516691); epoch-1 acc 58.77 vs 58.70; 60 epochs L4 3.8 h, L40S 1.1 h"
     },
     {
       "step": 3,
