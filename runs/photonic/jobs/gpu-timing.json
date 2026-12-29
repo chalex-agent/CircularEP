@@ -1,0 +1,4 @@
+[[["timing-none-fab-N16", "vision_heal", "--ckpt /vol/ckpt/rand_init.pkl --fault fab --method none --N 16 --calib"],
+  ["timing-insitu-fab-N16", "vision_heal", "--ckpt /vol/ckpt/rand_init.pkl --fault fab --method insitu --N 16 --epochs 0.1 --calib"],
+  ["timing-insitu-fab-N32", "vision_heal", "--ckpt /vol/ckpt/rand_init.pkl --fault fab --method insitu --N 32 --epochs 0.1 --calib"],
+  ["timing-oracle-fab-N16", "vision_heal", "--ckpt /vol/ckpt/rand_init.pkl --fault fab --method oracle --N 16 --epochs 0.05 --calib"]]]

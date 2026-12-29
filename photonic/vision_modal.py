@@ -53,14 +53,18 @@ def run_jobs(jobs, commit):
             out.append(prev)
             continue
         argv = args.split() + ["--data_dir", "/vol/data/cifar"]
+        rec_first = not out
         if module == "vision_train":
             argv += ["--out", f"/vol/runs/cifar/{key}", "--resume"]
         rec = dict(key=PREFIX + key, module=module, commit=commit, argv=argv, gpu=GPU,
+                   first_in_container=rec_first,
                    modal_call_id=modal.current_function_call_id(), started=time.time())
         results[PREFIX + key] = {**rec, "status": "running"}
         t0 = time.time()
         try:
             import jax
+            jax.config.update("jax_compilation_cache_dir", "/vol/jax_cache_cifar")
+            jax.config.update("jax_persistent_cache_min_compile_time_secs", 5.0)
             mod = importlib.import_module(f"photonic.{module}")
             res = mod.main(argv)
             res.pop("params", None)
