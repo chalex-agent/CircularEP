@@ -66,3 +66,34 @@ def main(argv=None):
 
 if __name__ == "__main__":
     main()
+
+
+def settle_diag(argv=None):
+    """Settling of a healthy checkpoint at 1x, 2x and 4x the free-phase iterations on the
+    2000 validation boards (diagnostic, not a gate input).
+
+        python -c "from photonic.sudoku_profile import settle_diag; settle_diag()" --ckpt PKL
+    """
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--ckpt", required=True)
+    ap.add_argument("--data_dir", default=None)
+    a = ap.parse_args(argv)
+    PS.assert_precision()
+    params, cfg, mode, _ = PS.load(a.ckpt)
+    PS.configure(cfg)
+    _, (PVA, SVA), _ = PS.load_data(a.data_dir)
+    th = PS.realise(params["theta"], mode)
+    hw = dict(W={k: th[k] for k in H.MIX}, A=None, B=None, sat=None, rms=None, ppr=None)
+    c = {k: cfg[k] for k in PS.EP_KEYS} | {"eval_stages": cfg["eval_stages"]}
+    out = {}
+    for mult in (1, 2, 4):
+        ev = H.evaluate(th, params["psi"], hw, PVA, SVA, c, (False, False),
+                        jax.random.PRNGKey(0), mult=mult)
+        out[f"x{mult}"] = {k: ev[k] for k in ("cell", "board", "settled", "board_settled",
+                                              "board_unsettled", "res_median", "trace_final",
+                                              "ringing")}
+        print(a.ckpt, mult, out[f"x{mult}"], flush=True)
+    sv = {k: float(jnp.max(jnp.abs(params["theta"][k]["s"]))) if mode == "mesh" else None
+          for k in H.MIX}
+    out["max_abs_s"] = sv
+    return out

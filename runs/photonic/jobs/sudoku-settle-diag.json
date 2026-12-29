@@ -1,0 +1,3 @@
+[[["diag-settle-mesh-plr4", "sudoku_profile.settle_diag", "--ckpt /vol/runs/sudoku/healthy-mesh-plr4-s0/best.pkl"],
+  ["diag-settle-dense", "sudoku_profile.settle_diag", "--ckpt /vol/runs/sudoku/healthy-dense-s0/best.pkl"],
+  ["diag-settle-mesh", "sudoku_profile.settle_diag", "--ckpt /vol/runs/sudoku/healthy-mesh-s0/best.pkl"]]]

@@ -65,8 +65,9 @@ def run_jobs(jobs, commit):
         t0 = time.time()
         try:
             import jax
-            mod = importlib.import_module(f"photonic.{module}")
-            res = mod.main(argv)
+            modname, _, fn = module.partition(".")
+            mod = importlib.import_module(f"photonic.{modname}")
+            res = getattr(mod, fn or "main")(argv)
             stats = jax.devices()[0].memory_stats() or {}
             rec.update(status="done", result=json.loads(json.dumps(res, default=str)),
                        matmul_precision=jax.config.jax_default_matmul_precision,
