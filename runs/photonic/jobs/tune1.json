@@ -1,0 +1,58 @@
+[
+ [
+  [
+   "tune-insitu-fab-r1e-4",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --calib --seed 0 --N 16 --epochs 2 --fault fab --severity 0.05 --method insitu --rate 1e-4"
+  ],
+  [
+   "tune-insitu-fab-r3e-4",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --calib --seed 0 --N 16 --epochs 2 --fault fab --severity 0.05 --method insitu --rate 3e-4"
+  ],
+  [
+   "tune-insitu-fab-r1e-3",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --calib --seed 0 --N 16 --epochs 2 --fault fab --severity 0.05 --method insitu --rate 1e-3"
+  ]
+ ],
+ [
+  [
+   "tune-fairpatch-fab-plr1e-4",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --calib --seed 0 --N 16 --epochs 2 --fault fab --severity 0.05 --method fairpatch --patch_lr 1e-4"
+  ],
+  [
+   "tune-fairpatch-fab-plr1e-3",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --calib --seed 0 --N 16 --epochs 2 --fault fab --severity 0.05 --method fairpatch --patch_lr 1e-3"
+  ],
+  [
+   "tune-twin-fab",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --calib --seed 0 --N 16 --epochs 2 --fault fab --severity 0.05 --method twin"
+  ],
+  [
+   "tune-twin-xtalk05",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --calib --seed 0 --N 16 --epochs 2 --fault xtalk --severity 0.05 --method twin"
+  ],
+  [
+   "tune-static-fab",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --calib --seed 0 --N 16 --epochs 2 --fault fab --severity 0.05 --method static --drift_rate 0.001"
+  ]
+ ],
+ [
+  [
+   "tune-oracle-fab-plr1e-4",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --calib --seed 0 --N 16 --epochs 2 --fault fab --severity 0.05 --method oracle --patch_lr 1e-4"
+  ],
+  [
+   "tune-oracle-fab-plr1e-3",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --calib --seed 0 --N 16 --epochs 2 --fault fab --severity 0.05 --method oracle --patch_lr 1e-3"
+  ]
+ ]
+]
