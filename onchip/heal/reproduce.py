@@ -56,11 +56,14 @@ def compare(rerun_dir):
         old = numbers(benchmark, json.loads(
             (PUBLISHED / path.name).read_text()))
         missing = sorted(set(old) - set(new), key=str)
-        diffs = [max(abs(a - b) / max(abs(b), 1e-12)
-                     for a, b in zip(new[k], old[k])) for k in old if k in new]
-        report[benchmark] = dict(conditions=len(old), rerun=len(new),
-                                 missing=[str(m) for m in missing],
-                                 max_relative_difference=max(diffs))
+        pairs = [(a, b) for k in old if k in new
+                 for a, b in zip(new[k], old[k])]
+        report[benchmark] = dict(
+            conditions=len(old), rerun=len(new),
+            missing=[str(m) for m in missing],
+            max_absolute_difference=max(abs(a - b) for a, b in pairs),
+            max_relative_difference=max(abs(a - b) / max(abs(b), 1e-12)
+                                        for a, b in pairs))
     return report
 
 

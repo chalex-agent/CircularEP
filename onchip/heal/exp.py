@@ -275,7 +275,7 @@ def run_stage(stage, jobs, work, exp):
 
 GRID = {"local-EP patch": [1e-3, 3e-3, 1e-2],
         "in-situ EP": [1e-3, 3e-3, 1e-2],
-        "oracle backprop": [1e-3, 3e-3, 1e-2]}
+        "oracle backprop": [1e-3, 3e-3, 1e-2]}  # and 3e-2: stage edge1b
 SMOOTH = [.3, .1, .03]
 TRAINED = ("local-EP patch", "in-situ EP", "oracle backprop")
 FIXED = ("healthy", "do nothing", "digital twin", "static patch")
@@ -310,6 +310,10 @@ def main(stage):
         jobs = [(t, 0, k, MAIN[k], m, {"rate": lr}, "val") for t in TASKS
                 for k in MAIN for m in TRAINED for lr in GRID[m]]
         run_stage(stage, jobs, _timed_heal, "1B-tune")
+    elif stage == "edge1b":  # best rates sat at the top of GRID
+        jobs = [(t, 0, k, MAIN[k], m, {"rate": 3e-2}, "val") for t in TASKS
+                for k in MAIN for m in TRAINED]
+        run_stage("tune1b", jobs, _timed_heal, "1B-tune")
     elif stage == "smooth1b":
         jobs = [(t, 0, k, MAIN[k], "in-situ EP",
                  dict(best("tune1b", t, k, "in-situ EP"), smooth=lam), "val")
