@@ -452,6 +452,9 @@ def main(argv=None):
         for t in range(a.updates):
             f_end = drift(f_end, t)
     out["faulted"] = {s: ev(th_h, f_end, None, s) for s in splits}
+    print(f"[{a.fault} s{a.seed}] setup {time.time() - t0:.0f}s healthy val cell "
+          f"{out['healthy']['val']['cell']:.4f} faulted {out['faulted']['val']['cell']:.4f}",
+          flush=True)
     det_per_sweep = sum(PS.SHAPES[k][1] * r for k, r in
                         zip(MIX, (int(cfg["C"]), int(cfg["C"]), M.P, M.P)))
     state_dim = int(flatten_state(z0)[0].shape[1])
@@ -481,6 +484,9 @@ def main(argv=None):
                 v = r["healed"][sp][met]
                 r[f"recovery_{met}_{sp}"] = (v - f) / (h - f) if abs(h - f) > 1e-9 else None
         r["wall_s"] = time.time() - tm
+        print(f"[{a.fault} s{a.seed}] {r['spec']}: val cell {r['healed']['val']['cell']:.4f} "
+              f"(healthy {out['healthy']['val']['cell']:.4f}, faulted "
+              f"{out['faulted']['val']['cell']:.4f}) {r['wall_s']:.0f}s", flush=True)
         out["runs"].append(r)
     for sp in splits:
         out[f"drop_cell_{sp}"] = out["healthy"][sp]["cell"] - out["faulted"][sp]["cell"]
