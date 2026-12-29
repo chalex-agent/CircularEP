@@ -28,13 +28,22 @@ from collections import defaultdict
 
 import numpy as np
 
-FAIR = ("settle2x", "twin", "static", "static_t0", "fairpatch", "insitu", "b2", "burst")
+FAIR = ("settle2x", "twin", "static", "fairpatch", "insitu", "b2", "burst")
+INSITU = ("insitu", "b2", "burst")          # the in-situ family; "wins" compares against the rest
+REFERENCE = ("static_t0",)                  # reported, never a competitor (before the drift)
 
 
-def load(prefix="cifar/mp-"):
+def load(prefixes=("cifar/mp-", "cifar/mpc-")):
+    """Done records; a key under a later prefix (a rerun) replaces the same run under an
+    earlier one."""
     import modal
-    d = modal.Dict.from_name("photonic-healing-results")
-    return {k: v for k, v in d.items() if k.startswith(prefix) and v.get("status") == "done"}
+    d = dict(modal.Dict.from_name("photonic-healing-results").items())
+    out = {}
+    for p in prefixes:
+        for k, v in d.items():
+            if k.startswith(p) and v.get("status") == "done":
+                out["cifar/mp-" + k[len(p):]] = v
+    return out
 
 
 def _sd(a):
@@ -48,7 +57,8 @@ def rows(recs):
         _, fault, method, seed = k.rsplit("/", 1)[1].split("-")
         fin = r["final"]
         base = dict(healthy=r["healthy"]["test"]["acc"], healthy_val=r["healthy"]["val"]["acc"],
-                    sram=r["sram"]["total"], photons=r.get("photons"),
+                    sram=r["sram"]["total"] + r.get("accumulator_bytes_if_digital", 0),
+                    photons=r.get("photons"),
                     chip_updates=r.get("chip_updates", 0),
                     digital_updates=r.get("digital_updates", 0),
                     rec=r)
@@ -100,18 +110,19 @@ def summarise(R):
                         chip_updates=float(np.mean([r["chip_updates"] for r in ok])),
                         digital_updates=float(np.mean([r["digital_updates"] for r in ok])))
             if m == "burst":
-                T[m]["fired"] = sorted({r["rec"]["burst"]["fired"] for r in ok})
+                burst_ok = ok
+                T[m]["fired"] = [r["rec"]["burst"]["fired"] for r in ok]
         hv = np.mean([none[s]["healthy_val"] for s in seeds])
         drop = float(hv - T["none"]["val"])
         v = dict(drop_val_points=100 * drop, strong=drop >= 0.03)
         heals = {}
         for m, t in T.items():
-            if m == "none":
+            if m == "none" or m in REFERENCE:
                 continue
             sd = max(t["test_sd"], T["none"]["test_sd"])
             heals[m] = bool(t["recovery"] >= 0.5 and t["test"] - T["none"]["test"] > 2 * sd)
         v["heals"] = heals
-        fair = {m: t for m, t in T.items() if m in FAIR and m != "insitu"}
+        fair = {m: t for m, t in T.items() if m in FAIR and m not in INSITU}
         if "insitu" in T and fair:
             best = max(fair, key=lambda m: fair[m]["test"])
             v["best_fair_other"] = best
@@ -121,9 +132,14 @@ def summarise(R):
         if "b2" in T and "insitu" in T:
             sd = max(T["b2"]["test_sd"], T["insitu"]["test_sd"])
             v["b2_helps"] = bool(T["b2"]["test"] - T["insitu"]["test"] > 2 * sd)
+            v["b2_margin_points"] = 100 * (T["b2"]["test"] - T["insitu"]["test"])
         if "burst" in T and "b2" in T:
-            v["burst_helps"] = bool(T["burst"]["test"] > T["b2"]["test"]
-                                    and len(T["burst"]["fired"]) == 1)
+            one_layer = all(len({n for _, m in r["rec"]["burst_log"] for n, x in m.items()
+                                 if x > 1.0}) == 1 for r in burst_ok)
+            v["burst_one_layer"] = one_layer
+            v["burst_helps"] = bool(T["burst"]["test"] > T["b2"]["test"] and one_layer)
+            v["burst_margin_points"] = 100 * (T["burst"]["test"] - T["b2"]["test"])
+            v["burst_sd_points"] = 100 * max(T["burst"]["test_sd"], T["b2"]["test_sd"])
         table[f], verdicts[f] = T, v
     return table, verdicts
 

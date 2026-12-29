@@ -1,0 +1,34 @@
+[
+ [
+  [
+   "mpc-shot-twin-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault shot --photons 10 --sat 3 --method twin"
+  ],
+  [
+   "mpc-shot-static-s0",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 0 --fault shot --photons 10 --sat 3 --method static --drift_rate 0.001"
+  ],
+  [
+   "mpc-shot-twin-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault shot --photons 10 --sat 3 --method twin"
+  ],
+  [
+   "mpc-shot-static-s1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 1 --fault shot --photons 10 --sat 3 --method static --drift_rate 0.001"
+  ],
+  [
+   "mpc-shot-twin-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault shot --photons 10 --sat 3 --method twin"
+  ],
+  [
+   "mpc-shot-static-s2",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --N 16 --program /vol/ckpt/program-N16-dense-s0-e60.pkl --epochs 2 --sweeps 40 --seed 2 --fault shot --photons 10 --sat 3 --method static --drift_rate 0.001"
+  ]
+ ]
+]
