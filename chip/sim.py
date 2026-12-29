@@ -31,6 +31,7 @@ import jax
 import jax.numpy as jnp
 
 PHASES = ("free", "nudge", "readout", "eval")
+HEALTHY, STUCK0, STUCKMAX = 0, 1, 2                 # device codes of chip.damage
 
 _tl = jax.tree_util
 
@@ -92,25 +93,50 @@ def quant_branch(t, N):
     return t + jax.lax.stop_gradient(q - t)
 
 
-def phys_map(theta, mask, cc):
-    """Deployed weights: branches / mismatch, then the per-branch conductance grid
-    (crossbar tensors only). Returns theta itself when every static flaw is off."""
-    if cc.static_off:
-        return theta
+def branch_scale(w):
+    """A, the largest conductance of a non-negative branch tensor (quant_branch's)."""
+    return jnp.max(jnp.abs(w)) + 1e-30
 
-    def one(t, mp, mn):
-        if not is_xbar(t):
-            return t
+
+def device_out(g, A, code, xi, rate, t):
+    """The conductance a branch tensor of devices shows: g (on the grid) with the stuck
+    devices (chip.damage codes) at 0 or A, times the drift factor
+    max(1 + rate xi t, 0) at training step t (xi None: no drift)."""
+    g = jnp.where(code == STUCK0, 0.0, jnp.where(code == STUCKMAX, A, g))
+    if xi is None or rate == 0.0:
+        return g
+    return g * jnp.maximum(1.0 + rate * xi * t, 0.0)
+
+
+def phys_map(theta, mask, cc, dmg=None, rate=0.0, t=0):
+    """Deployed weights: branches / mismatch, then the per-branch conductance grid
+    (crossbar tensors only); with a damage event dmg (chip.damage.make_damage) the
+    stuck devices and the drift at step t (rate: chip.damage.drift_rate) on top. Returns
+    theta itself when every static flaw is off and dmg is None."""
+    if cc.static_off and dmg is None:
+        return theta
+    drift = dmg is not None and dmg["xi"] is not None
+    sp, sn = (dmg["stuck"]["p"], dmg["stuck"]["n"]) if dmg is not None else (mask["p"],) * 2
+    xp, xn = (dmg["xi"]["p"], dmg["xi"]["n"]) if drift else (sp, sn)
+
+    def one(t_, mp, mn, cp, cn, ep, en):
+        if not is_xbar(t_):
+            return t_
         if cc.branches >= 0:
-            cm = cc.branches * jnp.mean(jnp.abs(t))
-            wp, wn = jax.nn.relu(t) + cm, jax.nn.relu(-t) + cm
+            cm = cc.branches * jnp.mean(jnp.abs(t_))
+            wp, wn = jax.nn.relu(t_) + cm, jax.nn.relu(-t_) + cm
             if cc.wq_bits > 0:
+                if dmg is not None:
+                    Ap, An = branch_scale(wp), branch_scale(wn)
                 wp, wn = quant_branch(wp, cc.wq_bits), quant_branch(wn, cc.wq_bits)
+                if dmg is not None:
+                    wp = device_out(wp, Ap, cp, ep if drift else None, rate, t)
+                    wn = device_out(wn, An, cn, en if drift else None, rate, t)
             return wp * mp - wn * mn
-        w = t * mp
+        w = t_ * mp
         return quant_branch(w, cc.wq_bits) if cc.wq_bits > 0 else w
 
-    return _tl.tree_map(one, theta, mask["p"], mask["n"])
+    return _tl.tree_map(one, theta, mask["p"], mask["n"], sp, sn, xp, xn)
 
 
 def dyn(theta_phys, key, cc, phase):

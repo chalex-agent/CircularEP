@@ -67,7 +67,10 @@ def train(argv, key, commit, converge=False):
         rec.update(status="done", best_acc=res["best_acc"], best_epoch=res["best_epoch"],
                    diverged_ep=res["diverged_ep"], sec_per_epoch=res["sec_per_epoch"],
                    hist=res["hist"], cfg=cfg, seed=cfg["seed"], device=str(jax.devices()[0]),
-                   peak_gpu_bytes=stats.get("peak_bytes_in_use"))
+                   peak_gpu_bytes=stats.get("peak_bytes_in_use"),
+                   **{k: res[k] for k in ("acc_ep0", "acc_pre_damage", "counters",
+                                          "sram_bytes", "faults", "sigma_start",
+                                          "sigma_end", "sigma_cap") if k in res})
     except Exception as exc:                       # record the failure, do not retry
         rec.update(status="failed", error=repr(exc))
     rec["wall_s"] = time.time() - t0
