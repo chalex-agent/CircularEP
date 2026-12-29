@@ -70,10 +70,10 @@ def run_jobs(jobs, commit):
             res.pop("params", None)
             res.pop("last_logs", None)
             stats = jax.devices()[0].memory_stats() or {}
+            rec.update(json.loads(json.dumps(res, default=str)))
             rec.update(status="done", device=jax.devices()[0].device_kind,
                        matmul_precision=jax.config.jax_default_matmul_precision,
-                       peak_gpu_bytes=stats.get("peak_bytes_in_use"),
-                       **json.loads(json.dumps(res, default=str)))
+                       peak_gpu_bytes=stats.get("peak_bytes_in_use"))
         except Exception as exc:
             rec.update(status="failed", error=repr(exc), tb=traceback.format_exc()[-3000:])
         rec["wall_s"] = time.time() - t0
