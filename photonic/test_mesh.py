@@ -94,6 +94,38 @@ def test_mesh_reaches_a_random_rotation():
     assert _fit_rotation(6, drop_layer=5) > 0.1
 
 
+def _haar_so(n, B, seed):
+    rng = np.random.default_rng(seed)
+    out = []
+    for _ in range(B):
+        q, r = np.linalg.qr(rng.normal(size=(n, n)))
+        q = q * np.sign(np.diag(r))
+        if np.linalg.det(q) < 0:
+            q[:, 0] *= -1
+        out.append(q)
+    return np.stack(out)
+
+
+@pytest.mark.parametrize("n", [2, 3, 5, 16, 32])
+def test_decompose_is_exact(n):
+    Q = _haar_so(n, 8, n)
+    th = MS.decompose(Q)
+    assert th.shape == (8,) + MS.layout(n)[2].shape
+    assert np.all(th[:, MS.layout(n)[2] == 0] == 0)            # inactive slots unused
+    U = np.asarray(jax.vmap(lambda t: MS.orthogonal(t, n))(jnp.asarray(th, jnp.float32)))
+    np.testing.assert_allclose(U, Q, atol=2e-5)
+    one = MS.decompose(Q[0])                                    # unbatched form
+    np.testing.assert_allclose(one, th[0])
+    with pytest.raises(ValueError):
+        MS.decompose(Q[0] * np.r_[-1.0, np.ones(n - 1)][None, :])
+
+
+@pytest.mark.parametrize("shape", [(81, 162), (162, 81), (6, 6)])
+def test_from_dense_realises_the_matrix(shape):
+    W = np.random.default_rng(3).normal(size=shape) / np.sqrt(shape[0])
+    np.testing.assert_allclose(np.asarray(MS.build(MS.from_dense(W), shape)), W, atol=5e-5)
+
+
 @pytest.mark.parametrize("shape", [(81, 162), (162, 81), (120, 240), (5, 5)])
 def test_build_singular_values_and_shape(shape):
     p = MS.init_mesh(jax.random.PRNGKey(2), *shape, gain=0.5)

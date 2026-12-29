@@ -112,6 +112,87 @@ def init_mesh(key, m_out, n_in, gain=1.0):
     return {"tu": tu, "tv": tv, "s": sv * sign}
 
 
+def decompose(Q):
+    """Exact phases of a rotation: theta with orthogonal(theta, n) == Q, for Q (n, n)
+    or a stack (B, n, n) in SO(n) (det +1; ValueError otherwise). NumPy, float64,
+    vectorised over the stack (the nulling order is the same for every block).
+
+    Real Clements: alternately null the anti-diagonals of Q from the right (mixing
+    columns c, c+1) and from the left (mixing rows r-1, r), choosing each rotation so
+    the element that receives the norm is positive. For det +1 this leaves exactly
+    the identity, so Q = G_1^T .. G_k^T R_m^T .. R_1^T, and each rotation is placed
+    in the earliest brick-layer slot its two rails allow."""
+    U = np.array(Q, dtype=np.float64)
+    single = U.ndim == 2
+    if single:
+        U = U[None]
+    B, n, _ = U.shape
+    if np.any(np.linalg.det(U) < 0):
+        raise ValueError("decompose needs det(Q) = +1: flip one column (and the "
+                         "matching modulator sign) first")
+    right, left = [], []
+
+    def colop(r, c):                 # null U[r, c] with columns c, c+1
+        phi = np.arctan2(-U[:, r, c], U[:, r, c + 1])
+        co, si = np.cos(phi)[:, None], np.sin(phi)[:, None]
+        a, b = U[:, :, c].copy(), U[:, :, c + 1].copy()
+        U[:, :, c], U[:, :, c + 1] = co * a + si * b, -si * a + co * b
+        right.append((c, phi))
+
+    def rowop(r, c):                 # null U[r, c] with rows r-1, r
+        psi = np.arctan2(-U[:, r, c], U[:, r - 1, c])
+        co, si = np.cos(psi)[:, None], np.sin(psi)[:, None]
+        a, b = U[:, r - 1, :].copy(), U[:, r, :].copy()
+        U[:, r - 1, :], U[:, r, :] = co * a - si * b, si * a + co * b
+        left.append((r - 1, psi))
+
+    for i in range(1, n):
+        if i % 2 == 1:
+            for j in range(i):
+                colop(n - 1 - j, i - 1 - j)
+        else:
+            for j in range(1, i + 1):
+                rowop(n + j - 1 - i, j - 1)
+    assert np.allclose(np.einsum("bii->bi", U), 1.0, atol=1e-6), "residual is not I"
+
+    # circuit order, first-acting first: R_1^T .. R_m^T, then G_k^T .. G_1^T
+    circuit = [(c, -phi) for c, phi in right] + [(a, -psi) for a, psi in reversed(left)]
+    n_pad, L, mask = layout(n)
+    theta = np.zeros((B, L, n_pad // 2))
+    nxt = np.zeros(n + 1, int)
+    for a, ang in circuit:
+        l = max(nxt[a], nxt[a + 1])
+        l += (l % 2) != (a % 2)
+        j = (a - l % 2) // 2
+        assert l < L and mask[l, j] and not np.any(theta[:, l, j]), (n, a, l)
+        theta[:, l, j] = ang
+        nxt[a] = nxt[a + 1] = l + 1
+    return theta[0] if single else theta
+
+
+def from_dense(W):
+    """Commanded mesh parameters that realise the dense matrix W (m_out, n_in) exactly:
+    SVD W = U diag(s) V^T, then a column of U (and of V) is flipped if its determinant
+    is -1 (a column beyond k when there is one, else column 0 with s[0] negated), and
+    decompose() gives the phases."""
+    W = np.asarray(W, np.float64)
+    m, n = W.shape
+    k = min(m, n)
+    U, s, Vt = np.linalg.svd(W)
+    V = Vt.T
+    s = s.copy()
+    for Q, size in ((U, m), (V, n)):
+        if np.linalg.det(Q) < 0:
+            if size > k:
+                Q[:, -1] *= -1
+            else:
+                Q[:, 0] *= -1
+                s[0] *= -1
+    return {"tu": jnp.asarray(decompose(U), jnp.float32),
+            "tv": jnp.asarray(decompose(V), jnp.float32),
+            "s": jnp.asarray(s, jnp.float32)}
+
+
 def build(params, shape):
     """W (m_out, n_in) from (realised) mesh parameters: U[:, :k] diag(s) V[:, :k]^T."""
     m, n = shape
