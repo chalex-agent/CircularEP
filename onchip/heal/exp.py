@@ -184,9 +184,12 @@ def rescue(job):
     """
     name, seed, q, method, hyper, split = job
     task, device, model = build(name, seed, q)
-    load(model, trained(name, seed, "twin"))
     family = "narma" if task is None else "ff"
     budget, photons = TUNE[family], 0.
+    if hyper.get("scratch"):  # from the random initial phases, the twin's
+        budget = task.schedule  # full schedule, as Giovanni's noisy runs
+    else:
+        load(model, trained(name, seed, "twin"))
     which = ("theta", "offsets") if task is None else Model.NAMES
     if method != "digital twin":
         sampled = method == "in-situ EP"
@@ -195,7 +198,8 @@ def rescue(job):
         if task is None:
             device.burn, device.ticks = 20, hyper.get("ticks", TICKS[family])
         model, _, photons = fit(
-            task, device, model, budget["steps"], hyper["rate"],
+            task, device, model, budget["steps"],
+            budget["rate"] if hyper.get("scratch") else hyper["rate"],
             BETA[family] if sampled else 1e-3, which, sampled=sampled,
             smooth=hyper.get("smooth", 1.), schedule="cosine",
             seed=seed + 700, ticks=hyper.get("ticks", TICKS[family]),
@@ -346,6 +350,9 @@ def main(stage):
                           ("in-situ EP", plain), ("in-situ EP", smooth)]
                 hypers += [("in-situ EP", dict(smooth, ticks=n))
                            for n in (20, 200)]
+                if t == "moons":  # from scratch, the twin's full schedule
+                    hypers += [("in-situ EP", dict(h, scratch=True))
+                               for h in (plain, smooth)]
                 jobs += [(t, s, q, m, h, "test") for s in SEEDS
                          for m, h in hypers]
         run_stage(stage, jobs, _timed_rescue, "1A")

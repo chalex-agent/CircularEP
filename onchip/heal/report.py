@@ -37,6 +37,8 @@ def label(r):
             name = "in-situ EP, plain"
         if "ticks" in r["hyper"]:
             name += f", {r['hyper']['ticks']} ticks"
+        if r["hyper"].get("scratch"):
+            name += ", from scratch"
         return name
     return r["method"]
 
