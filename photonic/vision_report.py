@@ -1,5 +1,5 @@
 """Track 2b fault matrix: recovery and the runbook verdicts from the run records in the
-modal.Dict "photonic-healing-results" (keys cifar/heal-<fault>-<method>-s<seed>).
+modal.Dict "photonic-healing-results" (keys cifar/mx-<fault>-<method>-s<seed>).
 
 Per fault and method, over seeds: test accuracy at the end of the recovery window,
 recovery = (healed - faulted) / (healthy - faulted) on test, the share of settled test
@@ -30,7 +30,7 @@ import numpy as np
 FAIR = ("settle2x", "twin", "static", "fairpatch", "insitu", "b2", "burst")
 
 
-def load(prefix="cifar/heal-"):
+def load(prefix="cifar/mx-"):
     import modal
     d = modal.Dict.from_name("photonic-healing-results")
     return {k: v for k, v in d.items() if k.startswith(prefix) and v.get("status") == "done"}

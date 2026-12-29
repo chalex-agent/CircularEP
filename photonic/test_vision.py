@@ -28,6 +28,28 @@ def test_program_is_exact(params, N):
         assert float(jnp.max(jnp.abs(cmd[n]["s"]))) <= 1.0 + 1e-6
 
 
+def test_programming_does_not_depend_on_the_svd_choice():
+    """Two SVDs of the same blocks that differ in singular-vector signs and in the
+    null-space basis of a rank-deficient block (as LAPACK builds do) give the same
+    commanded phases."""
+    rng = np.random.default_rng(0)
+    N = 6
+    B = rng.normal(size=(3, N, N))
+    B[2, :, 2:] = 0.0                                   # rank 2: zero padding
+    U, s, Vt = np.linalg.svd(B)
+    V = np.swapaxes(Vt, -1, -2)
+    flip = rng.choice([-1.0, 1.0], size=(3, N))
+    U2, V2 = U * flip[:, None, :], V * flip[:, None, :]
+    Q, _ = np.linalg.qr(rng.normal(size=(N - 2, N - 2)))
+    U2[2, :, 2:] = U2[2, :, 2:] @ Q                     # another null-space basis
+    V2[2, :, 2:] = V2[2, :, 2:] @ Q.T
+    a, b = H.canonical(U, s.copy(), V), H.canonical(U2, s.copy(), V2)
+    for x, y in zip(a, b):
+        np.testing.assert_allclose(x, y, atol=1e-10)
+    Ua, sa, Va = a
+    np.testing.assert_allclose(np.einsum("bik,bk,bjk->bij", Ua, sa, Va), B, atol=1e-10)
+
+
 def test_tiling_maps_blocks_to_channels():
     """Block [t, a, b] of a kernel maps input channels b*N.. to output channels a*N..
     of tap t."""

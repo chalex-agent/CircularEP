@@ -132,18 +132,61 @@ def attach(params, W, key, det):
 
 
 # ================================ mesh state ================================
+def _complete(Q, r):
+    """Q (nb, N, N) with orthonormal columns :r -> columns r: replaced by modified
+    Gram-Schmidt of the identity columns e_0, e_1, ... in order (a fixed completion)."""
+    nb, N, _ = Q.shape
+    out = Q.copy()
+    for b in range(nb):
+        cols = [out[b, :, k] for k in range(r)]
+        for j in range(N):
+            if len(cols) == N:
+                break
+            v = np.zeros(N)
+            v[j] = 1.0
+            for c in cols:
+                v -= (c @ v) * c
+            nv = np.linalg.norm(v)
+            if nv > 1e-6:
+                cols.append(v / nv)
+        out[b] = np.stack(cols, axis=1)
+    return out
+
+
+def canonical(U, s, V):
+    """A host-independent choice among the SVDs of the same blocks: each singular pair
+    (U[:, k], V[:, k]) signed so the largest |entry| of U[:, k] is positive, and the
+    null space of a rank-deficient block (zero padding) replaced by a fixed completion.
+    LAPACK builds differ in these choices; every choice realises the same healthy
+    weights, but faults on the phases act differently on each."""
+    U, V = U.copy(), V.copy()
+    idx = np.argmax(np.abs(U), axis=1)                         # (nb, N): row per column
+    sg_ = np.sign(np.take_along_axis(U, idx[:, None, :], axis=1))[:, 0, :]
+    sg_[sg_ == 0] = 1.0
+    U *= sg_[:, None, :]
+    V *= sg_[:, None, :]
+    tol = 1e-9 * max(float(np.abs(s).max()), 1e-30)
+    ranks = (s > tol).sum(axis=1)
+    for r in np.unique(ranks):
+        if r < U.shape[-1]:
+            m = ranks == r
+            U[m], V[m] = _complete(U[m], int(r)), _complete(V[m], int(r))
+            s[m, int(r):] = 0.0
+    return U, s, V
+
+
 def program(params, N):
     """Commanded mesh settings that realise params' meshed tensors exactly (float64 SVD
-    of every block, mesh.decompose): name -> {"tu", "tv", "s"} with a leading block
-    axis, |s| <= 1, and meta name -> (shape, block-grid shape, gain g = the largest
-    singular value of the tensor's blocks). A rotation with det -1 has its last column
-    flipped and the matching modulator takes the sign."""
+    of every block in canonical form, mesh.decompose): name -> {"tu", "tv", "s"} with a
+    leading block axis, |s| <= 1, and meta name -> (shape, block-grid shape, gain g =
+    the largest singular value of the tensor's blocks). A rotation with det -1 has its
+    last column flipped and the matching modulator takes the sign."""
     cmd, meta = {}, {}
     for n, w in VM.tensors(params).items():
         B = np.asarray(VM.to_blocks(w, N), np.float64)
         grid = B.shape[:3]
         U, s, Vt = np.linalg.svd(B.reshape((-1, N, N)))
-        V = np.swapaxes(Vt, -1, -2).copy()
+        U, s, V = canonical(U, s, np.swapaxes(Vt, -1, -2))
         du, dv = np.sign(np.linalg.det(U)), np.sign(np.linalg.det(V))
         U[:, :, -1] *= du[:, None]
         V[:, :, -1] *= dv[:, None]
@@ -619,6 +662,8 @@ def main(argv=None):
     rec["healthy"] = measure(params, W_t, evals=ev_clean)
     W_f = realise(cmd0, flt0, meta, N)
     rec["checksum"] = {n: float(jnp.sum(jnp.abs(w))) for n, w in W_f.items()}
+    rec["prog_checksum"] = float(sum(jnp.sum(jnp.abs(q["tu"])) + jnp.sum(jnp.abs(q["tv"]))
+                                     for q in cmd0.values()))
     rec["faulted"] = measure(params, W_f)
     print(f"[heal {args.fault}/{args.method}] healthy={rec['healthy']} faulted={rec['faulted']}",
           flush=True)
