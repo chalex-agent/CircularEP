@@ -25,7 +25,9 @@ DATA = REPO / "data" / "sudoku"
 image = (
     modal.Image.debian_slim(python_version="3.12")
     .pip_install("jax[cuda12]==0.4.38", "optax==0.2.5", "numpy>=2.3", "scipy>=1.16")
-    .env({"XLA_PYTHON_CLIENT_PREALLOCATE": "false"})
+    .env({"XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+          "JAX_COMPILATION_CACHE_DIR": "/vol/jax-cache-sudoku",
+          "JAX_PERSISTENT_CACHE_MIN_COMPILE_TIME_SECS": "2"})
     .add_local_file(DATA / "train.npz", "/root/repo/data/sudoku/train.npz")
     .add_local_file(DATA / "test.npz", "/root/repo/data/sudoku/test.npz")
     .add_local_dir(REPO / "core", "/root/repo/core")

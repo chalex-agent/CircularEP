@@ -70,6 +70,7 @@ METHODS = ("none", "settle2x", "twin", "patch", "static_patch", "oracle", "insit
            "burst")
 DEAD_MESH = "Wc1"
 F32 = 4
+_HEALTHY = {}
 
 
 # ------------------------------- hardware forward -------------------------------
@@ -248,25 +249,36 @@ def oracle_grad(th, psi, hw, x_inj, z, y_lab, det, n_iter=40):
 # ------------------------------- evaluation -------------------------------
 @functools.partial(jax.jit, static_argnames=("stages", "Tf", "Tw", "m", "det"))
 def _chain(th, psi, hw, puz, key, *, stages, Tf, Tw, m, det):
+    """The free chain on the chip: stage 0 cold (Tf iterations), then stages - 1 warm
+    ones (Tw), the answer state carried. Returns (per-stage argmax (stages, B, P), the
+    last state's one-sweep residual (B,), stage 0's free-phase residual trace)."""
     B, C = puz.shape[0], th["Ws"].shape[1]
     y = jnp.zeros((B, M.P, C))
     z = M.init_state(th, y)
-    preds_, trace = [], None
-    for st in range(stages):
-        k = jax.random.fold_in(key, st) if det[1] else None
+    noisy = det[1]
+
+    def one(y, z, st, T, cold):
+        k = jax.random.fold_in(key, st) if noisy else None
         x_inj = M.embed(th, puz, y)
-        z, tr = relax_free(th, hw, x_inj, z, k, T=Tf if st == 0 else Tw, m=m, det=det,
-                           cold=(st == 0))
-        if st == 0:
-            trace = tr
-        preds_.append(jnp.argmax(M.readout(psi, z[-1]), -1))
-        y = z[-1]
-    kr = jax.random.fold_in(key, 10_000) if det[1] else None
+        z, tr = relax_free(th, hw, x_inj, z, k, T=T, m=m, det=det, cold=cold)
+        return z, x_inj, tr
+
+    z, x_inj, trace = one(y, z, 0, Tf, True)
+    p0 = jnp.argmax(M.readout(psi, z[-1]), -1)
+
+    def body(carry, st):
+        z, _ = carry
+        z, x_inj, _ = one(z[-1], z, st, Tw, False)
+        return (z, x_inj), jnp.argmax(M.readout(psi, z[-1]), -1)
+
+    (z, x_inj), ps = jax.lax.scan(body, (z, x_inj), jnp.arange(1, stages))
+    preds_ = jnp.concatenate([p0[None], ps])
+    kr = jax.random.fold_in(key, 10_000) if noisy else None
     z1 = sweep(th, hw, z, x_inj, kr, det)
     d, _ = flatten_state(tuple(a - b for a, b in zip(z1, z)))
     vv, _ = flatten_state(z)
     res = jnp.linalg.norm(d, axis=1) / (jnp.linalg.norm(vv, axis=1) + 1e-20)
-    return jnp.stack(preds_), res, trace
+    return preds_, res, trace
 
 
 def evaluate(th, psi, hw, puzzles, solutions, c, det, key, mult=1, chunk=1000):
@@ -312,6 +324,7 @@ def make_faults(key, theta, fault):
     return out
 
 
+@jax.jit
 def chip_W(theta, faults):
     return {k: MS.build_faulty(theta[k], faults[k], PS.SHAPES[k]) for k in MIX}
 
@@ -434,9 +447,12 @@ def main(argv=None):
     out = dict(fault=a.fault, seed=a.seed, args=vars(a), ckpt=a.ckpt, rms=rms,
                err_healthy=err_healthy.tolist(), err_fault=err_fault.tolist(),
                rel_spike=(err_fault / err_healthy).tolist(), ckpt_val=meta.get("val"))
-    out["healthy"] = {s: evaluate(th_dig, psi, hw_h | dict(sat=None, rms=None, ppr=None),
-                                  *((PVA, SVA) if s == "val" else (PTE, STE)), c, det_off,
-                                  k_eval) for s in splits}
+    ck = (a.ckpt, a.n_eval, tuple(splits))    # the healthy chip is noise-free: same every run
+    if ck not in _HEALTHY:
+        _HEALTHY[ck] = {s: evaluate(th_dig, psi, hw_h | dict(sat=None, rms=None, ppr=None),
+                                    *((PVA, SVA) if s == "val" else (PTE, STE)), c, det_off,
+                                    k_eval) for s in splits}
+    out["healthy"] = _HEALTHY[ck]
 
     def drift(f, step):
         """The drift path: the same random walk for every method of this seed."""
@@ -570,6 +586,10 @@ def _run_method(name, lr, alpha, a, cfg, c, ct, th_h, th_dig, psi, faults0, f_en
                 patch = optax.apply_updates(patch, u)
             elif name in ("insitu", "b2", "burst"):
                 gp = _phase_grads(theta, faults, G["W"])
+                if step % 50 == 0:
+                    log.append(dict(step=step, gnorm_phase=float(optax.global_norm(gp)),
+                                    gmax_phase=float(max(jnp.max(jnp.abs(x)) for x in
+                                                         jax.tree_util.tree_leaves(gp)))))
                 if name in ("b2", "burst"):
                     smooth = jax.tree_util.tree_map(lambda m_, g_: (1 - alpha) * m_ + alpha * g_,
                                                     smooth, gp)

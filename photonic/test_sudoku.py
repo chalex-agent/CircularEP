@@ -94,6 +94,19 @@ def test_phase_gradient_is_the_pulled_back_contrast(setup):
         np.testing.assert_allclose(direct[leaf], pulled[leaf], rtol=1e-3, atol=1e-5)
 
 
+def test_chip_chain_matches_the_recipe_chain(setup):
+    """Noise off, healthy chip: the healing evaluator's free chain gives the same
+    per-stage predictions as recursive.pipeline.chain."""
+    from recursive import pipeline as PL
+    cfg, p, th, puz, lab, y, hw = setup
+    ref = PL.chain({"theta": th, "psi": p["psi"]}, puz, 3, cfg)
+    got, res, _ = H._chain(th, p["psi"], hw, puz, jax.random.PRNGKey(0), stages=3,
+                           Tf=cfg["T_free"], Tw=cfg["T_free_warm"], m=cfg["m"],
+                           det=(False, False))
+    np.testing.assert_array_equal(np.asarray(got), np.asarray(ref["probs"]).argmax(-1))
+    np.testing.assert_allclose(res, ref["res"][-1], rtol=1e-3, atol=1e-7)
+
+
 def test_burst_fires_in_one_layer_and_anneals():
     err_h = np.array([1.0, 2.0, 3.0, 4.0])
     err_f = np.array([1.5, 9.0, 3.3, 4.0])          # Wt2 spikes most relative to healthy
