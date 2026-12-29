@@ -171,16 +171,17 @@ def make_evaluator(cc, mask, X, Y, chunk=1000):
         x_inj = M.embed(th, x)
         z = E.free_phase(M, th, x_inj, dict(solver="anderson", reduced=True, m=9, T=T))
         _, r = E.free_phase_mask(M, th, z, x_inj, 1.0)
-        return jnp.sum(jnp.argmax(M.readout_z(psi, z), -1) == y), jnp.sum(r < GATE_TOL)
+        ok, conv = jnp.argmax(M.readout_z(psi, z), -1) == y, r < GATE_TOL
+        return jnp.sum(ok), jnp.sum(conv), jnp.sum(ok & conv)
 
     one = jax.jit(one, static_argnums=6)
 
     def ev(W, P, psi, T=40):
-        n_ok = n_conv = 0
+        n_ok = n_conv = n_both = 0
         for i, j in enumerate(range(0, X.shape[0], chunk)):
-            a, c = one(W, P, psi, X[j:j + chunk], Y[j:j + chunk], jax.random.fold_in(base, i), T)
-            n_ok, n_conv = n_ok + int(a), n_conv + int(c)
-        return n_ok / X.shape[0], n_conv / X.shape[0]
+            a, c, b = one(W, P, psi, X[j:j + chunk], Y[j:j + chunk], jax.random.fold_in(base, i), T)
+            n_ok, n_conv, n_both = n_ok + int(a), n_conv + int(c), n_both + int(b)
+        return n_ok / X.shape[0], n_conv / X.shape[0], n_both / X.shape[0]
 
     return ev
 
@@ -260,9 +261,9 @@ def main(argv=None):
 
     def measure(W, P, psi, T=40):
         out = {}
-        out["val_acc"], out["val_conv"] = ev_val(W, P, psi, T)
+        out["val_acc"], out["val_conv"], out["val_ok_conv"] = ev_val(W, P, psi, T)
         if ev_te is not None:
-            out["test_acc"], out["test_conv"] = ev_te(W, P, psi, T)
+            out["test_acc"], out["test_conv"], out["test_ok_conv"] = ev_te(W, P, psi, T)
         return out
 
     rec = dict(args=vars(args), chip=dataclasses.asdict(cc), damage=dataclasses.asdict(dc),
@@ -272,6 +273,7 @@ def main(argv=None):
     rec["damaged"] = measure(W_d, None, params["psi"]) if dmg is not None else rec["healthy"]
     if args.method == "none":
         rec["settle2x"] = measure(W_d, None, params["psi"], T=80)
+        rec["settle5x"] = measure(W_d, None, params["psi"], T=200)
         rec["sigma"] = CT._sigmas(W_d)
         rec["sram_bytes"], rec["pulses"] = 0, 0
         rec["wall_s"] = time.time() - t_start
@@ -395,6 +397,7 @@ def main(argv=None):
     rec["counters"] = stats.totals(spe)
     rec["pulses"] = rec["counters"]["pulses"]
     rec["sigma_end"] = CT._sigmas(add_patch(W_of(params, stats.t), P_of(params)))
+    rec["final_settle5x"] = measure(W_of(params, stats.t), P_of(params), params["psi"], T=200)
     if burst_on is not None:
         rec["burst_on_steps"] = burst_on.tolist()
     rec["wall_s"] = time.time() - t_start
