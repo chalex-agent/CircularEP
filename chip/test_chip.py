@@ -332,3 +332,32 @@ def test_mode_b_step(setup, mode):
     z = CT.eval_state(M, c["eval_free"], cc, p["theta"], mask, x, jax.random.PRNGKey(0),
                       dev=p["dev"])
     assert all(bool(jnp.all(jnp.isfinite(t))) for t in z)
+
+
+def test_burst_locks_calm_tensors_and_bursts_neighbours(setup):
+    """Error-triggered burst (chip.heal): with every threshold out of reach no tensor
+    is written; with only conv1's threshold crossed, conv1 and its neighbour conv2
+    are written and the encoder stays locked."""
+    from chip import heal as H
+    params, c, opt, x, y = setup
+    cc = dataclasses.replace(ON, branches=0.0)
+    theta = params["theta"]
+    names = H.xbar_names(theta)
+    mask = init_mask(theta, cc)
+    W0 = phys_map(theta, mask, cc)
+    nan = jax.tree_util.tree_map(lambda t: jnp.full_like(t, jnp.nan) if t.ndim == 4 else t, theta)
+    bc = DV.ModeBConfig("B1", rate=0.05)
+    burst = H.Burst(adj=H.adjacency(names))
+    assert burst.adj[names.index("conv1")] == tuple(int(n == "conv2") for n in names)
+    for hot, written in (((), set()), (("conv1",), {"conv1", "conv2"})):
+        dev = DV.set_refs(DV.init_dev(theta, cc), W0)
+        thr = jnp.asarray([0.0 if n in hot else 1e9 for n in names])
+        dev = {**dev, "burst": {"thr": thr, "ema": jnp.zeros(len(names))}}
+        p = {"theta": nan, "psi": params["psi"], "dev": dev}
+        step = CT.make_train_step_b(M, {**c, "cap": 0.0}, opt, cc, mask, bc, burst=burst)
+        p, _, logs = step(p, opt.init(p), x, y, jax.random.PRNGKey(5))
+        moved = {n for n in names if _maxdiff(p["dev"]["k"]["p"][n] if n.startswith("conv")
+                                              else p["dev"]["k"]["p"]["stem"][int(n[-1])]["w"],
+                                              dev["k"]["p"][n] if n.startswith("conv")
+                                              else dev["k"]["p"]["stem"][int(n[-1])]["w"]) > 0}
+        assert moved == written, (hot, moved)

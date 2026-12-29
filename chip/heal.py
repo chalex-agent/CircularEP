@@ -68,22 +68,28 @@ _tmap = _tl.tree_map
 sg = jax.lax.stop_gradient
 
 METHODS = ("none", "A", "B1", "B2", "patch")
-# Crossbar tensors in xbar_names order (stem0, stem1, stem2, conv1, conv2) and their
-# direct neighbours: x -> stem0 -> h1 -> stem1 -> h2 -> stem2 -> h3 -> conv2 (s_hat,
-# reads u and h3) <-> conv1 (u_hat, reads s).
-ADJ = ((0, 1, 0, 0, 0), (1, 0, 1, 0, 0), (0, 1, 0, 0, 1), (0, 0, 0, 0, 1), (0, 0, 1, 1, 0))
+# Direct neighbours of each crossbar tensor: x -> stem0 -> h1 -> stem1 -> h2 -> stem2 ->
+# h3 -> conv2 (s_hat, reads u and h3) <-> conv1 (u_hat, reads s).
+NEIGHBOURS = {"stem0": ("stem1",), "stem1": ("stem0", "stem2"), "stem2": ("stem1", "conv2"),
+              "conv1": ("conv2",), "conv2": ("conv1", "stem2")}
 GATE_TOL = 1e-3
+
+
+def adjacency(names):
+    """0/1 neighbour matrix of the crossbar tensors in `names` order (xbar_names)."""
+    return tuple(tuple(int(b in NEIGHBOURS[a]) for b in names) for a in names)
 
 
 @dataclass(frozen=True)
 class Burst:
     """Error-triggered burst: pulse strength x gain on a tensor whose running local
     error (EMA with rate alpha of its mean |EP gradient|) exceeds its healthy threshold,
-    and on its neighbours; x lock on the others (0: calm tensors stay locked)."""
+    and on its neighbours (adj, see adjacency); x lock on the others (0: calm tensors
+    stay locked)."""
+    adj: tuple
     gain: float = 5.0
     lock: float = 0.0
     alpha: float = 0.02
-    adj: tuple = ADJ
 
 
 def merge_xbar(theta, W):
@@ -305,7 +311,7 @@ def main(argv=None):
         burst = None
         sram = DV.sram_bytes(params, args.method)
         if args.burst:
-            burst = Burst(gain=args.burst_gain)
+            burst = Burst(adj=adjacency(xbar_names(theta0)), gain=args.burst_gain)
             err = np.array(err)
             mu, sd = err.mean(0), err.std(0)
             ema_sd = sd * math.sqrt(burst.alpha / (2 - burst.alpha))
