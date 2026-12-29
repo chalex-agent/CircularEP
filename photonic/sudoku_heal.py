@@ -393,7 +393,7 @@ def main(argv=None):
     ap.add_argument("--ppr", type=float, default=30.0)
     ap.add_argument("--sat_mult", type=float, default=2.0)
     ap.add_argument("--tune", action="store_true", help="validation only, no test")
-    ap.add_argument("--n_eval", type=int, default=1000)
+    ap.add_argument("--n_eval", type=int, default=500)
     a = ap.parse_args(argv)
     PS.assert_precision()
     t0 = time.time()
