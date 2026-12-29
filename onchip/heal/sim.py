@@ -21,10 +21,27 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from onchip_ep.chips import pairs, palindrome
+import onchip_ep.memory
+import onchip_ep.regression
+from onchip_ep.chips import BS, pairs, palindrome
 from onchip_ep.memory import couplings as memory_couplings
 from onchip_ep.memory import unitary as memory_unitary
 from onchip_ep.regression import coupling_gradient, palindrome_gradient
+
+
+class _Splitter:
+    """optyx's `BS` as `onchip_ep.memory` and `onchip_ep.regression` use it,
+    `BS.kraus.to_path().array`, evaluated once: discopy rebuilds it in 40 ms
+    at every call, most of the cost of a mode matrix."""
+    def __init__(self):
+        self.array = np.asarray(BS.kraus.to_path().array)
+        self.kraus = self
+
+    def to_path(self):
+        return self
+
+
+onchip_ep.memory.BS = onchip_ep.regression.BS = _Splitter()
 
 
 @dataclass
