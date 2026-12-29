@@ -1,0 +1,66 @@
+[
+ [
+  [
+   "cal-none-fab-N16",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --calib --seed 0 --fault fab --severity 0.05 --method none --N 16"
+  ],
+  [
+   "cal-none-fab-N32",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --calib --seed 0 --fault fab --severity 0.05 --method none --N 32"
+  ],
+  [
+   "cal-none-xtalk05",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --calib --seed 0 --fault xtalk --severity 0.05 --method none"
+  ],
+  [
+   "cal-none-xtalk10",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --calib --seed 0 --fault xtalk --severity 0.10 --method none"
+  ],
+  [
+   "cal-none-xtalk20",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --calib --seed 0 --fault xtalk --severity 0.20 --method none"
+  ],
+  [
+   "cal-none-dead15",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --calib --seed 0 --fault dead --severity 0.15 --layer conv1 --method none"
+  ],
+  [
+   "cal-none-dead25",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --calib --seed 0 --fault dead --severity 0.25 --layer conv1 --method none"
+  ]
+ ],
+ [
+  [
+   "cal-none-shot-p1",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --calib --seed 0 --fault shot --photons 1 --sat 3 --method none"
+  ],
+  [
+   "cal-none-shot-p10",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --calib --seed 0 --fault shot --photons 10 --sat 3 --method none"
+  ],
+  [
+   "cal-none-shot-p100",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --calib --seed 0 --fault shot --photons 100 --sat 3 --method none"
+  ],
+  [
+   "cal-none-drift-r1e-3",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --calib --seed 0 --fault drift --drift_rate 0.001 --method none"
+  ],
+  [
+   "cal-none-drift-r3e-3",
+   "vision_heal",
+   "--ckpt /vol/runs/cifar/dense-s0-e60/cifar10_s0_best.pkl --calib --seed 0 --fault drift --drift_rate 0.003 --method none"
+  ]
+ ]
+]
