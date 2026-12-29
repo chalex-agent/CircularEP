@@ -229,6 +229,7 @@ def train(cfg, mode, data, outdir, log=print):
     ema = OPT.EMA(cfg["ema"]) if cfg["ema"] > 0 else None
     augment = functools.partial(SD.augment_batch, N=cfg["N"])
     hist, bank, t0 = [], -1.0, time.time()
+    s_trains = []
     log(f"[{mode}] params={count(params, mode)} steps={total} cfg={json.dumps(cfg)}")
     for ep in range(int(cfg["epochs"])):
         key, kp = jax.random.split(key)
@@ -248,13 +249,17 @@ def train(cfg, mode, data, outdir, log=print):
                     ema.update(params)
                 logs_ep.append(lg)
         lg = {k: float(np.mean([float(d[k]) for d in logs_ep])) for k in logs_ep[0]}
+        s_train = time.time() - te
+        s_trains.append(round(s_train, 1))
+        log(f"[{mode}] ep{ep+1} train {s_train:.1f}s loss {lg['loss']:.4f}")
         if not math.isfinite(lg["loss"]):
             log(f"[{mode}] ep{ep+1} non-finite loss, stop")
             break
         if (ep + 1) % int(cfg["report_every"]) == 0 or ep == 0 or ep + 1 == cfg["epochs"]:
             ev_p = cap_params(ema.corrected(), mode, cfg["cap"]) if ema else params
             ev = evaluate(ev_p, mode, PVA, SVA, cfg)
-            row = dict(ep=ep + 1, **ev, loss=round(lg["loss"], 4), s_ep=round(time.time() - te, 1),
+            row = dict(ep=ep + 1, **ev, loss=round(lg["loss"], 4), s_train=round(s_train, 1),
+                       s_ep=round(time.time() - te, 1),
                        t_wall=round(time.time() - t0, 1))
             hist.append(row)
             if ev["board"] > bank:
@@ -262,7 +267,7 @@ def train(cfg, mode, data, outdir, log=print):
                 save(os.path.join(outdir, "best.pkl"), ev_p, cfg, mode, ep=ep + 1, val=ev)
             log(f"[{mode}] {json.dumps(row)}")
     out = dict(mode=mode, cfg=cfg, hist=hist, best_val_board=bank, n_params=count(params, mode),
-               wall_s=time.time() - t0)
+               wall_s=time.time() - t0, s_train_per_epoch=s_trains)
     with open(os.path.join(outdir, "log.json"), "w") as f:
         json.dump(out, f, indent=1)
     return out

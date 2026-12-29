@@ -1,0 +1,2 @@
+[[["timing-dense-2", "sudoku", "--mode dense --seed 0 --set epochs=3 ep_size=1280 report_every=3"]],
+ [["timing-mesh-2", "sudoku", "--mode mesh --seed 0 --set epochs=3 ep_size=1280 report_every=3"]]]
