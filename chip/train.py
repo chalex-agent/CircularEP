@@ -125,7 +125,16 @@ def make_train_step(model, cfg, optimizer, cc, mask):
                 "dE": aux["dE"]}
         return params, opt_state, logs
 
-    return lambda params, opt_state, x, y, key: step(params, opt_state, mask, x, y, key)
+    def run_step(params, opt_state, x, y, key):
+        out = step(params, opt_state, mask, x, y, key)
+        if "loss" not in FIRST_STEP:                # GPU parity check of runbook step 2
+            FIRST_STEP["loss"] = float(out[2]["loss"])
+        return out
+
+    return run_step
+
+
+FIRST_STEP = {}                                     # loss of the first step of main()
 
 
 def eval_state(model, free_cfg, cc, theta, mask, x, key):
@@ -210,10 +219,12 @@ def main(argv=None):
         data = tuple(a[:16] for a in data)
     mask = init_mask(params["theta"], cc)
     make_step, make_eval = chip_run_fns(cc, mask)
+    FIRST_STEP.clear()
     res = VT.run(M, params, data, cfg, out, args.ckpt_dir, tag=tag,
                  make_step=make_step, make_eval=make_eval)
     print(f"[{tag}] best_acc={res['best_acc']:.4f} @ep{res['best_epoch']} "
           f"sec/ep={res['sec_per_epoch']:.1f}", flush=True)
+    res["first_step_loss"] = FIRST_STEP.get("loss")
     return res
 
 
