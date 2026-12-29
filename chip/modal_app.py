@@ -190,13 +190,60 @@ def step2(gpu, args, prefix, commit):
                   argv + ["--epochs", "3", "--resume"], rc_out)
 
 
+@app.function(gpu=GPU, timeout=5400, retries=1, volumes={"/vol": vol})
+def heal(jobs, commit):
+    """Runbook step 5: chip.heal.main for each [key, argv] of jobs, in order, in one
+    container. Each record goes to results[key] and /vol/runs/step5/<key>.json; a
+    retry skips the keys already done."""
+    import sys
+    import traceback
+    os.chdir("/root/repo")
+    sys.path.insert(0, "/root/repo")
+    os.environ["CHIP_COMMIT"] = commit
+    os.makedirs("/vol/runs/step5", exist_ok=True)
+    out = []
+    for key, argv in jobs:
+        prev = results.get(key)
+        if prev and prev.get("status") == "done":
+            out.append(prev)
+            continue
+        rec = dict(key=key, commit=commit, argv=argv, gpu=GPU,
+                   modal_call_id=modal.current_function_call_id(), started=time.time())
+        results[key] = {**rec, "status": "running"}
+        t0 = time.time()
+        try:
+            import jax
+            from chip import heal as H
+            res = H.main(argv + ["--data_dir", "/vol/data/cifar"])
+            res["commit"] = commit
+            rec.update(status="done", device=jax.devices()[0].device_kind,
+                       **json.loads(json.dumps(res, default=str)))
+        except Exception as exc:
+            rec.update(status="failed", error=repr(exc), tb=traceback.format_exc()[-3000:])
+        rec["wall_s"] = time.time() - t0
+        with open(f"/vol/runs/step5/{key}.json", "w") as fh:
+            json.dump(rec, fh, indent=1, default=str)
+        vol.commit()
+        results[key] = rec
+        out.append(rec)
+    return out
+
+
 @app.local_entrypoint()
 def main(key: str = "", args: str = "", commit: str = "", step2_gpus: str = "",
-         step3: bool = False, smoke: bool = False):
+         step3: bool = False, smoke: bool = False, jobs: str = ""):
     """--key/--args/--commit: one chip.train run. --step2_gpus L4,L40S: runbook step 2
     on each GPU type (key prefix step2-<gpu>-<commit[:7]>). --step3 --commit C: the
     three 60-epoch runs of runbook step 3, in parallel; with --smoke, 1 epoch on 16
-    images instead (keys step3smoke-*)."""
+    images instead (keys step3smoke-*). --jobs FILE --commit C: runbook step 5, one
+    `heal` container per entry of the JSON list FILE, each a list of [key, args]."""
+    if jobs:
+        with open(jobs) as fh:
+            containers = json.load(fh)
+        for js in containers:
+            call = heal.spawn([[k, a.split()] for k, a in js], commit)
+            print(f"spawned heal keys={[k for k, _ in js]} call_id={call.object_id}")
+        return
     if step3:
         base = ["--dataset", "cifar10", "--seed", "0", "--resume"]
         base += ["--smoke"] if smoke else ["--epochs", "60"]

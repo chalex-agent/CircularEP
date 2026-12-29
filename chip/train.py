@@ -196,12 +196,18 @@ def make_train_step(model, cfg, optimizer, cc, mask, dmg=None, rate=0.0, stats=N
     return run_step
 
 
-def make_train_step_b(model, cfg, optimizer, cc, mask, bc, dmg=None, rate=0.0, stats=None):
+def make_train_step_b(model, cfg, optimizer, cc, mask, bc, dmg=None, rate=0.0, stats=None,
+                      burst=None):
     """Mode B training step (chip.devices): params = {"theta", "psi", "dev"}. The
     crossbar is written only through device pulses (chip.devices.update), from the EP
     gradient read off the deployed devices; the digital tensors (biases, GroupNorm,
     readout psi) keep the Adam optimizer, clipped on their own gradient norm. theta's
-    crossbar tensors are never read (chip.train.main sets them to NaN)."""
+    crossbar tensors are never read (chip.train.main sets them to NaN).
+
+    burst (chip.heal.Burst): the error-triggered burst. dev["burst"] holds per crossbar
+    tensor its healthy threshold "thr" and a running mean "ema" of its local error, the
+    mean |EP gradient| of the tensor; a tensor whose ema exceeds thr, and its direct
+    neighbours, get pulse strength x burst.gain, every other tensor x burst.lock."""
     _check_cfg(cfg)
     stats = stats if stats is not None else RunStats()
     digital = lambda tree: _tmap(lambda u: jnp.zeros_like(u) if is_xbar(u) else u, tree)
@@ -216,13 +222,24 @@ def make_train_step_b(model, cfg, optimizer, cc, mask, bc, dmg=None, rate=0.0, s
             {"theta": digital(th_grad), "psi": psi_grad, "dev": no_dev}, opt_state, params)
         updates = {"theta": digital(updates["theta"]), "psi": updates["psi"], "dev": no_dev}
         params = optax.apply_updates(params, updates)
+        mult, extra = None, {}
+        if burst is not None:
+            err = jnp.stack([jnp.mean(jnp.abs(g)) for g in jax.tree_util.tree_leaves(th_grad)
+                             if is_xbar(g)])
+            b = dev["burst"]
+            ema = (1.0 - burst.alpha) * b["ema"] + burst.alpha * err
+            spike = (ema > b["thr"]).astype(jnp.float32)
+            on = jnp.minimum(spike + jnp.asarray(burst.adj, jnp.float32) @ spike, 1.0)
+            mult = burst.lock + (burst.gain - burst.lock) * on
+            dev = {**dev, "burst": {**b, "ema": ema}}
+            extra = {"burst_on": on}
         dev, issued, changed = DV.update(dev, th_grad, thp, mask, cc, bc,
-                                         jax.random.fold_in(key, 11), dmg, rate, t)
+                                         jax.random.fold_in(key, 11), dmg, rate, t, mult)
         params = {**params, "dev": dev}
         logs = {"e_free": aux["e_free"],
                 "loss": model.ce_loss(psi, aux["z_free"], y),
                 "acc": model.accuracy(psi, aux["z_free"], y),
-                "dE": aux["dE"], "pulses": issued, "pulses_eff": changed}
+                "dE": aux["dE"], "pulses": issued, "pulses_eff": changed, **extra}
         return params, opt_state, logs
 
     def run_step(params, opt_state, x, y, key):

@@ -162,9 +162,12 @@ def penalty_grad(W, ref, scale):
     return scale * jax.nn.relu(n - ref) / (n + 1e-30) * W
 
 
-def update(dev, G, W, mask, cc, bc, key, dmg=None, rate=0.0, t=0):
+def update(dev, G, W, mask, cc, bc, key, dmg=None, rate=0.0, t=0, mult=None):
     """One Mode B write: G the EP gradient tree (dL/dW, crossbar tensors used), W the
-    deployed weights (for the penalty). Returns (dev, pulses issued, level changes)."""
+    deployed weights (for the penalty). mult: one pulse-strength multiplier per crossbar
+    tensor, in xbar_names order (the error-triggered burst, chip.heal), applied to dk
+    after the gain. Extra keys of dev pass through. Returns (dev, pulses issued, level
+    changes)."""
     L = 2.0 ** cc.wq_bits - 1
     names = iter(xbar_names(G))
     leaves_G, tdef = _tl.tree_flatten(G)
@@ -179,10 +182,12 @@ def update(dev, G, W, mask, cc, bc, key, dmg=None, rate=0.0, t=0):
     keys = jax.random.split(key, len(leaves_G))
     out = {n: list(v) for n, v in dict(kp=kp, kn=kn, ap=ap, an=an, gain=gain).items()}
     issued = changed = jnp.zeros(())
+    j = -1
     for i, g in enumerate(leaves_G):
         if not is_xbar(g):
             continue
         name = next(names)
+        j += 1
         if name in PEN_LAYERS and bc.pen > 0:
             g = g + penalty_grad(Wl[i], ref[i], bc.pen)
         raw_p = -g * mp[i] * _drift(ep[i], rate, t) / (Ap[i] / L)
@@ -192,7 +197,7 @@ def update(dev, G, W, mask, cc, bc, key, dmg=None, rate=0.0, t=0):
         out["gain"][i] = gn_
         for b, raw, k, a, code, kk in (("p", raw_p, kp[i], ap[i], cp[i], keys[i]),
                                        ("n", raw_n, kn[i], an[i], cn[i], jax.random.fold_in(keys[i], 1))):
-            dk = gn_ * raw
+            dk = gn_ * raw if mult is None else gn_ * mult[j] * raw
             if bc.mode == "B1":
                 fire = jax.random.uniform(kk, dk.shape) < jnp.minimum(jnp.abs(dk), 1.0)
                 pulse = jnp.where(fire, jnp.sign(dk), 0.0)
@@ -207,9 +212,9 @@ def update(dev, G, W, mask, cc, bc, key, dmg=None, rate=0.0, t=0):
             issued = issued + jnp.sum(fire)
             changed = changed + jnp.sum(k_new != k)
     un = lambda v: _tl.tree_unflatten(tdef, v)
-    dev = dict(k={"p": un(out["kp"]), "n": un(out["kn"])}, A=dev["A"],
+    dev = dict(dev, k={"p": un(out["kp"]), "n": un(out["kn"])},
                a={"p": un(out["ap"]), "n": un(out["an"])}, gain=un(out["gain"]),
-               ref=dev["ref"], cal=jnp.ones(()))
+               cal=jnp.ones(()))
     return dev, issued, changed
 
 
