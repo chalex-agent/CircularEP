@@ -308,7 +308,8 @@ def _write_json(path, obj):
     os.replace(tmp, path)
 
 
-def run(model, params, data, cfg, outdir, ckptdir=None, tag="vision"):
+def run(model, params, data, cfg, outdir, ckptdir=None, tag="vision",
+        make_step=make_train_step, make_eval=T.make_eval_fn):
     """Train `model` from `params` on data = (Xtr, Ytr, Xte, Yte) with the configuration
     cfg (merged over DEFAULTS): Adam with decoupled weight decay and gradient clipping
     on the core.train schedule, the spectral projection after every step, and an
@@ -318,7 +319,8 @@ def run(model, params, data, cfg, outdir, ckptdir=None, tag="vision"):
     sweep evaluation and `acc_aa` is logged. Also logs the epoch-mean training loss /
     accuracy and the per-node nudge convergence dE. Rewrites <outdir>/<tag>.json at
     every report; <tag>_best.pkl and <tag>_ckpt.pkl go to ckptdir (default outdir).
-    Returns the history dict plus the final params and logs."""
+    Returns the history dict plus the final params and logs. make_step / make_eval
+    build the training step and the evaluation functions (chip.train passes its own)."""
     c = {**DEFAULTS, **cfg}
     assert c["eval_solver"] in ("both", "plain"), c["eval_solver"]
     plain_sel = c["eval_solver"] == "plain"
@@ -340,9 +342,9 @@ def run(model, params, data, cfg, outdir, ckptdir=None, tag="vision"):
     opt = optax.chain(optax.clip_by_global_norm(1.0),
                       optax.add_decayed_weights(c["wd"]), optax.adam(sched))
     opt_state = opt.init(params)
-    step_fn = make_train_step(model, c, opt)
-    eval_aa = T.make_eval_fn(model, c["eval_free_aa"])
-    eval_plain = T.make_eval_fn(model, c["eval_free"])
+    step_fn = make_step(model, c, opt)
+    eval_aa = make_eval(model, c["eval_free_aa"])
+    eval_plain = make_eval(model, c["eval_free"])
     acc_add = jax.jit(lambda a, b: _tmap(jnp.add, a, b))
     names = node_names(len(params["theta"]["stem"]))
 
