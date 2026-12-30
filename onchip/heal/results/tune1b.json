@@ -1,0 +1,8642 @@
+[
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 95.4488855289793,
+  "settled": 1.0,
+  "photons_per_update": 2605101.9621433695,
+  "sram_bytes": 2176,
+  "cpu_minutes": 0.14025610096666666
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 98.6125427194561,
+  "settled": 1.0,
+  "photons_per_update": 2981006.5508984965,
+  "sram_bytes": 2176,
+  "cpu_minutes": 0.14212453330000002
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 98.41273359666201,
+  "settled": 1.0,
+  "photons_per_update": 3137194.799883555,
+  "sram_bytes": 2176,
+  "cpu_minutes": 0.14242643075
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 92.76867278678077,
+  "settled": 1.0,
+  "photons_per_update": 2476409.8105384754,
+  "sram_bytes": 3424,
+  "cpu_minutes": 0.15663052311666664
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 96.3898306687408,
+  "settled": 1.0,
+  "photons_per_update": 2618072.2628635033,
+  "sram_bytes": 3424,
+  "cpu_minutes": 0.16025132288333335
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 97.59813930338633,
+  "settled": 1.0,
+  "photons_per_update": 2748242.89583052,
+  "sram_bytes": 3424,
+  "cpu_minutes": 0.16507312980000002
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 92.66650589273382,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 254720,
+  "cpu_minutes": 0.07468840126666668
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 97.81670723243562,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 254720,
+  "cpu_minutes": 0.07821771791666669
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 98.7714446106675,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 254720,
+  "cpu_minutes": 0.07756392795
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 98.93552495372944,
+  "settled": 1.0,
+  "photons_per_update": 2659921.8315040283,
+  "sram_bytes": 2176,
+  "cpu_minutes": 0.14082872900000004
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 99.11952149967495,
+  "settled": 1.0,
+  "photons_per_update": 2955719.071739113,
+  "sram_bytes": 2176,
+  "cpu_minutes": 0.13972370571666665
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 96.2137659938769,
+  "settled": 1.0,
+  "photons_per_update": 3124612.8010805673,
+  "sram_bytes": 2176,
+  "cpu_minutes": 0.14237574005
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 96.1229953118182,
+  "settled": 1.0,
+  "photons_per_update": 2578890.8216216434,
+  "sram_bytes": 3424,
+  "cpu_minutes": 0.15092324636666668
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 98.10707380852949,
+  "settled": 1.0,
+  "photons_per_update": 2717493.64400397,
+  "sram_bytes": 3424,
+  "cpu_minutes": 0.14887301603333328
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 98.36504101093149,
+  "settled": 1.0,
+  "photons_per_update": 2805629.974310489,
+  "sram_bytes": 3424,
+  "cpu_minutes": 0.14841115213333336
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 95.20335435163518,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 254720,
+  "cpu_minutes": 0.06855518205000001
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 98.3091755627562,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 254720,
+  "cpu_minutes": 0.06583576786666659
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 99.0597384736263,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 254720,
+  "cpu_minutes": 0.06961253708333336
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 98.6056681690333,
+  "settled": 1.0,
+  "photons_per_update": 2760693.7165588276,
+  "sram_bytes": 2176,
+  "cpu_minutes": 0.14005600665000012
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 98.77343291969342,
+  "settled": 1.0,
+  "photons_per_update": 3037844.787201789,
+  "sram_bytes": 2176,
+  "cpu_minutes": 0.13975116198333334
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 98.85822642382102,
+  "settled": 1.0,
+  "photons_per_update": 3210838.3872502027,
+  "sram_bytes": 2176,
+  "cpu_minutes": 0.14155347721666658
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 88.24688667609874,
+  "settled": 1.0,
+  "photons_per_update": 2514039.2563478136,
+  "sram_bytes": 3424,
+  "cpu_minutes": 0.15548303840000013
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 98.38594488456125,
+  "settled": 1.0,
+  "photons_per_update": 2623235.028877787,
+  "sram_bytes": 3424,
+  "cpu_minutes": 0.14774754831666664
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 98.02932348986981,
+  "settled": 1.0,
+  "photons_per_update": 2848540.9320391454,
+  "sram_bytes": 3424,
+  "cpu_minutes": 0.14793331323333328
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 91.83306043293484,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 254720,
+  "cpu_minutes": 0.06672772005000004
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 98.14524886927136,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 254720,
+  "cpu_minutes": 0.06486424994999992
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 99.45191315038147,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 254720,
+  "cpu_minutes": 0.06474100148333312
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 98.76787355372122,
+  "settled": 0.996,
+  "photons_per_update": 2203195.550158887,
+  "sram_bytes": 2176,
+  "cpu_minutes": 0.13027610763333328
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 98.52893630250044,
+  "settled": 0.9975,
+  "photons_per_update": 2247854.61295475,
+  "sram_bytes": 2176,
+  "cpu_minutes": 0.13101327413333336
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 97.12816307309396,
+  "settled": 0.997,
+  "photons_per_update": 2222707.313452701,
+  "sram_bytes": 2176,
+  "cpu_minutes": 0.12794427655000007
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 91.70112686705345,
+  "settled": 1.0,
+  "photons_per_update": 2087743.3490668086,
+  "sram_bytes": 3424,
+  "cpu_minutes": 0.14912946511666667
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 92.11555827827803,
+  "settled": 1.0,
+  "photons_per_update": 2087935.3867480063,
+  "sram_bytes": 3424,
+  "cpu_minutes": 0.14888012344999998
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 92.17862968233835,
+  "settled": 1.0,
+  "photons_per_update": 2087120.1283656664,
+  "sram_bytes": 3424,
+  "cpu_minutes": 0.14967802966666663
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 91.80435074789757,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 254720,
+  "cpu_minutes": 0.07581459819999997
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 92.04792102331791,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 254720,
+  "cpu_minutes": 0.07695569166666658
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 92.01130125147212,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 254720,
+  "cpu_minutes": 0.07736995765000027
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 29.87681972294952,
+  "settled": 1.0,
+  "photons_per_update": 2245479.1340064467,
+  "sram_bytes": 2176,
+  "cpu_minutes": 0.13812963251666635
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 61.491905852743734,
+  "settled": 0.996,
+  "photons_per_update": 2585339.6240426716,
+  "sram_bytes": 2176,
+  "cpu_minutes": 0.14319249019999963
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 28.184127226491395,
+  "settled": 1.0,
+  "photons_per_update": 2944178.335488534,
+  "sram_bytes": 2176,
+  "cpu_minutes": 0.14158110906666696
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 46.08325830703891,
+  "settled": 0.999,
+  "photons_per_update": 2227119.423227525,
+  "sram_bytes": 3424,
+  "cpu_minutes": 0.15880138330000004
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 54.46447515042495,
+  "settled": 1.0,
+  "photons_per_update": 2393335.397041026,
+  "sram_bytes": 3424,
+  "cpu_minutes": 0.15905411741666692
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 31.582640101266655,
+  "settled": 1.0,
+  "photons_per_update": 1987860.0110404494,
+  "sram_bytes": 3424,
+  "cpu_minutes": 0.15881111163333325
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 45.00684778449059,
+  "settled": 0.9945,
+  "photons_per_update": 0.0,
+  "sram_bytes": 254720,
+  "cpu_minutes": 0.06884107816666661
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 55.89022652917954,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 254720,
+  "cpu_minutes": 0.06898641116666653
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 60.96454472009945,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 254720,
+  "cpu_minutes": 0.0685954547999998
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 52.05966385379979,
+  "settled": 1.0,
+  "photons_per_update": 2186279.5271591973,
+  "sram_bytes": 2176,
+  "cpu_minutes": 0.13912439100000001
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 59.92653973226104,
+  "settled": 0.9905,
+  "photons_per_update": 2593588.8789811777,
+  "sram_bytes": 2176,
+  "cpu_minutes": 0.14193961291666662
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 60.98521094267687,
+  "settled": 0.996,
+  "photons_per_update": 2535810.238723892,
+  "sram_bytes": 2176,
+  "cpu_minutes": 0.13911726749999975
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 46.78707400459545,
+  "settled": 0.9945,
+  "photons_per_update": 2110254.939444862,
+  "sram_bytes": 3424,
+  "cpu_minutes": 0.15013229091666697
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 51.294713812440776,
+  "settled": 0.995,
+  "photons_per_update": 2190462.4195424695,
+  "sram_bytes": 3424,
+  "cpu_minutes": 0.1534739920166667
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 74.97269044145285,
+  "settled": 1.0,
+  "photons_per_update": 2431696.7477321564,
+  "sram_bytes": 3424,
+  "cpu_minutes": 0.15049731623333334
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 45.9174327760558,
+  "settled": 0.996,
+  "photons_per_update": 0.0,
+  "sram_bytes": 254720,
+  "cpu_minutes": 0.06984066585000002
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 51.428538485860045,
+  "settled": 0.998,
+  "photons_per_update": 0.0,
+  "sram_bytes": 254720,
+  "cpu_minutes": 0.06978939024999989
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 71.09089692809086,
+  "settled": 0.9905,
+  "photons_per_update": 0.0,
+  "sram_bytes": 254720,
+  "cpu_minutes": 0.06806102716666658
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 21.066725837557733,
+  "settled": 1.0,
+  "photons_per_update": 2137165.3562035714,
+  "sram_bytes": 2176,
+  "cpu_minutes": 0.1399725675999998
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 60.09592704233193,
+  "settled": 1.0,
+  "photons_per_update": 2480189.447310605,
+  "sram_bytes": 2176,
+  "cpu_minutes": 0.14331129143333357
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 53.25156687943432,
+  "settled": 1.0,
+  "photons_per_update": 2909258.035683412,
+  "sram_bytes": 2176,
+  "cpu_minutes": 0.13985663835000015
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 27.830789105541175,
+  "settled": 1.0,
+  "photons_per_update": 2211851.558391891,
+  "sram_bytes": 3424,
+  "cpu_minutes": 0.15263037828333334
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 59.917751687715935,
+  "settled": 0.994,
+  "photons_per_update": 2366693.7352445032,
+  "sram_bytes": 3424,
+  "cpu_minutes": 0.1478894976999996
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 64.92355386042809,
+  "settled": 0.9945,
+  "photons_per_update": 2182001.317749836,
+  "sram_bytes": 3424,
+  "cpu_minutes": 0.15067804706666646
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 43.30692362735646,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 254720,
+  "cpu_minutes": 0.06770153903333333
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 51.8977169482018,
+  "settled": 0.99,
+  "photons_per_update": 0.0,
+  "sram_bytes": 254720,
+  "cpu_minutes": 0.06609833258333377
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 65.39729074595525,
+  "settled": 0.9935,
+  "photons_per_update": 0.0,
+  "sram_bytes": 254720,
+  "cpu_minutes": 0.06821407126666656
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 81.35478705799302,
+  "settled": 1.0,
+  "photons_per_update": 2091370.4326557568,
+  "sram_bytes": 2176,
+  "cpu_minutes": 0.1412482479833334
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 82.97108699411051,
+  "settled": 0.9995,
+  "photons_per_update": 2120601.625087784,
+  "sram_bytes": 2176,
+  "cpu_minutes": 0.1302807588500002
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 79.24955169495247,
+  "settled": 0.9975,
+  "photons_per_update": 2112699.150668127,
+  "sram_bytes": 2176,
+  "cpu_minutes": 0.1275861995666664
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 74.33582730243162,
+  "settled": 1.0,
+  "photons_per_update": 1995121.0628734264,
+  "sram_bytes": 3424,
+  "cpu_minutes": 0.15460609578333334
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 74.29594483145415,
+  "settled": 1.0,
+  "photons_per_update": 1995536.1609000436,
+  "sram_bytes": 3424,
+  "cpu_minutes": 0.15024713051666652
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 54.384992906850506,
+  "settled": 1.0,
+  "photons_per_update": 1953662.370854671,
+  "sram_bytes": 3424,
+  "cpu_minutes": 0.15281293136666677
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 75.44663506962095,
+  "settled": 0.9985,
+  "photons_per_update": 0.0,
+  "sram_bytes": 254720,
+  "cpu_minutes": 0.0723805359333331
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 75.38095544252285,
+  "settled": 0.999,
+  "photons_per_update": 0.0,
+  "sram_bytes": 254720,
+  "cpu_minutes": 0.07283646718333377
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 75.42145497741332,
+  "settled": 0.9995,
+  "photons_per_update": 0.0,
+  "sram_bytes": 254720,
+  "cpu_minutes": 0.07150364801666645
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 98.33333333333333,
+  "settled": 1.0,
+  "photons_per_update": 842103.2124031603,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.026604491433333047
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 98.0,
+  "settled": 0.9966666666666667,
+  "photons_per_update": 858203.5772572183,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.027007410083334092
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 97.33333333333334,
+  "settled": 0.9966666666666667,
+  "photons_per_update": 936812.9725982329,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.026470788049999784
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 98.66666666666667,
+  "settled": 1.0,
+  "photons_per_update": 875315.1545182389,
+  "sram_bytes": 420,
+  "cpu_minutes": 0.02670279968333394
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 98.0,
+  "settled": 1.0,
+  "photons_per_update": 896484.775729216,
+  "sram_bytes": 420,
+  "cpu_minutes": 0.027100022666667202
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 99.0,
+  "settled": 1.0,
+  "photons_per_update": 908087.2322004357,
+  "sram_bytes": 420,
+  "cpu_minutes": 0.027139512749999994
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 98.0,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 6160,
+  "cpu_minutes": 0.014349805816667071
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 98.0,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 6160,
+  "cpu_minutes": 0.013906151283333657
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 98.33333333333333,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 6160,
+  "cpu_minutes": 0.013858353933332523
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 98.66666666666667,
+  "settled": 1.0,
+  "photons_per_update": 919509.1126690311,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.025801117700000493
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 98.33333333333333,
+  "settled": 1.0,
+  "photons_per_update": 956482.1274227494,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.025570617266666318
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 98.66666666666667,
+  "settled": 1.0,
+  "photons_per_update": 997745.0855963986,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.02744013328333305
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 98.0,
+  "settled": 1.0,
+  "photons_per_update": 901423.6319763107,
+  "sram_bytes": 420,
+  "cpu_minutes": 0.026631154399999937
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 98.0,
+  "settled": 1.0,
+  "photons_per_update": 906583.8908084925,
+  "sram_bytes": 420,
+  "cpu_minutes": 0.025960507866666187
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 98.66666666666667,
+  "settled": 1.0,
+  "photons_per_update": 909979.020277529,
+  "sram_bytes": 420,
+  "cpu_minutes": 0.02603503243333307
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 98.0,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 6160,
+  "cpu_minutes": 0.013630747566666438
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 98.0,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 6160,
+  "cpu_minutes": 0.014424951483332886
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 98.0,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 6160,
+  "cpu_minutes": 0.013900746750000319
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 97.66666666666667,
+  "settled": 1.0,
+  "photons_per_update": 767636.7432277107,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.02666919104999958
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 98.0,
+  "settled": 1.0,
+  "photons_per_update": 836582.4624265127,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.026370857933333505
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 97.66666666666667,
+  "settled": 1.0,
+  "photons_per_update": 957492.8191115155,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.025890066133333296
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 98.0,
+  "settled": 1.0,
+  "photons_per_update": 817247.5506873592,
+  "sram_bytes": 420,
+  "cpu_minutes": 0.02720689610000022
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 98.0,
+  "settled": 1.0,
+  "photons_per_update": 875127.7111032483,
+  "sram_bytes": 420,
+  "cpu_minutes": 0.027062908800000212
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 98.66666666666667,
+  "settled": 1.0,
+  "photons_per_update": 900497.6418581053,
+  "sram_bytes": 420,
+  "cpu_minutes": 0.026489500766666653
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 97.66666666666667,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 6160,
+  "cpu_minutes": 0.014011682216666562
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 98.0,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 6160,
+  "cpu_minutes": 0.013681880683333248
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 98.0,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 6160,
+  "cpu_minutes": 0.013480766816667256
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 98.0,
+  "settled": 1.0,
+  "photons_per_update": 330699.9886107597,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.02824759683333298
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 98.33333333333333,
+  "settled": 1.0,
+  "photons_per_update": 345002.2807015654,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.028389155116666606
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 98.33333333333333,
+  "settled": 1.0,
+  "photons_per_update": 366476.2735391405,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.027965324400000213
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 98.0,
+  "settled": 1.0,
+  "photons_per_update": 327247.07928491366,
+  "sram_bytes": 420,
+  "cpu_minutes": 0.030426477849999856
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 97.66666666666667,
+  "settled": 1.0,
+  "photons_per_update": 328410.77837447193,
+  "sram_bytes": 420,
+  "cpu_minutes": 0.02890980658333338
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 98.33333333333333,
+  "settled": 1.0,
+  "photons_per_update": 328800.3730805058,
+  "sram_bytes": 420,
+  "cpu_minutes": 0.0286345598666666
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 97.66666666666667,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 6160,
+  "cpu_minutes": 0.01623772793333368
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 97.66666666666667,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 6160,
+  "cpu_minutes": 0.01631774246666661
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 98.33333333333333,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 6160,
+  "cpu_minutes": 0.016600398449999904
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": -323.55352456129464,
+  "settled": 1.0,
+  "photons_per_update": 10569874.744428873,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.7929105054999999
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": -58.619136992034804,
+  "settled": 1.0,
+  "photons_per_update": 10581086.192162905,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.7950497235833335
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 33.37450431375486,
+  "settled": 1.0,
+  "photons_per_update": 10038967.551232846,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.8198855676833338
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": -111.01744163753469,
+  "settled": 1.0,
+  "photons_per_update": 10016124.669426672,
+  "sram_bytes": 1116,
+  "cpu_minutes": 0.8143402037666666
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 53.69542173609902,
+  "settled": 1.0,
+  "photons_per_update": 9313383.669089708,
+  "sram_bytes": 1116,
+  "cpu_minutes": 0.8080198177333339
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 76.6380605166327,
+  "settled": 1.0,
+  "photons_per_update": 8945201.559865572,
+  "sram_bytes": 1116,
+  "cpu_minutes": 0.7931699594666668
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": -155.04015382866578,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 15984,
+  "cpu_minutes": 0.28129596124999995
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 48.88376308624582,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 15984,
+  "cpu_minutes": 0.2841300567333339
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 68.53847835374553,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 15984,
+  "cpu_minutes": 0.28267185511666637
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 56.36594134418797,
+  "settled": 1.0,
+  "photons_per_update": 9139816.327879906,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.8162597722166661
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 65.36139482560928,
+  "settled": 1.0,
+  "photons_per_update": 9261247.267709516,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.8048427739666674
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 67.60135601523727,
+  "settled": 1.0,
+  "photons_per_update": 8318864.37562443,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.7946127258166674
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 70.38515202903552,
+  "settled": 1.0,
+  "photons_per_update": 8856904.112266986,
+  "sram_bytes": 1116,
+  "cpu_minutes": 0.7782763189166663
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 76.90507811058596,
+  "settled": 1.0,
+  "photons_per_update": 8671354.734184418,
+  "sram_bytes": 1116,
+  "cpu_minutes": 0.8156606976166662
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 75.23125244220911,
+  "settled": 1.0,
+  "photons_per_update": 8920330.883016784,
+  "sram_bytes": 1116,
+  "cpu_minutes": 0.8351989115333329
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 68.97599491471449,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 15984,
+  "cpu_minutes": 0.29616367408333416
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 75.59774570839042,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 15984,
+  "cpu_minutes": 0.28232084561666587
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 77.50110005580491,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 15984,
+  "cpu_minutes": 0.2855806406833324
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": -282.63186131307407,
+  "settled": 1.0,
+  "photons_per_update": 11318913.12434356,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.8074545979833336
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 39.75214133490659,
+  "settled": 1.0,
+  "photons_per_update": 10859837.180390071,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.8127860348499989
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 60.62353789745107,
+  "settled": 1.0,
+  "photons_per_update": 10654851.856833918,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.8280478352999997
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": -272.90189361747434,
+  "settled": 1.0,
+  "photons_per_update": 11404784.267562615,
+  "sram_bytes": 1116,
+  "cpu_minutes": 0.8155868948333345
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": -15.308965589098754,
+  "settled": 1.0,
+  "photons_per_update": 10766550.000372019,
+  "sram_bytes": 1116,
+  "cpu_minutes": 0.7831492861166661
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 16.398685819461345,
+  "settled": 1.0,
+  "photons_per_update": 9784274.572716005,
+  "sram_bytes": 1116,
+  "cpu_minutes": 0.7932605751499996
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": -271.9318386668052,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 15984,
+  "cpu_minutes": 0.2698756669166679
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": -14.84618863877365,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 15984,
+  "cpu_minutes": 0.27117761943333296
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 16.207172069587916,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 15984,
+  "cpu_minutes": 0.27169235210000126
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 60.1813908443521,
+  "settled": 1.0,
+  "photons_per_update": 7076991.798808411,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.8716536205333341
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 68.5450910012455,
+  "settled": 1.0,
+  "photons_per_update": 7124754.879372845,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.870530518999999
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 68.96509028920354,
+  "settled": 1.0,
+  "photons_per_update": 6524070.98079084,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.8708167189833337
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 30.04180231706417,
+  "settled": 1.0,
+  "photons_per_update": 6981540.418539705,
+  "sram_bytes": 1116,
+  "cpu_minutes": 0.8560847645666665
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 38.952927253836044,
+  "settled": 1.0,
+  "photons_per_update": 6979038.792263085,
+  "sram_bytes": 1116,
+  "cpu_minutes": 0.8586712003833327
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 38.31123727209017,
+  "settled": 1.0,
+  "photons_per_update": 6968491.5928788055,
+  "sram_bytes": 1116,
+  "cpu_minutes": 0.8722222005166675
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 20.385826234690462,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 15984,
+  "cpu_minutes": 0.3202002954666663
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 30.926274399929444,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 15984,
+  "cpu_minutes": 0.32725228898333397
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 38.06127588581073,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 15984,
+  "cpu_minutes": 0.32278496768333487
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": -217.2047198273025,
+  "settled": 1.0,
+  "photons_per_update": 10366915.115689587,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.8714898353333335
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": -73.82344450263835,
+  "settled": 1.0,
+  "photons_per_update": 10197694.779675405,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.8793760639999978
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": -0.18029852993817208,
+  "settled": 1.0,
+  "photons_per_update": 10028088.963587135,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.8403047341500004
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": -109.80355283120704,
+  "settled": 1.0,
+  "photons_per_update": 9996485.041866463,
+  "sram_bytes": 1116,
+  "cpu_minutes": 0.8200819136166653
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 2.7476447447126406,
+  "settled": 1.0,
+  "photons_per_update": 9335355.217099037,
+  "sram_bytes": 1116,
+  "cpu_minutes": 0.814785775049999
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 12.694559024716378,
+  "settled": 1.0,
+  "photons_per_update": 8877263.141706888,
+  "sram_bytes": 1116,
+  "cpu_minutes": 0.8074477172499996
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": -109.00724013936718,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 15984,
+  "cpu_minutes": 0.2745342725499995
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 4.394701743368101,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 15984,
+  "cpu_minutes": 0.2685020672166653
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 14.333793278180806,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 15984,
+  "cpu_minutes": 0.2737410904666641
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 12.910050682311336,
+  "settled": 1.0,
+  "photons_per_update": 8865240.113442287,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.818158653949998
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 21.6204690837141,
+  "settled": 1.0,
+  "photons_per_update": 8830571.846788786,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.8166572111333342
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 16.2129447583953,
+  "settled": 1.0,
+  "photons_per_update": 8973465.87881748,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.8118983638333324
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 13.659536444866571,
+  "settled": 1.0,
+  "photons_per_update": 8673787.46738932,
+  "sram_bytes": 1116,
+  "cpu_minutes": 0.7997376873833332
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 21.72232982516863,
+  "settled": 1.0,
+  "photons_per_update": 8544690.641560052,
+  "sram_bytes": 1116,
+  "cpu_minutes": 0.8286572157833347
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 21.249649692652696,
+  "settled": 1.0,
+  "photons_per_update": 8703840.253535299,
+  "sram_bytes": 1116,
+  "cpu_minutes": 0.8182559840166657
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 9.13921962476193,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 15984,
+  "cpu_minutes": 0.2943429577999988
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 18.056489494361006,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 15984,
+  "cpu_minutes": 0.29083678633333343
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 26.797325667289417,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 15984,
+  "cpu_minutes": 0.2843486928999975
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": -279.98094250577003,
+  "settled": 1.0,
+  "photons_per_update": 11312732.849730005,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.8575677923666679
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": -77.57875611690336,
+  "settled": 1.0,
+  "photons_per_update": 10935981.074849242,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.8630095417000007
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 20.72626806554043,
+  "settled": 1.0,
+  "photons_per_update": 10521345.43928504,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.8065554103833317
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": -252.54945604593794,
+  "settled": 1.0,
+  "photons_per_update": 11469541.66205713,
+  "sram_bytes": 1116,
+  "cpu_minutes": 0.7859623798499986
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": -35.86804149628682,
+  "settled": 1.0,
+  "photons_per_update": 11151494.262590352,
+  "sram_bytes": 1116,
+  "cpu_minutes": 0.7703018438333363
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": -9.013800067733468,
+  "settled": 1.0,
+  "photons_per_update": 10581340.246812608,
+  "sram_bytes": 1116,
+  "cpu_minutes": 0.780192160533333
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": -248.97712643252183,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 15984,
+  "cpu_minutes": 0.28196350311666646
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": -34.310888220653446,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 15984,
+  "cpu_minutes": 0.2818761556500021
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": -6.113398358234323,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 15984,
+  "cpu_minutes": 0.28089144390000154
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": 12.336743648009662,
+  "settled": 1.0,
+  "photons_per_update": 6928103.166257188,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.9096122330999985
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": 19.67687844933422,
+  "settled": 1.0,
+  "photons_per_update": 6865048.015152559,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.9138885541833323
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": 23.199388325198946,
+  "settled": 1.0,
+  "photons_per_update": 6810938.808710438,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.8615061309499993
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": -27.529673166554304,
+  "settled": 1.0,
+  "photons_per_update": 6910578.911081634,
+  "sram_bytes": 1116,
+  "cpu_minutes": 0.8422900969000011
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": -16.80520149059681,
+  "settled": 1.0,
+  "photons_per_update": 6877531.981011475,
+  "sram_bytes": 1116,
+  "cpu_minutes": 0.8418011962499994
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": -14.776505622814163,
+  "settled": 1.0,
+  "photons_per_update": 6927207.572555741,
+  "sram_bytes": 1116,
+  "cpu_minutes": 0.8379064344500003
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.001
+  },
+  "split": "val",
+  "score": -29.745774997206233,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 15984,
+  "cpu_minutes": 0.3112246130666639
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.003
+  },
+  "split": "val",
+  "score": -20.527217447039913,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 15984,
+  "cpu_minutes": 0.3102814782166661
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.01
+  },
+  "split": "val",
+  "score": -16.63396726538606,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 15984,
+  "cpu_minutes": 0.30711323803333246
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 84.09992396329487,
+  "settled": 0.9965,
+  "photons_per_update": 2747941.2902063746,
+  "sram_bytes": 2176,
+  "cpu_minutes": 0.14063042953333332
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 94.83569402424517,
+  "settled": 1.0,
+  "photons_per_update": 2774210.994988046,
+  "sram_bytes": 3424,
+  "cpu_minutes": 0.14802053934999998
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 95.12155311655567,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 254720,
+  "cpu_minutes": 0.06963031248333333
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 95.3776942804444,
+  "settled": 0.994,
+  "photons_per_update": 3183358.2024663645,
+  "sram_bytes": 2176,
+  "cpu_minutes": 0.13970151754999996
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 96.6185211772008,
+  "settled": 1.0,
+  "photons_per_update": 2621270.58097803,
+  "sram_bytes": 3424,
+  "cpu_minutes": 0.14705158771666665
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 96.37471603014077,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 254720,
+  "cpu_minutes": 0.06945651788333335
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 94.65068338413167,
+  "settled": 1.0,
+  "photons_per_update": 3084040.099745031,
+  "sram_bytes": 2176,
+  "cpu_minutes": 0.13790576363333334
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 97.81014661350542,
+  "settled": 1.0,
+  "photons_per_update": 2817834.1242721057,
+  "sram_bytes": 3424,
+  "cpu_minutes": 0.14719880693333334
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 99.24158513383418,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 254720,
+  "cpu_minutes": 0.06653659908333331
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 94.1885321243009,
+  "settled": 0.9975,
+  "photons_per_update": 2283729.2346427348,
+  "sram_bytes": 2176,
+  "cpu_minutes": 0.12956576306666664
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 92.13021070183342,
+  "settled": 1.0,
+  "photons_per_update": 2075509.4403916225,
+  "sram_bytes": 3424,
+  "cpu_minutes": 0.15199590685000003
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 92.03741439205888,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 254720,
+  "cpu_minutes": 0.06985289318333336
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 12.001769998856549,
+  "settled": 1.0,
+  "photons_per_update": 3256198.383540479,
+  "sram_bytes": 2176,
+  "cpu_minutes": 0.13835065606666674
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 31.07912496238837,
+  "settled": 1.0,
+  "photons_per_update": 2030354.0436942992,
+  "sram_bytes": 3424,
+  "cpu_minutes": 0.14800654866666677
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 37.60464294696819,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 254720,
+  "cpu_minutes": 0.0707025257666667
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 10.008981251438897,
+  "settled": 1.0,
+  "photons_per_update": 2913126.686797378,
+  "sram_bytes": 2176,
+  "cpu_minutes": 0.13745509553333335
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 31.794364855886016,
+  "settled": 1.0,
+  "photons_per_update": 2140029.0004633553,
+  "sram_bytes": 3424,
+  "cpu_minutes": 0.1513229413
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 44.420761312238085,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 254720,
+  "cpu_minutes": 0.06874463190000005
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 8.813015776374167,
+  "settled": 1.0,
+  "photons_per_update": 3382221.6469573514,
+  "sram_bytes": 2176,
+  "cpu_minutes": 0.1409741884
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 60.44851220471947,
+  "settled": 1.0,
+  "photons_per_update": 2251717.565616007,
+  "sram_bytes": 3424,
+  "cpu_minutes": 0.15161190058333318
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 57.2172620659626,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 254720,
+  "cpu_minutes": 0.06596090121666667
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 2.121275221900698,
+  "settled": 1.0,
+  "photons_per_update": 2425823.0478152926,
+  "sram_bytes": 2176,
+  "cpu_minutes": 0.12799277019999997
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 1.984217306221614,
+  "settled": 1.0,
+  "photons_per_update": 1828068.298630234,
+  "sram_bytes": 3424,
+  "cpu_minutes": 0.15371382886666657
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 50.98033788916931,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 254720,
+  "cpu_minutes": 0.07241303899999992
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 97.66666666666667,
+  "settled": 1.0,
+  "photons_per_update": 1005860.653327763,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.02592547561666644
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 99.0,
+  "settled": 1.0,
+  "photons_per_update": 910311.5680074343,
+  "sram_bytes": 420,
+  "cpu_minutes": 0.026002783900000045
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 97.66666666666667,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 6160,
+  "cpu_minutes": 0.014252934016666548
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 98.33333333333333,
+  "settled": 1.0,
+  "photons_per_update": 1023814.0426136269,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.026242509849999842
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 98.66666666666667,
+  "settled": 1.0,
+  "photons_per_update": 911652.4197394286,
+  "sram_bytes": 420,
+  "cpu_minutes": 0.02619314013333328
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 98.0,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 6160,
+  "cpu_minutes": 0.014488254666666716
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 98.66666666666667,
+  "settled": 1.0,
+  "photons_per_update": 1000467.7049915899,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.028662722483333406
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 98.33333333333333,
+  "settled": 1.0,
+  "photons_per_update": 910130.2477100098,
+  "sram_bytes": 420,
+  "cpu_minutes": 0.03149356735000002
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 98.0,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 6160,
+  "cpu_minutes": 0.01552238810000001
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 98.66666666666667,
+  "settled": 0.9966666666666667,
+  "photons_per_update": 379911.36932902294,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.03442308960000015
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 97.66666666666667,
+  "settled": 1.0,
+  "photons_per_update": 328749.52301897766,
+  "sram_bytes": 420,
+  "cpu_minutes": 0.03508342975000005
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 98.0,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 6160,
+  "cpu_minutes": 0.017111307666666655
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 54.57812808030474,
+  "settled": 1.0,
+  "photons_per_update": 9355324.150909021,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.8677099705500001
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 67.23267893024422,
+  "settled": 1.0,
+  "photons_per_update": 8769899.860120904,
+  "sram_bytes": 1116,
+  "cpu_minutes": 0.85614596535
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 74.60921693224331,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 15984,
+  "cpu_minutes": 0.33397760860000003
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 68.2240078590479,
+  "settled": 1.0,
+  "photons_per_update": 7405905.174669318,
+  "sram_bytes": 336,
+  "cpu_minutes": 1.074336636966667
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 71.17775561103731,
+  "settled": 1.0,
+  "photons_per_update": 8957799.909550136,
+  "sram_bytes": 1116,
+  "cpu_minutes": 1.0206390550999997
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 66.95154160197295,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 15984,
+  "cpu_minutes": 0.2979244991833331
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 61.54387772724667,
+  "settled": 1.0,
+  "photons_per_update": 10072393.628765736,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.8667999901499996
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 28.24832237938788,
+  "settled": 1.0,
+  "photons_per_update": 9444266.642504308,
+  "sram_bytes": 1116,
+  "cpu_minutes": 0.8542946109666664
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 28.68946355073203,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 15984,
+  "cpu_minutes": 0.29432457633333325
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 66.30102648182418,
+  "settled": 1.0,
+  "photons_per_update": 6102084.287014508,
+  "sram_bytes": 336,
+  "cpu_minutes": 1.0071158291500002
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 38.683733304438185,
+  "settled": 1.0,
+  "photons_per_update": 6928359.186273655,
+  "sram_bytes": 1116,
+  "cpu_minutes": 1.06135750435
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 36.39626071844933,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 15984,
+  "cpu_minutes": 0.4273532086833332
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 11.056422848132408,
+  "settled": 1.0,
+  "photons_per_update": 11111521.867993863,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.874667521566666
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 17.770641778080375,
+  "settled": 1.0,
+  "photons_per_update": 8122604.701824906,
+  "sram_bytes": 1116,
+  "cpu_minutes": 0.8311513544166672
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 20.348755881842393,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 15984,
+  "cpu_minutes": 0.28024007271666657
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 23.75971358436255,
+  "settled": 1.0,
+  "photons_per_update": 9188690.650145268,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.8062794596000004
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 22.156784337847114,
+  "settled": 1.0,
+  "photons_per_update": 8564482.42507297,
+  "sram_bytes": 1116,
+  "cpu_minutes": 0.7756612385166667
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 27.995761513268626,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 15984,
+  "cpu_minutes": 0.2673797935000001
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 24.16769405575736,
+  "settled": 1.0,
+  "photons_per_update": 10422140.107295755,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.8084403753999994
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 0.64761085566164,
+  "settled": 1.0,
+  "photons_per_update": 10554140.966343451,
+  "sram_bytes": 1116,
+  "cpu_minutes": 0.7974098878666657
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 14.446477904409072,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 15984,
+  "cpu_minutes": 0.2717465810666681
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "local-EP patch",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": 21.239391673472376,
+  "settled": 1.0,
+  "photons_per_update": 6478181.146383253,
+  "sram_bytes": 336,
+  "cpu_minutes": 0.8745240932833345
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": -18.23036638295399,
+  "settled": 1.0,
+  "photons_per_update": 7172955.254431285,
+  "sram_bytes": 1116,
+  "cpu_minutes": 0.8566123595999993
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "oracle backprop",
+  "hyper": {
+   "rate": 0.03
+  },
+  "split": "val",
+  "score": -15.26101193010254,
+  "settled": 1.0,
+  "photons_per_update": 0.0,
+  "sram_bytes": 15984,
+  "cpu_minutes": 0.3112560707
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 28.131205151472273,
+  "settled": 1.0,
+  "photons_per_update": 2148610.425076187,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15209975983333335
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 25.160489402744744,
+  "settled": 1.0,
+  "photons_per_update": 2020679.6860591755,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15269863696666666
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 11.9636221209256,
+  "settled": 1.0,
+  "photons_per_update": 2039349.4076181324,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.1586684686666667
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 32.57239427884669,
+  "settled": 1.0,
+  "photons_per_update": 2207307.2562830034,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15500587398333335
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 16.98127355718143,
+  "settled": 1.0,
+  "photons_per_update": 2021002.2330721067,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15854428323333333
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 24.44416655927827,
+  "settled": 1.0,
+  "photons_per_update": 1978162.128865712,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.1619005822833333
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 96.18203985304193,
+  "settled": 1.0,
+  "photons_per_update": 2694086.2291231547,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.14914578023333333
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 51.41914046067087,
+  "settled": 1.0,
+  "photons_per_update": 2443551.5486022686,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15266174283333336
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 31.334357303139747,
+  "settled": 1.0,
+  "photons_per_update": 2174756.6682356126,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.16977241358333342
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 33.63886808711456,
+  "settled": 1.0,
+  "photons_per_update": 1908133.5913696724,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.17378384408333336
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 5.814609205928933,
+  "settled": 1.0,
+  "photons_per_update": 1827934.1015429213,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.16820834955
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 7.968228838970715,
+  "settled": 1.0,
+  "photons_per_update": 1817283.7016053197,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.17497856335
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 32.9515125343241,
+  "settled": 1.0,
+  "photons_per_update": 2180303.4451967026,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.1625837780666668
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 4.447367055784801,
+  "settled": 1.0,
+  "photons_per_update": 2031134.9172325688,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.16340976198333337
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": -21.43596047425205,
+  "settled": 1.0,
+  "photons_per_update": 2020695.7965402305,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15535517049999992
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 18.165484968178802,
+  "settled": 1.0,
+  "photons_per_update": 2011962.5709139535,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15603387153333326
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": -6.431221635890361,
+  "settled": 1.0,
+  "photons_per_update": 1970238.4900767175,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15865563750000006
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": -0.4825987324926784,
+  "settled": 1.0,
+  "photons_per_update": 1944936.8810832691,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.1633311151499998
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": -7.058649611252177,
+  "settled": 1.0,
+  "photons_per_update": 1980363.4150574806,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15916435531666645
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": -9.214025272903804,
+  "settled": 1.0,
+  "photons_per_update": 1959506.467753853,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15716585468333336
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": -22.39377265135638,
+  "settled": 1.0,
+  "photons_per_update": 1949165.043609801,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15919898581666653
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 73.53769044059648,
+  "settled": 1.0,
+  "photons_per_update": 1991644.737969594,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.1588110972500002
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 45.86407583747746,
+  "settled": 1.0,
+  "photons_per_update": 1956120.9020727263,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.16691733534999997
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 14.448691582241258,
+  "settled": 1.0,
+  "photons_per_update": 1848440.8853224644,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.16984798813333318
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 97.0,
+  "settled": 1.0,
+  "photons_per_update": 907842.5657955962,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.026131827450000127
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 96.0,
+  "settled": 1.0,
+  "photons_per_update": 881325.9994351055,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.02699730941666658
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 66.0,
+  "settled": 1.0,
+  "photons_per_update": 873812.236493132,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.02803100875000008
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 99.0,
+  "settled": 1.0,
+  "photons_per_update": 911154.3991671315,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.028151193499999987
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 68.33333333333333,
+  "settled": 1.0,
+  "photons_per_update": 888358.7238048553,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.027699545133333222
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 71.66666666666667,
+  "settled": 1.0,
+  "photons_per_update": 884061.892769455,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.026238795733333358
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 98.66666666666667,
+  "settled": 1.0,
+  "photons_per_update": 901318.1785373582,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.0264462568833333
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 84.33333333333334,
+  "settled": 1.0,
+  "photons_per_update": 874715.7181305421,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.028405787066666712
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 30.666666666666664,
+  "settled": 1.0,
+  "photons_per_update": 877097.3759033292,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.0292308096666666
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 98.33333333333333,
+  "settled": 1.0,
+  "photons_per_update": 328212.8225238829,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.02807536991666666
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 97.33333333333334,
+  "settled": 1.0,
+  "photons_per_update": 327349.7869605405,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.030579368599999886
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 91.33333333333333,
+  "settled": 1.0,
+  "photons_per_update": 326442.25369338266,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.028152045800000042
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 54.84162199959797,
+  "settled": 1.0,
+  "photons_per_update": 9052256.222600551,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.85081751475
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": -33.11555591468276,
+  "settled": 1.0,
+  "photons_per_update": 8775478.511908114,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8467543407333336
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": -77.7431145282018,
+  "settled": 1.0,
+  "photons_per_update": 8888536.07699025,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8141516837666667
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 74.13572122562596,
+  "settled": 1.0,
+  "photons_per_update": 8724974.051767156,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.81787624835
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 44.498002478201215,
+  "settled": 1.0,
+  "photons_per_update": 8722577.762641335,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.7845847593666666
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 20.145017418820977,
+  "settled": 1.0,
+  "photons_per_update": 8345467.7979205195,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.7699467752833329
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.03,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 7.057547023346666,
+  "settled": 1.0,
+  "photons_per_update": 9512503.960853372,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.7825794042833337
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.03,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": -109.9787452655856,
+  "settled": 1.0,
+  "photons_per_update": 9527609.974519627,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.79315344165
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.03,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": -300.97674442697047,
+  "settled": 1.0,
+  "photons_per_update": 9812386.56766516,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8247397542333336
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 36.073228531590715,
+  "settled": 1.0,
+  "photons_per_update": 6953212.564343196,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8804644913499999
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 29.843838868780313,
+  "settled": 1.0,
+  "photons_per_update": 6945621.546531199,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8740135732500003
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 9.442645319193577,
+  "settled": 1.0,
+  "photons_per_update": 6978755.5530733075,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.9008689189833338
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.03,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": -20.233027928689886,
+  "settled": 1.0,
+  "photons_per_update": 8521612.44222349,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8226651308999995
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.03,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": -23.28722104389014,
+  "settled": 1.0,
+  "photons_per_update": 9203735.178659087,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8227003124666671
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.03,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": -63.31562129623025,
+  "settled": 1.0,
+  "photons_per_update": 9683740.621833954,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8228012864833336
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.03,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": -67.52757282891113,
+  "settled": 1.0,
+  "photons_per_update": 8978230.33946795,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8072586219333326
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.03,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": -194.04317160547336,
+  "settled": 1.0,
+  "photons_per_update": 9665522.541399337,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.795905771566665
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.03,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": -584.281868220887,
+  "settled": 1.0,
+  "photons_per_update": 9608807.425071862,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8062905381000007
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.03,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": -33.50632753258414,
+  "settled": 1.0,
+  "photons_per_update": 9939706.194575593,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8113850849500011
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.03,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": -91.84308483082869,
+  "settled": 1.0,
+  "photons_per_update": 9193336.436512424,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8043780883333321
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.03,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": -163.6009769816629,
+  "settled": 1.0,
+  "photons_per_update": 9414220.722497113,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8009090042166671
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": -26.8011528516761,
+  "settled": 1.0,
+  "photons_per_update": 6941491.486721958,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.873567160383332
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": -66.06504070451706,
+  "settled": 1.0,
+  "photons_per_update": 6946679.527083769,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8656683749000005
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.01,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": -225.3617067267184,
+  "settled": 1.0,
+  "photons_per_update": 7222569.519478366,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8658564808166678
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 68.53361147808039,
+  "settled": 1.0,
+  "photons_per_update": 2221804.299321174,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15336048033333333
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 92.3992422231417,
+  "settled": 1.0,
+  "photons_per_update": 2474960.9522748385,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15181559893333332
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 75.85705098466326,
+  "settled": 1.0,
+  "photons_per_update": 2516489.466739846,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.1542584011
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 66.0706654383214,
+  "settled": 1.0,
+  "photons_per_update": 2222205.3848914616,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15159081254999998
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 68.13719438684078,
+  "settled": 1.0,
+  "photons_per_update": 2391358.2206764277,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15134775183333332
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 26.541943979465998,
+  "settled": 1.0,
+  "photons_per_update": 2111828.3084085174,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15176046175
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 64.30265451247104,
+  "settled": 1.0,
+  "photons_per_update": 2203433.070188714,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15528814448333333
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 49.548945747318285,
+  "settled": 1.0,
+  "photons_per_update": 2141912.9541472923,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15693914421666666
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": -1.0220440457892055,
+  "settled": 1.0,
+  "photons_per_update": 2082533.4752260826,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15627328089999998
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 82.50432022651226,
+  "settled": 1.0,
+  "photons_per_update": 2319869.1832259875,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15093707293333333
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 97.14572342150797,
+  "settled": 1.0,
+  "photons_per_update": 2602610.8086828487,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15282427856666664
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 96.21999761734955,
+  "settled": 1.0,
+  "photons_per_update": 2633067.328480915,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.14457955478333334
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 80.50910473424484,
+  "settled": 1.0,
+  "photons_per_update": 2313894.9314098465,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.1516255672166666
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 95.8259152299566,
+  "settled": 1.0,
+  "photons_per_update": 2533081.94910356,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.14672676669999993
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 43.912814815577164,
+  "settled": 1.0,
+  "photons_per_update": 2248819.3137827236,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.1496650333833333
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 65.32992818159991,
+  "settled": 1.0,
+  "photons_per_update": 2281602.3983440083,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15720052411666666
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 71.54129553225003,
+  "settled": 1.0,
+  "photons_per_update": 2287047.2885385184,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.14924814658333338
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 30.164682989101486,
+  "settled": 1.0,
+  "photons_per_update": 2175424.828102946,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.1535819818666667
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 72.07058397646217,
+  "settled": 1.0,
+  "photons_per_update": 2329103.5605786014,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15705410245
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 90.39968302719849,
+  "settled": 1.0,
+  "photons_per_update": 2530301.157159048,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.14648344779999992
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 96.18203985304193,
+  "settled": 1.0,
+  "photons_per_update": 2694086.2291231547,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.14801001051666668
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 67.31336084140935,
+  "settled": 1.0,
+  "photons_per_update": 2328306.539209473,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15232329
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 91.73226566652968,
+  "settled": 1.0,
+  "photons_per_update": 2540282.9549478744,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.14832387173333336
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 51.41914046067087,
+  "settled": 1.0,
+  "photons_per_update": 2443551.5486022686,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15276241478333338
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 64.64683659860256,
+  "settled": 1.0,
+  "photons_per_update": 2306967.00705562,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15194236108333334
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 80.41357007992387,
+  "settled": 1.0,
+  "photons_per_update": 2468574.871404159,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15003491723333345
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 31.334357303139747,
+  "settled": 1.0,
+  "photons_per_update": 2174756.6682356126,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15460877881666685
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 91.10634828070278,
+  "settled": 1.0,
+  "photons_per_update": 2086892.074322332,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.14895876490000007
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 91.03948386484231,
+  "settled": 1.0,
+  "photons_per_update": 2085692.9354914473,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.14797748704999994
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 87.49909997713026,
+  "settled": 1.0,
+  "photons_per_update": 2058342.160904898,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.14917072060000008
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 90.88490445117493,
+  "settled": 1.0,
+  "photons_per_update": 2086470.7824650537,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15474981531666668
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 69.62758520710611,
+  "settled": 1.0,
+  "photons_per_update": 2061972.8513677719,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15526495505
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 35.1369033549534,
+  "settled": 1.0,
+  "photons_per_update": 1916159.9155236133,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.16533759676666668
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 90.61160129060357,
+  "settled": 1.0,
+  "photons_per_update": 2082752.7448277976,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.1546340995833333
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 51.907941559022476,
+  "settled": 1.0,
+  "photons_per_update": 2012570.8125332203,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15399947938333322
+ },
+ {
+  "task": "gaussian",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 12.805290486595599,
+  "settled": 1.0,
+  "photons_per_update": 1858065.7419360704,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15389772104999982
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 29.831454570772852,
+  "settled": 1.0,
+  "photons_per_update": 2082503.753615737,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15619046176666676
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 46.2809741832769,
+  "settled": 0.999,
+  "photons_per_update": 2165057.0513748685,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.1486039923166665
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 32.9515125343241,
+  "settled": 1.0,
+  "photons_per_update": 2180303.4451967026,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.1533082577499999
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 26.62995162193409,
+  "settled": 1.0,
+  "photons_per_update": 2071881.3746325546,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15167755456666682
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 36.35102410962608,
+  "settled": 1.0,
+  "photons_per_update": 2121372.078743849,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.14677444173333332
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 4.447367055784801,
+  "settled": 1.0,
+  "photons_per_update": 2031134.9172325688,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15135832364999993
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 12.475028142841538,
+  "settled": 1.0,
+  "photons_per_update": 2044553.3303375551,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.1539653176666666
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 8.006427685633577,
+  "settled": 1.0,
+  "photons_per_update": 2051746.3224234881,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.1589814979833335
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": -21.43596047425205,
+  "settled": 1.0,
+  "photons_per_update": 2020695.7965402305,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15351786233333323
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 41.56343637755783,
+  "settled": 0.9935,
+  "photons_per_update": 2039753.0078755894,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.1495777348666664
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 46.14986940186531,
+  "settled": 0.9925,
+  "photons_per_update": 2081131.6744435444,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15469069144999992
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 38.05340719624517,
+  "settled": 1.0,
+  "photons_per_update": 1986371.6402165636,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15717796961666675
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 39.315780664202,
+  "settled": 0.9945,
+  "photons_per_update": 2036442.1392312506,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15150237206666664
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 40.428614139305886,
+  "settled": 1.0,
+  "photons_per_update": 2007538.703070537,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15319723021666695
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 8.55051565733903,
+  "settled": 1.0,
+  "photons_per_update": 1970675.9046611974,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15113030631666693
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 37.10474099629179,
+  "settled": 1.0,
+  "photons_per_update": 2033286.843629536,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15199866603333353
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 22.63739979256788,
+  "settled": 1.0,
+  "photons_per_update": 1912191.341121228,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15537617403333334
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": -8.81605867121702,
+  "settled": 1.0,
+  "photons_per_update": 1972318.3466608531,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.1515853467166669
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 16.85325282320561,
+  "settled": 1.0,
+  "photons_per_update": 2079889.7534244484,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15458674011666698
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 29.509528791698557,
+  "settled": 1.0,
+  "photons_per_update": 2223614.7343108496,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15398578913333313
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 62.427892299136836,
+  "settled": 1.0,
+  "photons_per_update": 2253406.6220778166,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15075294198333372
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 16.973157271846727,
+  "settled": 1.0,
+  "photons_per_update": 2083777.188088973,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.1593170843333335
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 39.54926179441542,
+  "settled": 1.0,
+  "photons_per_update": 2175620.909728926,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.1499131494500001
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 11.188236207559077,
+  "settled": 1.0,
+  "photons_per_update": 2017502.622520776,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15633990673333312
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 12.5416856494036,
+  "settled": 1.0,
+  "photons_per_update": 2085006.5930539754,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.1499486675833334
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": -0.17640574346355908,
+  "settled": 1.0,
+  "photons_per_update": 2071399.4520365912,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.14949706684999978
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 7.2459928935759255,
+  "settled": 1.0,
+  "photons_per_update": 1968669.7511833399,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15183006016666667
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 73.51007088392937,
+  "settled": 1.0,
+  "photons_per_update": 1990736.1296637268,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15048983351666673
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 73.53769044059648,
+  "settled": 1.0,
+  "photons_per_update": 1991644.737969594,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15348761898333313
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 35.14102241148248,
+  "settled": 1.0,
+  "photons_per_update": 1898050.3691660103,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15605577290000003
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 70.27133784672857,
+  "settled": 1.0,
+  "photons_per_update": 1989887.5559764928,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15153086796666695
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 45.86407583747746,
+  "settled": 1.0,
+  "photons_per_update": 1956120.9020727263,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.1515308264666667
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 8.595100141525391,
+  "settled": 1.0,
+  "photons_per_update": 1805572.9520896869,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15316293263333308
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 60.789203136842396,
+  "settled": 1.0,
+  "photons_per_update": 1981048.2068173375,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15425125863333353
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 14.448691582241258,
+  "settled": 1.0,
+  "photons_per_update": 1848440.8853224644,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15408052063333363
+ },
+ {
+  "task": "sinusoidal2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": -8.592690513184898,
+  "settled": 1.0,
+  "photons_per_update": 1805119.7400725868,
+  "sram_bytes": 4384,
+  "cpu_minutes": 0.15366890461666666
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 98.66666666666667,
+  "settled": 1.0,
+  "photons_per_update": 857614.8723737651,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.028259248149999885
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 98.33333333333333,
+  "settled": 1.0,
+  "photons_per_update": 878234.2572037923,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.02549165684999982
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 98.0,
+  "settled": 1.0,
+  "photons_per_update": 899282.8349311869,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.025279805266666244
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 98.66666666666667,
+  "settled": 1.0,
+  "photons_per_update": 858433.5567869036,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.02525269403333302
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 98.33333333333333,
+  "settled": 1.0,
+  "photons_per_update": 880316.9643272036,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.027134332683333186
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 98.66666666666667,
+  "settled": 1.0,
+  "photons_per_update": 906270.4624091622,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.026488046216666325
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 98.66666666666667,
+  "settled": 1.0,
+  "photons_per_update": 860492.2328585745,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.02527161951666699
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 98.33333333333333,
+  "settled": 1.0,
+  "photons_per_update": 892794.2339940898,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.026700732899999954
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 95.66666666666667,
+  "settled": 1.0,
+  "photons_per_update": 897835.0254220318,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.02517096809999989
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 98.33333333333333,
+  "settled": 1.0,
+  "photons_per_update": 896435.9178313353,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.024959335833333304
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 98.0,
+  "settled": 1.0,
+  "photons_per_update": 900959.3522767952,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.02630761553333324
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 98.0,
+  "settled": 1.0,
+  "photons_per_update": 909323.7269332727,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.0253240486333335
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 98.0,
+  "settled": 1.0,
+  "photons_per_update": 896165.7397623162,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.025382826166666917
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 98.33333333333333,
+  "settled": 1.0,
+  "photons_per_update": 903123.4098585941,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.0277300280833335
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 98.66666666666667,
+  "settled": 1.0,
+  "photons_per_update": 917267.8683970023,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.02741117420000023
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 98.0,
+  "settled": 1.0,
+  "photons_per_update": 897606.064659515,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.02515997439999988
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 97.66666666666667,
+  "settled": 1.0,
+  "photons_per_update": 906213.5829377552,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.026682061483333068
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 89.0,
+  "settled": 1.0,
+  "photons_per_update": 909660.5500031967,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.02668693603333357
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 97.66666666666667,
+  "settled": 1.0,
+  "photons_per_update": 762161.1268935119,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.026786824299999998
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 98.0,
+  "settled": 1.0,
+  "photons_per_update": 825313.6686328605,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.02712659911666672
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 98.0,
+  "settled": 1.0,
+  "photons_per_update": 878942.8843961804,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.025891050766666503
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 97.66666666666667,
+  "settled": 1.0,
+  "photons_per_update": 763624.6123963944,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.027061414633333433
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 98.0,
+  "settled": 1.0,
+  "photons_per_update": 831604.9133033624,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.02668960835000007
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 97.33333333333334,
+  "settled": 1.0,
+  "photons_per_update": 883636.8852576248,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.026718219533333355
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 98.0,
+  "settled": 1.0,
+  "photons_per_update": 767306.1617519216,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.028035830466666786
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 98.33333333333333,
+  "settled": 1.0,
+  "photons_per_update": 845130.9690552059,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.02647826288333306
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 98.33333333333333,
+  "settled": 1.0,
+  "photons_per_update": 877311.2651994101,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.026561143383333295
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 98.0,
+  "settled": 1.0,
+  "photons_per_update": 326207.9310690804,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.032294946533333285
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 97.66666666666667,
+  "settled": 1.0,
+  "photons_per_update": 327497.9358361916,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.032510652033333545
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 97.66666666666667,
+  "settled": 1.0,
+  "photons_per_update": 328468.8223537004,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.029151563216666433
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 98.0,
+  "settled": 1.0,
+  "photons_per_update": 326319.1173730848,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.029840922216666853
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 98.0,
+  "settled": 1.0,
+  "photons_per_update": 327637.8971532825,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.029825447366666917
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 97.66666666666667,
+  "settled": 1.0,
+  "photons_per_update": 328845.12228883547,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.028201976416666715
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 97.66666666666667,
+  "settled": 1.0,
+  "photons_per_update": 327111.87106038886,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.02911177924999985
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 98.0,
+  "settled": 1.0,
+  "photons_per_update": 328365.63763415057,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.02715230451666694
+ },
+ {
+  "task": "moons",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 97.66666666666667,
+  "settled": 1.0,
+  "photons_per_update": 328221.6353451798,
+  "sram_bytes": 532,
+  "cpu_minutes": 0.045161035033333026
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": -368.66952356153513,
+  "settled": 1.0,
+  "photons_per_update": 10379667.279288527,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8291811834000006
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": -117.55267870050604,
+  "settled": 1.0,
+  "photons_per_update": 10060665.020132203,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.82132984725
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 26.97168149519299,
+  "settled": 1.0,
+  "photons_per_update": 9480857.780771451,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8470057599500005
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": -378.6096902073565,
+  "settled": 1.0,
+  "photons_per_update": 10407529.25306533,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8285866567999999
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": -160.03862221953966,
+  "settled": 1.0,
+  "photons_per_update": 10124647.746074088,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8252676621333336
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 2.2167667127102053,
+  "settled": 1.0,
+  "photons_per_update": 9424974.693042781,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8219404932999993
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": -402.6005894280712,
+  "settled": 1.0,
+  "photons_per_update": 10442798.328257194,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8206418430666673
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": -262.61347874031065,
+  "settled": 1.0,
+  "photons_per_update": 10278287.058735654,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8296561152
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": -139.09374969962448,
+  "settled": 1.0,
+  "photons_per_update": 9516907.766141374,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8226350265500002
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 50.54414407904613,
+  "settled": 1.0,
+  "photons_per_update": 8956782.473528147,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.7797997474999998
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 72.196840994705,
+  "settled": 1.0,
+  "photons_per_update": 8871761.917950315,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.7803881505833336
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 74.13572122562596,
+  "settled": 1.0,
+  "photons_per_update": 8724974.051767156,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.78944985275
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 51.36303612635358,
+  "settled": 1.0,
+  "photons_per_update": 8971837.856976518,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8175838617166666
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 71.65402410234664,
+  "settled": 1.0,
+  "photons_per_update": 8840588.601519272,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8457235165333334
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 44.498002478201215,
+  "settled": 1.0,
+  "photons_per_update": 8722577.762641335,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8496703453
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 47.606808203952234,
+  "settled": 1.0,
+  "photons_per_update": 8960543.712936047,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8428188244000002
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 61.42426851908147,
+  "settled": 1.0,
+  "photons_per_update": 8800704.937305111,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8450983204333321
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 20.145017418820977,
+  "settled": 1.0,
+  "photons_per_update": 8345467.7979205195,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8319655843166677
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": -400.54690713249926,
+  "settled": 1.0,
+  "photons_per_update": 11536703.150450986,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.9387053247666661
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": -272.5292022455998,
+  "settled": 1.0,
+  "photons_per_update": 11290810.793822236,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8678875575500001
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": -12.811902477978387,
+  "settled": 1.0,
+  "photons_per_update": 10604503.2016696,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8780810516333342
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": -402.9561912172576,
+  "settled": 1.0,
+  "photons_per_update": 11523068.202346075,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.7879753561166657
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": -274.8236145563834,
+  "settled": 1.0,
+  "photons_per_update": 11290468.208551416,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.7822519381166672
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": -13.055186177822131,
+  "settled": 1.0,
+  "photons_per_update": 10400649.200455192,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.7833916125833336
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": -402.0155292768324,
+  "settled": 1.0,
+  "photons_per_update": 11517810.032083048,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.7880445793500012
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": -279.7094788259658,
+  "settled": 1.0,
+  "photons_per_update": 11202286.059894431,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.7713523536999995
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": -26.629145144443655,
+  "settled": 1.0,
+  "photons_per_update": 10228441.148499863,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.7786780862166666
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 16.38361125339227,
+  "settled": 1.0,
+  "photons_per_update": 6999692.367664276,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8308351673000004
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 30.47354911898076,
+  "settled": 1.0,
+  "photons_per_update": 6979786.138484667,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8460376146999996
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 36.073228531590715,
+  "settled": 1.0,
+  "photons_per_update": 6953212.564343196,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8361673774833339
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 17.208587490466055,
+  "settled": 1.0,
+  "photons_per_update": 6997893.608190934,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8322309337333347
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 30.008239010515958,
+  "settled": 1.0,
+  "photons_per_update": 6983862.4295833735,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8398755613333341
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 29.843838868780313,
+  "settled": 1.0,
+  "photons_per_update": 6945621.546531199,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8321184574499986
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 16.107681993005464,
+  "settled": 1.0,
+  "photons_per_update": 6997869.115407054,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8520258584166659
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 27.52138269142691,
+  "settled": 1.0,
+  "photons_per_update": 6989742.037342841,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8345166781999998
+ },
+ {
+  "task": "narma2",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 9.442645319193577,
+  "settled": 1.0,
+  "photons_per_update": 6978755.5530733075,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8418633229333333
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": -263.42047380216457,
+  "settled": 1.0,
+  "photons_per_update": 10309681.561887464,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.7829910100166672
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": -117.10260078432898,
+  "settled": 1.0,
+  "photons_per_update": 10009062.275300004,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.7807135217666655
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 4.298597170362783,
+  "settled": 1.0,
+  "photons_per_update": 9268324.139254441,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.7992211886333337
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": -272.35372855521075,
+  "settled": 1.0,
+  "photons_per_update": 10325606.973838147,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.7819431293166663
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": -142.50183683067266,
+  "settled": 1.0,
+  "photons_per_update": 10069438.673947489,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.7907921657166658
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": -16.575582138704583,
+  "settled": 1.0,
+  "photons_per_update": 9371475.112471525,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.7940637417333335
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": -290.7211328386005,
+  "settled": 1.0,
+  "photons_per_update": 10345434.874416027,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.7698663423666668
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": -196.49864312176075,
+  "settled": 1.0,
+  "photons_per_update": 10142944.158218231,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.7781995993666669
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "drift",
+  "level": [
+   0.05,
+   0.03
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": -153.50879649042463,
+  "settled": 1.0,
+  "photons_per_update": 9623829.113460293,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.7819013615499993
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": -0.2676717927110106,
+  "settled": 1.0,
+  "photons_per_update": 8766858.2178968,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.760670338383333
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 13.472100328179993,
+  "settled": 1.0,
+  "photons_per_update": 8651644.86061351,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.7937785808499995
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": 19.612158053913898,
+  "settled": 1.0,
+  "photons_per_update": 8596776.295469493,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.7753184225166668
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 3.724653096991748,
+  "settled": 1.0,
+  "photons_per_update": 8768517.773167923,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.7762612291833325
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 5.2684802664158426,
+  "settled": 1.0,
+  "photons_per_update": 8667022.184607731,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8108545222166659
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": 7.087079955798991,
+  "settled": 1.0,
+  "photons_per_update": 8593812.146592254,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.7812010516166652
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": -0.007951830869190601,
+  "settled": 1.0,
+  "photons_per_update": 8787726.559701523,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.7631926281666666
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": 0.9783560409143299,
+  "settled": 1.0,
+  "photons_per_update": 8733629.361429548,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.7694688285166686
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "crosstalk",
+  "level": 0.1,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": -105.2398689906255,
+  "settled": 1.0,
+  "photons_per_update": 8995004.900444109,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.7681903551000004
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": -369.8040289821759,
+  "settled": 1.0,
+  "photons_per_update": 11499114.600871585,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.7589018685166669
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": -246.9024457533557,
+  "settled": 1.0,
+  "photons_per_update": 11500264.961845536,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.7550348105333342
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": -30.641807601616456,
+  "settled": 1.0,
+  "photons_per_update": 11160754.783991778,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.7628246581666644
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": -369.6290783761251,
+  "settled": 1.0,
+  "photons_per_update": 11517922.737575425,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.74848118885
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": -252.23689555788883,
+  "settled": 1.0,
+  "photons_per_update": 11506191.39250894,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.7457534205499996
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": -27.629079560451487,
+  "settled": 1.0,
+  "photons_per_update": 11151003.439968394,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.745832978783335
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": -370.85363819759084,
+  "settled": 1.0,
+  "photons_per_update": 11520956.985210381,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.7577823595166667
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": -256.6680205731159,
+  "settled": 1.0,
+  "photons_per_update": 11505072.274071114,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.7775278389666634
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "dead",
+  "level": 0.2,
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": -31.224673970068274,
+  "settled": 1.0,
+  "photons_per_update": 11064017.087955005,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.7752163003333332
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": -42.02603855742757,
+  "settled": 1.0,
+  "photons_per_update": 6947521.579579828,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8502745049166643
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": -26.43712992090206,
+  "settled": 1.0,
+  "photons_per_update": 6911307.755559927,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8287795111999988
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.3
+  },
+  "split": "val",
+  "score": -17.211171487442954,
+  "settled": 1.0,
+  "photons_per_update": 6861201.447086453,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8223533431833326
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": -42.382161515459124,
+  "settled": 1.0,
+  "photons_per_update": 6945771.132021127,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8286269942166693
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": -28.53635733935176,
+  "settled": 1.0,
+  "photons_per_update": 6914623.355447781,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8265068722999975
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.1
+  },
+  "split": "val",
+  "score": -28.644180186086764,
+  "settled": 1.0,
+  "photons_per_update": 6869148.380697076,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8243243925000001
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.0003,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": -42.29911710028633,
+  "settled": 1.0,
+  "photons_per_update": 6949216.591081426,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.850660878516669
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.001,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": -34.5762272506325,
+  "settled": 1.0,
+  "photons_per_update": 6918013.028620285,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8104588605666663
+ },
+ {
+  "task": "narma10",
+  "seed": 0,
+  "fault": "modulator",
+  "level": [
+   0.6,
+   0.05
+  ],
+  "method": "in-situ EP",
+  "hyper": {
+   "rate": 0.003,
+   "smooth": 0.03
+  },
+  "split": "val",
+  "score": -69.5021973341046,
+  "settled": 1.0,
+  "photons_per_update": 6944351.05569018,
+  "sram_bytes": 1212,
+  "cpu_minutes": 0.8173633675833344
+ }
+]
