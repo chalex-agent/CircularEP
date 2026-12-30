@@ -250,10 +250,26 @@ def _timed_heal(job):
 
 
 def run_stage(stage, jobs, work, exp):
-    """Run jobs in a pool, append results and ledger lines."""
-    with Pool(int(os.environ.get("WORKERS", 4))) as pool:
-        results = pool.map(work, jobs, chunksize=1)
+    """
+    Run jobs in a pool, append results and ledger lines. Each finished job
+    is appended to `<stage>.partial.jsonl` at once, and jobs already there
+    are skipped, so a killed stage resumes where it stopped.
+    """
     RESULTS.mkdir(exist_ok=True)
+    partial = RESULTS / f"{stage}.partial.jsonl"
+    done = {}
+    if partial.exists():
+        for line in partial.read_text().splitlines():
+            row = json.loads(line)
+            done[json.dumps(row["job"])] = row["result"]
+    todo = [j for j in jobs if json.dumps(list(j)) not in done]
+    with Pool(int(os.environ.get("WORKERS", 4))) as pool, \
+            partial.open("a") as out:
+        for job, result in zip(todo, pool.imap(work, todo, chunksize=1)):
+            done[json.dumps(list(job))] = result
+            out.write(json.dumps(dict(job=list(job), result=result)) + "\n")
+            out.flush()
+    results = [done[json.dumps(list(j))] for j in jobs]
     path = RESULTS / f"{stage}.json"
     path.write_text(json.dumps(cached(stage) + results, indent=1))
     LEDGER.parent.mkdir(parents=True, exist_ok=True)

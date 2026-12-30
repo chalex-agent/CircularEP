@@ -89,12 +89,18 @@ def evaluate(task, device, model, split="test", patch=None, sampled=True,
 
 
 def sram(method, units, phases, batch=32, smoothed=False, inputs=1,
-         history=0):
+         history=0, ep_on_chip=False):
     """
     Bytes of digital memory a method holds beyond the deployed parameters,
     float32. `batch` is the examples of one update; `history` the past
     states an EP update on NARMA keeps for the light its loop stored.
+
+    With `ep_on_chip` (the primary rule), the free and nudged settling
+    state of in-situ EP and of the local-EP patch (their accumulated nudged
+    products and stored past states) is held on chip and not counted; the
+    twin's and the oracle's states are digital either way.
     """
+    ep_state = 0 if ep_on_chip else 1
     pairs = units * (units + 1) // 2  # a symmetric matrix
     if method == "do nothing":
         n = 0
@@ -108,12 +114,13 @@ def sram(method, units, phases, batch=32, smoothed=False, inputs=1,
         n = 2 * units * units
     elif method == "local-EP patch":
         # symmetric P, its Adam moments, the accumulated nudged products
-        n = pairs * (1 + 2 + 1) + (pairs if smoothed else 0)
+        n = pairs * (1 + 2) + ep_state * pairs + (pairs if smoothed else 0)
     elif method == "in-situ EP":
         # Adam moments and the gradient of the phases, the accumulated
         # nudged products (the dithered readout of each phase is read
         # against them one at a time)
-        n = phases * 3 + pairs + (phases if smoothed else 0) + history
+        n = phases * 3 + (phases if smoothed else 0) \
+            + ep_state * (pairs + history)
     elif method == "oracle backprop":
         # a full model: phases, couplings and their Jacobian in the phases,
         # the per-example adjoints and states, Adam moments

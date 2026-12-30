@@ -43,6 +43,28 @@ def label(r):
     return r["method"]
 
 
+EP_HOLDERS = ("in-situ EP", "local-EP patch")
+
+
+def sram_rules(r):
+    """
+    (primary, footnote) SRAM bytes of a result. The stored figure counts
+    EP's free and nudged settling state as digital memory (footnote rule);
+    the primary rule holds it on chip, so it drops the accumulated nudged
+    products (a symmetric units x units matrix) and, for in-situ EP on
+    NARMA, the 31 stored past states, from in-situ EP and the local-EP
+    patch.
+    """
+    digital = r["sram_bytes"]
+    if r["method"] not in EP_HOLDERS:
+        return digital, digital
+    units = 16 if r["task"] in ("gaussian", "sinusoidal2") else 6
+    state = units * (units + 1) // 2
+    if r["task"].startswith("narma") and r["method"] == "in-situ EP":
+        state += 31 * units
+    return digital - 4 * state, digital
+
+
 def by_seed(rows):
     return {r["seed"]: r["score"] for r in rows}
 
@@ -86,8 +108,8 @@ def table_1b():
             methods["do nothing"])
         out.append(f"\n**{task}, {fault} {json.loads(level)}** "
                    f"({'kept' if kept.get((task, fault, level)) else 'too weak: dropped from the comparison'})\n")
-        out.append("| method | test score | recovery | vs do nothing | SRAM bytes | photons / update | heals |")
-        out.append("|---|---|---|---|---|---|---|")
+        out.append("| method | test score | recovery | vs do nothing | SRAM bytes, EP on chip (primary) | SRAM bytes, EP digital (footnote) | photons / update | heals |")
+        out.append("|---|---|---|---|---|---|---|---|")
         fair_best, stats = None, {}
         for name, rs in methods.items():
             s = by_seed(rs)
@@ -99,17 +121,18 @@ def table_1b():
             heals = name not in ("healthy", "do nothing") and len(rec) \
                 and rec.mean() >= .5 and diff.mean() > 2 * diff.std(ddof=1)
             flag = any(r["settled"] < .9 for r in rs)
+            primary, footnote = sram_rules(rs[0])
             stats[name] = dict(mean=scores.mean(), heals=bool(heals),
-                               sram=rs[0]["sram_bytes"], s=s)
+                               sram=primary, sram_digital=footnote, s=s)
             out.append(
                 f"| {name} | {scores.mean():.1f} ± {scores.std(ddof=1):.1f} "
                 f"| {100 * rec.mean():.0f}% | {diff.mean():+.1f} ± "
-                f"{diff.std(ddof=1):.1f} | {rs[0]['sram_bytes']} | "
+                f"{diff.std(ddof=1):.1f} | {primary} | {footnote} | "
                 f"{np.mean([r['photons_per_update'] for r in rs]):.3g} | "
                 f"{'yes' if heals else 'no'}{' (unsettled >10%)' if flag else ''} |"
                 if name not in ("healthy",) else
                 f"| healthy | {scores.mean():.1f} ± {scores.std(ddof=1):.1f} "
-                f"| | | | | |")
+                f"| | | | | | |")
         fair = {k: v for k, v in stats.items() if k not in (
             "healthy", "do nothing", "oracle backprop")}
         best = max(fair, key=lambda k: fair[k]["mean"])
@@ -118,11 +141,15 @@ def table_1b():
             if name not in stats:
                 continue
             st = stats[name]
-            win = st["heals"] and fair[best]["mean"] - st["mean"] <= 1. \
-                and (best == name or st["sram"] < fair[best]["sram"])
-            verdicts.append(f"- {task}, {fault}: {name} "
-                            f"{'wins' if win else 'does not win'} (best fair "
-                            f"method: {best}, {fair[best]['mean']:.1f})")
+            close = st["heals"] and fair[best]["mean"] - st["mean"] <= 1.
+            wins = [close and (best == name or st[k] < fair[best][k])
+                    for k in ("sram", "sram_digital")]
+            verdicts.append(
+                f"- {task}, {fault}: {name} "
+                f"{'wins' if wins[0] else 'does not win'} (primary, EP on "
+                f"chip); {'wins' if wins[1] else 'does not win'} (footnote, "
+                f"EP digital); best fair method: {best}, "
+                f"{fair[best]['mean']:.1f}")
         plain = stats.get("in-situ EP, plain")
         for name in stats:
             if name.startswith("in-situ EP, smoothed") and plain:
@@ -139,8 +166,8 @@ def table_1a():
     groups = defaultdict(lambda: defaultdict(list))
     for r in rows:
         groups[(r["task"], r["q"])][label(r)].append(r)
-    out = ["| task | photons / rail / tick | method | test score | photons / update | SRAM bytes |",
-           "|---|---|---|---|---|---|"]
+    out = ["| task | photons / rail / tick | method | test score | photons / update | SRAM bytes, EP on chip (primary) | SRAM bytes, EP digital (footnote) |",
+           "|---|---|---|---|---|---|---|"]
     verdicts = []
     for (task, q), methods in sorted(groups.items(), key=str):
         twin = np.array([r["score"] for r in methods["digital twin"]])
@@ -150,7 +177,7 @@ def table_1a():
             out.append(f"| {task} | {q} | {name} | {s.mean():.1f} ± "
                        f"{s.std(ddof=1):.1f}{' (unsettled >10%)' if flag else ''} | "
                        f"{np.mean([r['photons_per_update'] for r in rs]):.3g} | "
-                       f"{rs[0]['sram_bytes']} |")
+                       f"{' | '.join(map(str, sram_rules(rs[0])))} |")
             if name.startswith("in-situ EP, smoothed") or \
                     name == "in-situ EP, plain":
                 se = np.sqrt(s.var(ddof=1) / len(s)
